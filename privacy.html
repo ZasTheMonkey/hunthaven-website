@@ -332,6 +332,12 @@
       color: var(--text);
     }
 
+    .privacy-skip { position: absolute; left: 16px; top: 8px; z-index: 200; padding: 10px 16px; background: var(--surface); color: var(--text); transform: translateY(-200%); }
+    .privacy-skip:focus { transform: none; }
+    .page-wrap a { overflow-wrap: anywhere; }
+    .contact-block > div:last-child { min-width: 0; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
     /* ── MOBILE ── */
     @media (max-width: 600px) {
       .nav-link { display: none; }
@@ -342,6 +348,7 @@
   </style>
 <link rel="stylesheet" href="/leasewild-theme.css?v=20261112-light-unified"><link rel="stylesheet" href="/leasewild-light-system.css?v=20261112-canonical"></head>
 <body>
+<a class="privacy-skip" href="#privacy-main">Skip to privacy policy</a>
 
 <!-- NAV -->
 <nav class="nav" id="main-nav">
@@ -381,7 +388,7 @@
 </div>
 
 <!-- CONTENT -->
-<div class="page-wrap">
+<main class="page-wrap" id="privacy-main" tabindex="-1">
 
   <!-- 1. WHAT WE COLLECT -->
   <section class="policy-section" id="collect">
@@ -547,7 +554,7 @@
     </div>
   </section>
 
-</div><!-- /page-wrap -->
+</main><!-- /page-wrap -->
 
 <!-- FOOTER -->
 <footer>
