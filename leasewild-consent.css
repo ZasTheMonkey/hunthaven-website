@@ -1,0 +1,22 @@
+#lw-consent { color-scheme: light; font: 15px/1.5 system-ui, sans-serif; color: #182d21; }
+#lw-consent [hidden] { display: none !important; }
+#lw-consent *, #lw-consent *::before, #lw-consent *::after { box-sizing: border-box; }
+#lw-consent button { font: inherit; cursor: pointer; min-height: 44px; padding: 10px 16px; border: 1px solid #31563e; border-radius: 8px; background: #fff; color: #183c28; font-weight: 650; white-space: normal; }
+#lw-consent button:hover { background: #eaf1e9; }
+#lw-consent button:focus-visible, #lw-consent a:focus-visible, #lw-consent input:focus-visible { outline: 3px solid #925200; outline-offset: 3px; }
+#lw-consent a { color: #235839; text-decoration: underline; }
+#lw-consent-reopen { position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; z-index: 9998; box-shadow: 0 2px 10px #0002; }
+#lw-consent-panel { position: fixed; left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 10001; width: auto; max-width: 760px; max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; padding: 24px; margin: 0 auto; border: 1px solid #a9baac; border-radius: 16px; background: #fffef9; box-shadow: 0 8px 40px #0003; text-align: left; }
+#lw-consent h2 { margin: 0 0 10px; font: 700 22px/1.25 system-ui, sans-serif; color: #183c28; }
+#lw-consent h3 { font: 700 17px/1.4 system-ui, sans-serif; color: #183c28; margin: 0 0 8px; }
+#lw-consent p { font: inherit; color: inherit; margin: 0 0 12px; }
+#lw-consent-details { border-top: 1px solid #cbd6cc; padding-top: 16px; margin-top: 16px; }
+#lw-consent label { display: flex; align-items: flex-start; gap: 10px; padding: 12px 0; cursor: pointer; }
+#lw-consent input { accent-color: #235839; width: 22px; height: 22px; flex: 0 0 22px; margin: 3px 0 0; }
+.lw-consent-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+#lw-consent-accept, #lw-consent-reject { flex: 1 1 180px; background: #183c28; color: #fff; }
+#lw-consent-accept:hover, #lw-consent-reject:hover { background: #285a3c; }
+#lw-consent-message:empty { display: none; }
+#lw-consent-message:not(:empty) { margin-top: 14px; }
+#lw-consent-message button { margin-left: 8px; }
+@media (max-width: 480px) { #lw-consent-panel { left: 8px; right: 8px; padding: 18px; max-height: calc(100dvh - 24px); } .lw-consent-actions button { flex: 1 1 100% !important; } }

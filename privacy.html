@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="stylesheet" href="/leasewild-consent.css">
+  <script src="/leasewild-consent.js"></script>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
@@ -494,15 +496,16 @@
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
       Section 6
     </span>
-    <h2>Cookies and Tracking</h2>
-    <p>We use cookies and similar technologies (like local storage and session tokens) to make the platform work and to understand how it's being used.</p>
+    <h2>Cookies and Browser Storage</h2>
+    <p>We use cookies and similar browser storage for the purposes below. Optional appearance storage is off until you choose to allow it. Rejecting optional storage does not prevent sign-in or booking.</p>
     <ul>
-      <li><strong>Essential cookies</strong> — keep you logged in, maintain your session, and make bookings function correctly. These cannot be disabled without breaking core features.</li>
-      <li><strong>Analytics</strong> — help us understand which pages are most useful, where users get stuck, and how to improve the experience. This data is aggregated and not tied to individual identities.</li>
-      <li><strong>Preference cookies</strong> — remember settings like your preferred filters or view options.</li>
+      <li><strong>Necessary storage</strong> — Supabase stores account session tokens for sign-in. Session storage protects booking requests against duplicate submissions. We also store your cookie choice in <code>lw-cookie-consent</code>, including its notice version and choice timestamp, for up to 180 days. Account and booking storage follow their own session lifecycles.</li>
+      <li><strong>Optional appearance preferences</strong> — if you allow these, pages that offer an appearance switch can remember your choice in <code>lw-theme</code>. Rejecting or withdrawing this permission removes that saved preference.</li>
+      <li><strong>Analytics and advertising</strong> — no analytics or advertising trackers are enabled in this website build. These controls do not authorize future tracking tools; new purposes require a new notice and choice.</li>
     </ul>
-    <p>You can control or delete cookies through your browser settings. Blocking essential cookies will prevent login and booking features from working. Our iOS and Android apps use similar device identifiers for session management and analytics.</p>
-    <p>We do not use cookies to serve third-party advertising.</p>
+    <p>Use the persistent <strong>Cookie settings</strong> button on any page to accept, reject or change optional preferences. Your choice applies to this browser and origin; other browsers and devices have their own choices. If browser storage is unavailable, the choice applies only to the current page and we may ask again. An expired, invalid or new-version choice returns optional storage to off.</p>
+    <p>Stripe provides payment checkout when you choose to pay and may use storage for checkout and fraud prevention under <a href="https://stripe.com/privacy">Stripe’s privacy policy</a>. Website assets and maps are also served by hosting, content delivery and map providers; rejecting optional storage does not block the network requests needed to deliver these features. Cookie settings do not erase account or booking records.</p>
+    <p>You can also clear or block browser storage in your browser settings. Blocking necessary account storage may prevent sign-in or booking from working. This section describes the website; it does not describe separate native-app storage.</p>
   </section>
 
   <!-- 7. CHILDREN'S PRIVACY -->
@@ -577,3 +580,4 @@
 
 </body>
 </html>
+

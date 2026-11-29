@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+  <link rel="stylesheet" href="/leasewild-consent.css">
+  <script src="/leasewild-consent.js"></script>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
@@ -113,7 +115,7 @@
 <link rel="stylesheet" href="/leasewild-theme.css?v=20261111-light"><link rel="stylesheet" href="/leasewild-light-system.css?v=20261112-canonical"></head>
 <body>
   <script>
-    try { var t = localStorage.getItem('lw-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e){}
+    try { var t = window.LeaseWildConsent.allows('preferences') ? localStorage.getItem('lw-theme') : null; if (t) document.documentElement.setAttribute('data-theme', t); } catch(e){}
   </script>
 
   <nav class="nav">
@@ -279,7 +281,7 @@
       var html = document.documentElement;
       var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       html.setAttribute('data-theme', next);
-      try { localStorage.setItem('lw-theme', next); } catch(e) {}
+      try { if (window.LeaseWildConsent.allows('preferences')) localStorage.setItem('lw-theme', next); } catch(e) {}
     }
     function toggleMenu() {
       document.getElementById('nav-links').classList.toggle('nav-open');
