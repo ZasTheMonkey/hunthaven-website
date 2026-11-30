@@ -1,0 +1,28 @@
+name: LeaseWild release checks
+on:
+  push:
+    branches: [release/leasewild-production-2026-11-30]
+  pull_request:
+    branches: [release/leasewild-production-2026-11-30]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate reservation and payment safeguards
+        run: node --test qa/security.test.mjs
+      - name: Validate browser scripts
+        run: |
+          node --check booking.js
+          node --check leasewild-booking-client.js
+          node --check leasewild-admin.js
+          node --check leasewild-experiences.js
+      - name: Build isolated test and production artifacts
+        run: |
+          python3 qa/build_release.py
+          python3 qa/build_release.py --environment sandbox --output dist-sandbox

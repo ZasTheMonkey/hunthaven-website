@@ -1,0 +1,250 @@
+{
+  "production_deployed": false,
+  "production_mutations_in_this_implementation": false,
+  "live_stripe_account": "acct_1TOIxWAWVdCaYBeC",
+  "live_tax_settings_status": "active",
+  "live_tax_registrations": [],
+  "user_tax_confirmation": "Company formed in Montana only; Florida tax collection registration/treatment unconfirmed",
+  "test_stripe_account": "acct_1TOJ2rAO40Rp32aF",
+  "new_connect_gate": "account_creation_losses_collector_unavailable in isolated test platform; user updated a different account",
+  "tests": {
+    "release-payment-results": {
+      "mode": "Stripe TEST only",
+      "reservation_id": "7fe1b073-6c61-4765-be12-5ced41485887",
+      "results": [
+        {
+          "test": "unrelated cannot read paid conversation",
+          "status": 404,
+          "passed": true,
+          "result": {
+            "error": "Reservation not found"
+          }
+        },
+        {
+          "test": "hunter sends authorized booking message",
+          "status": 200,
+          "passed": true,
+          "result": null
+        },
+        {
+          "test": "host reads authorized booking message",
+          "status": 200,
+          "passed": true,
+          "result": null
+        },
+        {
+          "test": "host approves and captures TEST authorization",
+          "status": 200,
+          "passed": true,
+          "result": {
+            "state": "confirmed"
+          }
+        },
+        {
+          "test": "repeat approval does not capture twice",
+          "status": 200,
+          "passed": true,
+          "result": null
+        },
+        {
+          "test": "guest partial refund forbidden",
+          "status": 403,
+          "passed": true,
+          "result": {
+            "error": "Only the host may issue a partial refund"
+          }
+        },
+        {
+          "test": "host partial refund of TEST payment",
+          "status": 200,
+          "passed": true,
+          "result": {
+            "state": "confirmed",
+            "refunded_cents": 2500
+          }
+        },
+        {
+          "test": "guest cancellation refunds remaining TEST balance",
+          "status": 200,
+          "passed": true,
+          "result": {
+            "state": "cancelled",
+            "refunded_cents": 10000
+          }
+        },
+        {
+          "test": "repeat full refund remains idempotent",
+          "status": 200,
+          "passed": true,
+          "result": {
+            "state": "cancelled",
+            "refunded_cents": 10000
+          }
+        }
+      ]
+    },
+    "release-private-verification-results": {
+      "scope": "synthetic identity image and unpaid guest-roster fixture; no payment claims",
+      "results": [
+        {
+          "test": "ordinary account cannot list private reviews",
+          "passed": true
+        },
+        {
+          "test": "assigned staff can list private reviews",
+          "passed": true
+        },
+        {
+          "test": "synthetic private document upload succeeds",
+          "passed": true
+        },
+        {
+          "test": "host cannot download verification image",
+          "passed": true
+        },
+        {
+          "test": "ordinary uploader cannot download verification image",
+          "passed": true
+        },
+        {
+          "test": "assigned staff obtains short-lived private download",
+          "passed": true
+        },
+        {
+          "test": "authorized private download contains uploaded synthetic bytes",
+          "passed": true
+        },
+        {
+          "test": "document database metadata is not browser-readable",
+          "passed": true
+        },
+        {
+          "test": "host cannot forge guest roster",
+          "passed": true
+        },
+        {
+          "test": "lead guest adds adult within capacity",
+          "passed": true
+        },
+        {
+          "test": "lead guest cannot impersonate invited adult",
+          "passed": true
+        },
+        {
+          "test": "verified invited account submits its own document",
+          "passed": true
+        },
+        {
+          "test": "assigned staff approves synthetic verification",
+          "passed": true
+        },
+        {
+          "test": "host sees status without private document or guest email",
+          "passed": true
+        },
+        {
+          "test": "minor requires guardian acknowledgement",
+          "passed": true
+        },
+        {
+          "test": "minor recorded without identity document",
+          "passed": true
+        },
+        {
+          "test": "guest capacity cannot be exceeded",
+          "passed": true
+        }
+      ]
+    },
+    "release-security-results": {
+      "scope": "real synthetic Auth sessions; unpaid permission fixture; no payment claims",
+      "results": [
+        {
+          "test": "hunter reservation read isolation",
+          "passed": true
+        },
+        {
+          "test": "host reservation read isolation",
+          "passed": true
+        },
+        {
+          "test": "unrelated reservation read isolation",
+          "passed": true
+        },
+        {
+          "test": "anonymous reservation denied",
+          "passed": true
+        },
+        {
+          "test": "guest cannot forge a price",
+          "passed": true
+        },
+        {
+          "test": "service reservation RPC denied to browser",
+          "passed": true
+        },
+        {
+          "test": "unrelated account cancellation denied",
+          "passed": true
+        },
+        {
+          "test": "guest cannot approve own reservation",
+          "passed": true
+        },
+        {
+          "test": "unpaid reservation messaging closed",
+          "passed": true
+        },
+        {
+          "test": "guest cannot review identity documents",
+          "passed": true
+        },
+        {
+          "test": "unsigned webhook rejected",
+          "passed": true
+        },
+        {
+          "test": "ordinary account cannot invoke release worker",
+          "passed": true
+        }
+      ]
+    },
+    "stripe-test-provider-evidence": {
+      "reservation_id": "7fe1b073-6c61-4765-be12-5ced41485887",
+      "state": "cancelled",
+      "livemode": false,
+      "intent_status": "succeeded",
+      "amount_received": 10000,
+      "application_fee_amount": 2000,
+      "charge": {
+        "id": "ch_3UheBGAO40Rp32aF3tHKYqgt",
+        "captured": true,
+        "amount_refunded": 10000,
+        "transfer": "tr_3UheBGAO40Rp32aF3nW29cZK"
+      },
+      "refunds": [
+        {
+          "id": "re_3UheBGAO40Rp32aF3OWmn7EY",
+          "amount": 7500,
+          "status": "succeeded"
+        },
+        {
+          "id": "re_3UheBGAO40Rp32aF38WzYRGs",
+          "amount": 2500,
+          "status": "succeeded"
+        }
+      ]
+    },
+    "release-worker-results": {
+      "status": 200,
+      "result": {
+        "expired": 0,
+        "recovered": 2,
+        "email": {
+          "provider_accepted": 5,
+          "configured": true
+        }
+      }
+    }
+  }
+}

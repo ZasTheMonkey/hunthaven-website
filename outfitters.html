@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+<link rel="stylesheet" href="/leasewild-consent.css"><script src="/leasewild-consent.js"></script>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
@@ -124,10 +125,14 @@
     .footer-links a{font-size:var(--text-xs);color:var(--color-text-faint);text-decoration:none;transition:color var(--transition)}
     .footer-links a:hover{color:var(--color-text)}
   </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="leasewild-booking-client.js" defer></script>
+<script src="leasewild-experiences.js" defer></script>
 </head>
 <body>
   <script>
-    try { var t = localStorage.getItem('lw-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e){}
+    try { var t = (window.LeaseWildConsent.allows('preferences') ? localStorage.getItem('lw-theme') : null); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e){}
   </script>
 
   <nav class="nav">
@@ -214,19 +219,10 @@
       </div>
     </div>
 
-    <!-- OUTFITTER LISTINGS (placeholder) -->
     <p class="section-label">Directory</p>
-    <h2 class="section-title">Florida Outfitters</h2>
-    <p class="section-sub">Verified outfitters coming soon. Apply below to be listed in our directory at launch.</p>
-
-    <div style="background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:3rem;text-align:center;margin-bottom:3rem">
-      <div style="width:64px;height:64px;border-radius:var(--radius-xl);background:color-mix(in oklab,var(--color-water) 12%,transparent);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem">
-        <svg width="30" height="30" fill="none" stroke="var(--color-water)" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
-      </div>
-      <h3 style="font-family:var(--font-display);font-weight:800;font-size:var(--text-lg);margin-bottom:.5rem">Outfitter listings coming soon</h3>
-      <p style="color:var(--color-text-muted);font-size:var(--text-sm);max-width:380px;margin:0 auto 1.5rem;line-height:1.6">We're building the outfitter directory now. If you're a licensed guide or outfitter in Florida, apply to be featured at launch.</p>
-      <button onclick="document.getElementById('apply-form').scrollIntoView({behavior:'smooth'})" style="padding:.7rem 1.75rem;border-radius:var(--radius-full);background:var(--color-water);color:#fff;border:none;font-family:var(--font-display);font-weight:800;font-size:var(--text-sm);cursor:pointer">Apply to be listed</button>
-    </div>
+    <h2 class="section-title">Florida Outfitter Experiences</h2>
+    <p class="section-sub">Browse approved experiences and request a booking with the host.</p>
+    <div id="lw-outfitter-directory" class="outfitter-grid" aria-live="polite">Loading experiences...</div>
 
     <!-- RULES -->
     <p class="section-label">Platform Rules</p>
@@ -268,18 +264,7 @@
     <div id="apply-form" style="background:var(--color-primary);border-radius:var(--radius-xl);padding:clamp(2rem,5vw,3.5rem);text-align:center;color:#fff">
       <h2 style="font-family:var(--font-display);font-weight:800;font-size:var(--text-xl);letter-spacing:.01em;margin-bottom:.75rem">Apply to be listed as an outfitter</h2>
       <p style="color:rgba(255,255,255,.78);font-size:var(--text-base);margin-bottom:1.75rem;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.6">We're accepting applications from licensed Florida outfitters now. No fee to apply — we'll reach out when the directory goes live.</p>
-      <div id="apply-fields" style="max-width:400px;margin:0 auto;display:flex;flex-direction:column;gap:.75rem">
-        <input id="out-name" type="text" placeholder="Business or guide name" style="padding:.8rem 1rem;border-radius:var(--radius-md);border:none;font-size:var(--text-sm);font-family:inherit;width:100%" />
-        <input id="out-email" type="email" placeholder="Contact email" style="padding:.8rem 1rem;border-radius:var(--radius-md);border:none;font-size:var(--text-sm);font-family:inherit;width:100%" />
-        <select id="out-type" style="padding:.8rem 1rem;border-radius:var(--radius-md);border:none;font-size:var(--text-sm);font-family:inherit;width:100%;background:#fff;color:#1a1a12">
-          <option value="">Type of outfitter</option>
-          <option value="hunting">Hunting guide</option>
-          <option value="fishing">Fishing guide</option>
-          <option value="both">Both hunting & fishing</option>
-        </select>
-        <button onclick="submitOutfitterApp()" style="padding:.85rem;border-radius:var(--radius-full);background:#fff;color:var(--color-primary);font-family:var(--font-display);font-weight:800;font-size:var(--text-base);border:none;cursor:pointer;transition:opacity .18s" onmouseover="this.style.opacity='.9'" onmouseout="this.style.opacity='1'">Submit Application</button>
-        <p id="out-msg" style="font-size:var(--text-xs);color:rgba(255,255,255,.7);margin-top:.25rem;display:none"></p>
-      </div>
+      <a class="btn-white" href="outfitter-portal.html">Create or manage your outfitter listing</a>
     </div>
   </div>
 
@@ -302,20 +287,9 @@
       var html = document.documentElement;
       var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       html.setAttribute('data-theme', next);
-      try { localStorage.setItem('lw-theme', next); } catch(e) {}
+      try { if(window.LeaseWildConsent.allows('preferences')) localStorage.setItem('lw-theme', next); } catch(e) {}
     }
 
-    function submitOutfitterApp() {
-      var name = document.getElementById('out-name').value.trim();
-      var email = document.getElementById('out-email').value.trim();
-      var type = document.getElementById('out-type').value;
-      var msg = document.getElementById('out-msg');
-      if (!name || !email || !type) { msg.style.display='block'; msg.textContent='Please fill in all fields.'; return; }
-      msg.style.display='block'; msg.textContent='Application received! We\u2019ll be in touch soon.';
-      document.getElementById('out-name').value='';
-      document.getElementById('out-email').value='';
-      document.getElementById('out-type').value='';
-    }
   </script>
 </body>
 </html>
