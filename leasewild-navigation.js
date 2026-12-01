@@ -42,7 +42,7 @@ function init(){
    if(typeof supabase==='undefined'||typeof supabase.createClient!=='function')return;
    const url='https://teohfzegpoxzimfsmviy.supabase.co';
    const key='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRlb2hmemVncG94emltZnNtdml5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0NjU3NTQsImV4cCI6MjA5MjA0MTc1NH0.9AVp5qsV8MFLhRtYuMkgybubLBX7-lA_VC-hyA5HYRw';
-   const client=(typeof sb!=='undefined'&&sb&&sb.auth)?sb:supabase.createClient(url,key);
+   const client=(typeof sb!=='undefined'&&sb&&sb.auth)?sb:(window.LeaseWildGetClient||supabase.createClient)(url,key);
    const result=await client.auth.getSession();
    const signedIn=!!(result.data&&result.data.session);
    document.getElementById('lw-menu-signed-in').hidden=!signedIn;

@@ -20,3 +20,5 @@
 #lw-consent-message:not(:empty) { margin-top: 14px; }
 #lw-consent-message button { margin-left: 8px; }
 @media (max-width: 480px) { #lw-consent-panel { left: 8px; right: 8px; padding: 18px; max-height: calc(100dvh - 24px); } .lw-consent-actions button { flex: 1 1 100% !important; } }
+
+@media (max-width: 680px) { #lw-consent-reopen { bottom: calc(80px + env(safe-area-inset-bottom)); } }

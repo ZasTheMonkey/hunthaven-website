@@ -3,7 +3,7 @@
  const directory=document.getElementById('lw-outfitter-directory'),title=document.getElementById('experience-title');
  if(directory){
   try{
-   const {data,error}=await db.from('outfitter_listings').select('id,title,bio,price,price_label,counties,photos').eq('status','active').order('created_at',{ascending:false}).limit(100);
+   const {data,error}=await db.from('lw_public_experiences').select('id,title,bio,price,price_label,counties,photos').eq('status','active').order('created_at',{ascending:false}).limit(100);
    if(error)throw error;directory.replaceChildren();
    if(!data.length)directory.append(make('p','No approved outfitter experiences are currently available.'));
    for(const item of data){const card=make('article');card.className='outfitter-card';const heading=make('h3');const link=make('a',item.title||'Guided experience');link.href='outfitter-experience.html?id='+encodeURIComponent(item.id);heading.append(link);card.append(heading,make('p',item.counties||'Florida'),make('p',item.price==null?'Contact host for pricing':'$'+Number(item.price).toFixed(2)+' '+(item.price_label||'')),make('p',item.bio||''));directory.append(card)}
@@ -12,7 +12,7 @@
  if(title){
   const id=new URLSearchParams(location.search).get('id'),status=document.getElementById('experience-status');
   if(!/^[0-9a-f-]{36}$/i.test(id||'')){title.textContent='Invalid experience link';return;}
-  const {data:item,error}=await db.from('outfitter_listings').select('id,title,bio,price,price_label,counties,photos,max_group_size,min_days').eq('id',id).eq('status','active').maybeSingle();
+  const {data:item,error}=await db.from('lw_public_experiences').select('id,title,bio,price,price_label,counties,photos,max_group_size,min_days').eq('id',id).eq('status','active').maybeSingle();
   if(error||!item){title.textContent='Experience unavailable';return;}
   title.textContent=item.title;const details=document.getElementById('experience-details');details.append(make('p',item.counties||'Florida'),make('p',item.bio),make('p','Listed price: $'+Number(item.price).toFixed(2)+' '+(item.price_label||'')+'. Final tax and total are shown at checkout.'));
   for(const url of (item.photos||[]).slice(0,6)){try{if(new URL(url).protocol!=='https:')continue;const img=document.createElement('img');img.src=url;img.alt='Host-supplied experience photograph';img.loading='lazy';details.append(img)}catch{}}

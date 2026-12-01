@@ -226,7 +226,7 @@
   <script>
     (async function() {
       try {
-        var _sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        var _sb = (window.LeaseWildGetClient||supabase.createClient)(SUPABASE_URL, SUPABASE_ANON_KEY);
         var { data } = await _sb.auth.getSession();
         if (!data?.session?.user) {
           window.location.href = 'landowner-portal.html?next=list-your-land.html';
@@ -952,7 +952,7 @@
   });
 
   // ── FORM SUBMISSION → SUPABASE ────────────────────────
-  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const sb = (window.LeaseWildGetClient||supabase.createClient)(SUPABASE_URL, SUPABASE_ANON_KEY);
 
   async function submitForm(e) {
     e.preventDefault();
@@ -1059,7 +1059,10 @@
     // Insert listing row
     btn.textContent = 'Saving listing…';
     try {
+    const verifiedOwner=await sb.auth.getUser();
+    if(verifiedOwner.error||!verifiedOwner.data.user)throw Error('Sign in to your landowner account before submitting.');
     var insertPromise = sb.from('listings').insert({
+      owner_id: verifiedOwner.data.user.id,
       first_name:    firstName,
       last_name:     lastName,
       email:         email,
@@ -1087,7 +1090,7 @@
       harvest_history: (document.querySelector('[name="harvest_history"]') || {}).value || null,
       hogs_active:     hogsOn,
       allowed_zone:  harvestLimitsJson,
-      status:        'active'
+      status:        'pending'
     });
     var { error } = await Promise.race([
       insertPromise,

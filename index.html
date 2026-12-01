@@ -2039,7 +2039,7 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
       'description','photo_urls','allow_out_of_state','video_url','num_beds',
       'deer_activity','hogs_active','trail_cam_date'
     ].join(',');
-    fetch(SB_URL + '/rest/v1/listings?select=' + encodeURIComponent(PUBLIC_LISTING_FIELDS) + '&status=eq.active&order=created_at.desc', {
+    fetch(SB_URL + '/rest/v1/lw_public_listings?select=' + encodeURIComponent(PUBLIC_LISTING_FIELDS) + '&status=eq.active&order=created_at.desc', {
       headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
     })
     .then(function(r){ return r.json(); })
@@ -2632,7 +2632,7 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
 
   async function navSignOut() {
     try {
-      var _sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      var _sb = (window.LeaseWildGetClient||supabase.createClient)(SUPABASE_URL, SUPABASE_ANON_KEY);
       await _sb.auth.signOut();
     } catch(e) {}
     updateAccountTab(false, null);
@@ -2642,7 +2642,7 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
     if (_mobUserLoggedIn) {
       // Logged in — route to messages
       try {
-        var _sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        var _sb = (window.LeaseWildGetClient||supabase.createClient)(SUPABASE_URL, SUPABASE_ANON_KEY);
         _sb.auth.getSession().then(function(res) {
           var session = res.data && res.data.session;
           if (!session) { window.location.href = 'guest-portal.html'; return; }
@@ -2662,7 +2662,7 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
   // Check session on load and update the tab + desktop profile nav
   (function() {
     try {
-      var _sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      var _sb = (window.LeaseWildGetClient||supabase.createClient)(SUPABASE_URL, SUPABASE_ANON_KEY);
       _sb.auth.getSession().then(function(res) {
         var session = res.data && res.data.session;
         var meta = session ? (session.user.user_metadata || {}) : null;

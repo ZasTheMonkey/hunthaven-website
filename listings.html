@@ -425,7 +425,7 @@
   <script src="supabase-config.js"></script>
   <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
   <script>
-  const sbClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const sbClient = (window.LeaseWildGetClient||supabase.createClient)(SUPABASE_URL, SUPABASE_ANON_KEY);
   var allListings = [];
   var _ftype='all', _fsize='any', _fspecies='all';
 
@@ -556,7 +556,7 @@
   // Load from Supabase on page load
   (async function loadListings() {
     var { data, error } = await sbClient
-      .from('listings')
+      .from('lw_public_listings')
       .select('*')
       .eq('status','active')
       .order('created_at', { ascending: false });

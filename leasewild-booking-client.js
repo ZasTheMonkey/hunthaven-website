@@ -1,7 +1,7 @@
 (function(){
  'use strict';
  if(typeof supabase==='undefined'||typeof SUPABASE_URL==='undefined')return;
- const client=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ const client=(window.LeaseWildGetClient||supabase.createClient)(SUPABASE_URL,SUPABASE_ANON_KEY);
  const endpoint=SUPABASE_URL+'/functions/v1/leasewild-api';
  const node=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text||''});
  async function api(body,file){

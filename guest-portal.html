@@ -409,7 +409,7 @@
   const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRlb2hmemVncG94emltZnNtdml5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0NjU3NTQsImV4cCI6MjA5MjA0MTc1NH0.9AVp5qsV8MFLhRtYuMkgybubLBX7-lA_VC-hyA5HYRw';
   let sb, currentUser, currentConvId, pollInterval;
 
-  try { sb = supabase.createClient(SB_URL, SB_ANON); } catch(e) { console.error(e); }
+  try { sb = (window.LeaseWildGetClient||supabase.createClient)(SB_URL, SB_ANON); } catch(e) { console.error(e); }
 
   // ── EMAIL AUTH ───────────────────────────────────────────────
   function switchTab(t) {

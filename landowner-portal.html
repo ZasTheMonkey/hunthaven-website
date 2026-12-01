@@ -305,7 +305,7 @@
   const SB_URL = 'https://teohfzegpoxzimfsmviy.supabase.co';
   const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRlb2hmemVncG94emltZnNtdml5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0NjU3NTQsImV4cCI6MjA5MjA0MTc1NH0.9AVp5qsV8MFLhRtYuMkgybubLBX7-lA_VC-hyA5HYRw';
   let sb;
-  try { sb = supabase.createClient(SB_URL, SB_KEY); } catch(e) { console.error('Supabase init failed:', e); }
+  try { sb = (window.LeaseWildGetClient||supabase.createClient)(SB_URL, SB_KEY); } catch(e) { console.error('Supabase init failed:', e); }
 
   function switchTab(tab) {
     document.querySelectorAll('.tab,.tab-panel').forEach(el => el.classList.remove('active'));
@@ -932,7 +932,7 @@
 
   async function deleteListing(id, label) {
     if (!confirm('Permanently delete "' + label + '"? This cannot be undone.')) return;
-    var { error } = await sb.from('listings').delete().eq('id', id);
+    var { error } = await sb.from('listings').update({status:'inactive'}).eq('id', id);
     if (error) { alert('Error: ' + error.message); return; }
     loadListings(currentUserEmail);
   }
