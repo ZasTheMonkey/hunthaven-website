@@ -1,23 +1,22 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-<head>
-  <link rel="stylesheet" href="/leasewild-consent.css">
-  <script src="/leasewild-consent.js"></script>
+<head><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/leasewild-consent.css"><script src="/leasewild-consent.js"></script>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
   <link rel="apple-touch-icon" href="/favicon-192.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Florida Hunting & Fishing Outfitters | LeaseWild</title>
-  <meta name="description" content="Explore hunting and fishing outfitter experiences listed in Florida on LeaseWild. Browse available guided outdoor experiences and review each outfitter’s details before booking." />
-  <meta name="keywords" content="hunting outfitters Florida, fishing guides Florida, Florida deer hunting outfitter, hog hunting guide Florida" />
-  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Find licensed hunting and fishing outfitters in Florida on LeaseWild. Professional guides for deer, hog, duck, and bass fishing adventures across the state." />
+  <meta name="keywords" content="hunting outfitters Florida, fishing guides Florida, licensed hunting guide Florida, Florida deer hunting outfitter, hog hunting guide Florida" />
+  <meta name="robots" content="index, follow" />
   <meta name="author" content="LeaseWild" />
   <link rel="canonical" href="https://leasewild-sandbox.pages.dev/outfitters.html" />
 
   <!-- Open Graph -->
   <meta property="og:title" content="Florida Hunting & Fishing Outfitters | LeaseWild" />
-  <meta property="og:description" content="Explore listed Florida hunting and fishing outfitters on LeaseWild. Check each guide’s credentials and trip details before booking." />
+  <meta property="og:description" content="Find licensed hunting and fishing outfitters in Florida on LeaseWild. Professional guides for deer, hog, duck, and bass fishing adventures across the state." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://leasewild-sandbox.pages.dev/outfitters.html" />
   <meta property="og:image" content="https://leasewild-sandbox.pages.dev/wildbook-logo.png" />
@@ -27,7 +26,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Florida Hunting & Fishing Outfitters | LeaseWild" />
-  <meta name="twitter:description" content="Explore listed Florida hunting and fishing outfitters on LeaseWild. Check each guide’s credentials and trip details before booking." />
+  <meta name="twitter:description" content="Find licensed hunting and fishing outfitters in Florida on LeaseWild. Professional guides for deer, hog, duck, and bass fishing adventures across the state." />
   <meta name="twitter:image" content="https://leasewild-sandbox.pages.dev/wildbook-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -79,13 +78,13 @@
     .mobile-menu-btn{display:none;background:none;border:none;cursor:pointer;color:var(--color-text);padding:.4rem}
     .nav-mob-cta{display:none}
     @media(max-width:768px){
-      .nav-inner{position:relative}
-      .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:0 0 var(--radius-lg) var(--radius-lg);box-shadow:var(--shadow-md);padding:.5rem;z-index:101}
-      .nav-links.is-open{display:flex}
-      .nav-links a,.nav-links a:not(.nav-mob-cta),.nav-links .nav-mob-cta{display:block;padding:.8rem 1rem;min-height:44px}
+      .nav-links a:not(.nav-mob-cta){display:none}
       .nav-divider{display:none}
-      .mobile-menu-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
-      .nav .btn-ghost,.nav .btn-primary,.nav .btn-accent{display:none!important}
+      .mobile-menu-btn{display:flex}
+      .btn-ghost,.btn-primary,.btn-accent{display:none!important}
+      .nav-links.nav-open{display:flex;flex-direction:column;align-items:flex-start;position:absolute;top:72px;left:0;right:0;background:var(--color-surface);border-bottom:1px solid var(--color-border);padding:1rem 1.5rem;gap:.75rem;z-index:200}
+      .nav-links.nav-open a{display:block;font-size:var(--text-base);padding:.25rem 0}
+      .nav-links.nav-open .nav-mob-cta{display:block}
     }
 
     .hero{padding:clamp(3rem,8vw,6rem) clamp(1rem,4vw,3rem) clamp(2rem,5vw,3rem);text-align:center;border-bottom:1px solid var(--color-border)}
@@ -110,7 +109,7 @@
     .outfitter-card p{font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.6;margin-bottom:1rem}
     .outfitter-card .meta{font-size:var(--text-xs);color:var(--color-text-faint)}
 
-    .rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.25rem;margin-bottom:2.5rem}
+    .rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-bottom:2.5rem}
     .rule-card{background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:1.25rem 1.5rem;display:flex;gap:1rem;align-items:flex-start}
     .rule-icon{width:38px;height:38px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem}
 
@@ -126,156 +125,21 @@
     .footer-links a{font-size:var(--text-xs);color:var(--color-text-faint);text-decoration:none;transition:color var(--transition)}
     .footer-links a:hover{color:var(--color-text)}
   </style>
-<style>
-#outfitter-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1.5rem;align-items:stretch}
-.experience-card{background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:20px;overflow:hidden;box-shadow:0 6px 22px rgba(26,39,25,.06);display:flex;flex-direction:column;min-width:0;transition:transform .2s,box-shadow .2s}
-.experience-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(26,39,25,.12)}
-.experience-card__media{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#e4e7df;color:#23442f;text-decoration:none}
-.experience-card__media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform .3s}
-.experience-card:hover .experience-card__media img{transform:scale(1.035)}
-.experience-card__placeholder{display:grid;place-items:center;font-weight:800}
-.experience-card__category{position:absolute;top:14px;left:14px;padding:.45rem .7rem;border-radius:99px;background:rgba(255,255,255,.95);color:#244634;font-size:.73rem;font-weight:800;box-shadow:0 2px 8px #0001}
-.experience-card__body{padding:1.3rem;display:flex;flex:1;flex-direction:column;gap:.5rem}
-.experience-card__location{font-size:.82rem!important;font-weight:700;color:#9b713d!important;margin:0!important;letter-spacing:.03em}
-.experience-card__title{font-family:var(--font-display);font-size:clamp(1.3rem,2vw,1.65rem);line-height:1.15;margin:0!important}
-.experience-card__title a{color:var(--color-text);text-decoration:none}
-.experience-card__description{color:var(--color-text-muted);line-height:1.5;margin:.25rem 0 .5rem!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.experience-card__footer{margin-top:auto;padding-top:1rem;border-top:1px solid var(--color-border);display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.experience-card__price{display:flex;flex-direction:column;gap:.1rem;font-size:.8rem;color:var(--color-text-muted)}
-.experience-card__price strong{font-size:1.4rem;color:var(--color-text);line-height:1.2}
-.experience-card__action{display:inline-flex;align-items:center;justify-content:center;background:var(--color-primary);color:#fff;text-decoration:none;font-weight:800;border-radius:11px;padding:.8rem 1.15rem;white-space:nowrap}
-.experience-card__action:hover{filter:brightness(1.1)}
-@media(max-width:600px){#outfitter-directory{grid-template-columns:minmax(0,1fr);gap:1rem}.experience-card__media{aspect-ratio:16/9}.experience-card__body{padding:1.1rem}.experience-card__footer{gap:.5rem}}
-</style><style>
-/* Preserve the full uploaded photograph at every screen size. */
-.experience-card__media{height:auto!important;min-height:0!important;aspect-ratio:auto!important;background:#e9e6df;display:flex;align-items:center;justify-content:center}
-.experience-card__media img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:center!important;transform:none!important}
-.experience-card:hover .experience-card__media img{transform:none!important}
-@media(max-width:600px){.experience-card{display:flex!important;flex-direction:column!important}.experience-card__media{width:100%;height:auto!important;min-height:0!important}.experience-card__media img{width:100%!important;height:auto!important;object-fit:contain!important}.experience-card__body{padding:1rem!important}.experience-card__footer{display:flex;align-items:center;justify-content:space-between;gap:.75rem}.experience-card__action{margin:0;padding:.7rem 1rem}}
-</style>
-<style>
-#outfitter-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:1.25rem;margin:1.5rem 0 3rem}
-.experience-card[hidden]{display:none!important} /* Author display rules must not override filtered-card visibility. */
-.experience-card{display:block;background:#fff;border:1px solid #e4e6e3;border-radius:20px;overflow:hidden;box-shadow:0 3px 15px #172d2410}
-.experience-card__media{display:block;background:#f0f1ec;overflow:hidden;aspect-ratio:16/9;position:relative}
-.experience-card__media img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#e8e8e4}
-.experience-card__body{padding:1rem 1.2rem 1.15rem}
-.experience-card__heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
-.experience-card__title{font-size:1.25rem;line-height:1.2;margin:0;font-family:var(--font-display)}
-.experience-card__title a{text-decoration:none;color:var(--color-text)}
-.experience-card__price{white-space:nowrap;display:flex;align-items:baseline;gap:.15rem;color:var(--color-text);font-size:.8rem}
-.experience-card__price strong{font-size:1.2rem}
-.experience-card__location,.experience-card__species{color:var(--color-text-muted);font-size:.88rem;line-height:1.35;margin:.35rem 0 0}
-.experience-card__description{color:var(--color-text-muted);font-size:.86rem;line-height:1.4;margin:.35rem 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.experience-card__action{display:inline-block;margin-top:.8rem;color:var(--color-primary);font-weight:800;text-decoration:underline;text-underline-offset:3px;font-size:.86rem}
-@media(max-width:600px){#outfitter-directory{grid-template-columns:minmax(0,1fr);gap:1rem}.experience-card__media{aspect-ratio:16/9}.experience-card__body{padding:.95rem 1rem 1.1rem}.experience-card__title{font-size:1.17rem}}
-</style>
-<style>
-/* Filtered cards must honor the hidden attribute despite author display:flex rules. */
-#outfitter-directory .experience-card[hidden]{display:none!important}
-/* Growth QA 2026-11-11: preserve a usable mobile card and readable CTA in both themes. */
-#outfitter-directory .experience-card{display:flex;flex-direction:column;min-width:0;background:var(--color-surface-2)}
-#outfitter-directory .experience-card__media{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--color-surface-offset)}
-#outfitter-directory .experience-card__media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-#outfitter-directory .experience-card__body{display:flex;flex:1;flex-direction:column;min-width:0}
-#outfitter-directory .experience-card__action{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:auto;padding:.8rem 1rem;border-radius:10px;background:var(--color-primary);color:#fff!important;text-decoration:none;font-size:1rem;line-height:1.3;white-space:normal;text-align:center}
-#outfitter-directory .experience-card__action:focus-visible,#outfitter-directory .experience-card__media:focus-visible{outline:3px solid var(--color-accent);outline-offset:3px}
-@media(max-width:600px){#outfitter-directory .experience-card__media{aspect-ratio:16/10}#outfitter-directory .experience-card__heading{flex-wrap:wrap}}
-</style><style>/* Growth Research: keep entire listing photographs visible; avoid prior cover crop override. */
-#outfitter-directory .experience-card__media{aspect-ratio:auto;min-height:180px;display:flex;align-items:center;justify-content:center}
-#outfitter-directory .experience-card__media img{width:100%;height:auto;max-height:440px!important;object-fit:contain!important;object-position:center;transform:none}
-#outfitter-directory .experience-card:hover .experience-card__media img{transform:none}
-@media(max-width:600px){#outfitter-directory .experience-card__media{aspect-ratio:auto;min-height:150px}}
-</style><style>
-/* Growth Research: visible keyboard focus for retry and reduced-motion support. */
-#outfitter-directory button:focus-visible{outline:3px solid var(--color-accent);outline-offset:4px}
-@media(prefers-reduced-motion:reduce){
-  #outfitter-directory .experience-card,
-  #outfitter-directory .experience-card__media img{transition:none!important;transform:none!important}
-}
-/* Growth QA: prevent user-supplied long titles, prices and locations from forcing horizontal overflow at 320px. */
-#outfitter-directory .experience-card__heading{min-width:0;flex-wrap:wrap}
-#outfitter-directory .experience-card__title,
-#outfitter-directory .experience-card__title a,
-#outfitter-directory .experience-card__location,
-#outfitter-directory .experience-card__species,
-#outfitter-directory .experience-card__price{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
-#outfitter-directory .experience-card__footer{flex-wrap:wrap}
-/* Growth QA: visible keyboard navigation and reduced-motion support. */
-#outfitter-directory a:focus-visible,
-#outfitter-directory button:focus-visible,
-.nav a:focus-visible,
-.footer-links a:focus-visible {
-  outline:3px solid var(--color-accent);
-  outline-offset:3px;
-}
-@media (prefers-reduced-motion:reduce) {
-  #outfitter-directory .experience-card,
-  #outfitter-directory .experience-card__media img,
-  .nav a {transition:none!important;transform:none!important}
-}
-</style><style>
-/* Filtered experience cards must be removed from layout even though card CSS sets display:flex. */
-#outfitter-directory .experience-card[hidden]{display:none!important}
-/* Growth QA: ensure missing and failed photographs have a legible, centered placeholder. */
-#outfitter-directory .experience-card__media.experience-card__placeholder{display:grid!important;place-items:center;min-height:180px;padding:1.5rem;text-align:center;font-weight:700;color:var(--color-text);overflow-wrap:anywhere}
-/* Growth QA: prevent narrow-screen overflow and honor reduced-motion preferences. */
-#outfitter-directory .experience-card__heading{min-width:0;flex-wrap:wrap}
-#outfitter-directory .experience-card__title{min-width:0;overflow-wrap:anywhere}
-#outfitter-directory .experience-card__price{white-space:normal;overflow-wrap:anywhere}
-#outfitter-directory .experience-card__location,
-#outfitter-directory .experience-card__species{overflow-wrap:anywhere}
-#outfitter-directory .experience-card__media:focus-visible,
-#outfitter-directory .experience-card__title a:focus-visible,
-#outfitter-directory .experience-card__action:focus-visible{outline:3px solid var(--color-accent);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){
- #outfitter-directory .experience-card,
- #outfitter-directory .experience-card__media img{transition:none!important;transform:none!important}
-}
-</style><link rel="stylesheet" href="/leasewild-theme.css?v=20261111-unified"><style id="lw-outfitter-light">html,body{color-scheme:light!important;background:#f8faf7!important;color:#193d32!important}.hero{background:#f7f9f6!important}.hero h1,.section-title{font-family:Georgia,'Times New Roman',serif!important;font-weight:500!important;letter-spacing:-.035em!important;color:#193d32!important}.outfitter-card,.notice-bar{background:#fff!important;border-color:#d5ded7!important;color:#193d32!important}.nav{background:#fff!important}.nav-links{display:none!important}.hero p,.section-sub{color:#63766b!important}</style><link rel="stylesheet" href="/leasewild-light-system.css?v=20261112-canonical"><style id="lw-growth-directory-nav-fix">
-/* Growth QA: the page-level light-theme override must not hide all discovery links. */
-.nav .nav-links{display:flex!important;min-width:0}
-.nav .nav-links a{display:inline-flex!important;align-items:center;min-height:44px}
-.nav .nav-links .nav-mob-cta{display:none!important}
-.nav .nav-links a:focus-visible{outline:3px solid var(--color-accent);outline-offset:3px;border-radius:4px}
-@media(max-width:1024px){
- .nav .nav-inner{height:auto;min-height:72px;flex-wrap:wrap;padding-top:.5rem;padding-bottom:.5rem}
- .nav .nav-links{order:3;width:100%;overflow-x:auto;gap:1.1rem;white-space:nowrap;scrollbar-width:thin}
- .nav .nav-links a:not(.nav-mob-cta){display:inline-flex!important}
- .nav .nav-links .nav-mob-cta{display:inline-flex!important}
- .nav .nav-actions{display:none!important}
-}
-/* The mobile dropdown must override the earlier light-theme and tablet flex rules. */
-@media(max-width:768px){
- .nav .nav-inner{height:72px;min-height:72px;flex-wrap:nowrap;padding-top:0;padding-bottom:0}
- .nav .nav-links{display:none!important;position:absolute;top:100%;left:0;right:0;width:auto;order:initial;overflow:visible;white-space:normal;flex-direction:column;align-items:stretch;gap:0}
- .nav .nav-links.is-open{display:flex!important}
- .nav .nav-links a,.nav .nav-links a:not(.nav-mob-cta),.nav .nav-links .nav-mob-cta{display:block!important;min-height:44px;white-space:normal}
- .nav .mobile-menu-btn{display:inline-flex;flex-shrink:0}
-}
-</style><style>/* Keyboard accessibility: skip repeated navigation on the outfitter directory. */
-.lw-skip-link{position:fixed;top:8px;left:8px;z-index:10000;padding:.75rem 1rem;background:#fff;color:#193d32;border:2px solid #193d32;border-radius:8px;font-weight:700;transform:translateY(-180%)}
-.lw-skip-link:focus{transform:translateY(0);outline:3px solid #c17f3a;outline-offset:2px}
-</style><style>
-/* Growth QA: keep user-supplied long names and prices inside narrow directory cards. */
-#outfitter-directory .experience-card__heading{min-width:0;flex-wrap:wrap}
-#outfitter-directory .experience-card__title{min-width:0;overflow-wrap:anywhere}
-#outfitter-directory .experience-card__price{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
-#outfitter-directory .experience-card__location,
-#outfitter-directory .experience-card__species{overflow-wrap:anywhere}
-#outfitter-directory .experience-card__action{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center}
-</style>
-<style>.lw-directory-search{display:flex;align-items:end;flex-wrap:wrap;gap:.75rem;margin:0 0 1.25rem}.lw-directory-field{display:flex;flex:1 1 220px;min-width:0;flex-direction:column;gap:.35rem}.lw-directory-search label{font-weight:700}.lw-directory-field input{width:100%}.lw-directory-search input{flex:none;min-width:0;min-height:48px;padding:.75rem;border:1px solid var(--color-border);border-radius:10px;font:inherit;background:var(--color-surface-2);color:var(--color-text)}.lw-directory-search button{min-height:48px;padding:.65rem 1rem;border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface-2);color:var(--color-text);font:inherit;cursor:pointer}.experience-card[hidden]{display:none!important}.lw-directory-search :focus-visible{outline:3px solid var(--color-accent);outline-offset:2px}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="leasewild-booking-client.js" defer></script>
+<script src="leasewild-experiences.js" defer></script>
 </head>
 <body>
-  <a class="lw-skip-link" href="#main-content">Skip to main content</a>
-  <script>document.documentElement.setAttribute("data-theme","light");</script>
+  <script>
+    try { var t = (window.LeaseWildConsent.allows('preferences') ? localStorage.getItem('lw-theme') : null); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e){}
+  </script>
 
   <nav class="nav">
     <div class="nav-inner">
       <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
         <svg width="34" height="34" viewBox="0 0 38 38" fill="none"><polyline points="4,9 11,29 19,15 27,29 34,9" fill="none" stroke="#c17f3a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="19" cy="10" rx="3.5" ry="5" fill="#2d5a27" transform="rotate(-5,19,10)"/></svg>
-        <span style="font-family:var(--font-display);font-weight:800;font-size:1.45rem;letter-spacing:.01em"><span style="color:var(--color-text)">Lease</span><span style="color:var(--color-accent)">Wild</span></span>
+        <span style="font-family:var(--font-display);font-weight:800;font-size:1.45rem;letter-spacing:.01em"><span style="color:var(--color-text)">Lease</span><span style="color:#c17f3a">Wild</span></span>
       </a>
       <div class="nav-links" id="nav-links">
         <a href="listings.html">Browse Land</a>
@@ -285,35 +149,27 @@
         <span class="nav-divider"></span>
         <a href="landowner-portal.html" class="nav-mob-cta" style="color:var(--color-text-muted);font-weight:600">Landowner Login</a>
         <a href="outfitter-portal.html" class="nav-mob-cta" style="color:var(--color-water);font-weight:600">Outfitter Login</a>
+        <a href="demo.html" class="nav-mob-cta" style="color:var(--color-accent);font-weight:700">Demo</a>
       </div>
-      <button class="mobile-menu-btn" id="outfitter-menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open navigation menu"><span aria-hidden="true">☰</span></button>
       <div class="nav-actions">
-        
+        <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
         <a href="landowner-portal.html" class="btn btn-ghost">Landowner Login</a>
         <a href="outfitter-portal.html" class="btn btn-ghost" style="color:var(--color-water,#1a6b7a);border-color:var(--color-water,#1a6b7a)">Outfitter Login</a>
-        
+        <a href="demo.html" class="btn btn-accent">Demo</a>
+        <button class="mobile-menu-btn" onclick="document.getElementById('nav-links').classList.toggle('nav-open')" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
       </div>
     </div>
   </nav>
 
-<script>
-(function(){
- const button=document.getElementById('outfitter-menu-toggle'),menu=document.getElementById('nav-links');
- if(!button||!menu)return;
- function close(){menu.classList.remove('is-open');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Open navigation menu')}
- button.addEventListener('click',()=>{const open=!menu.classList.contains('is-open');menu.classList.toggle('is-open',open);button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu')});
- menu.addEventListener('click',event=>{if(event.target.closest('a'))close()});
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.classList.contains('is-open')){close();button.focus()}});
- document.addEventListener('click',event=>{if(!menu.contains(event.target)&&!button.contains(event.target))close()});
- window.addEventListener('resize',()=>{if(window.innerWidth>768)close()});
-})();
-</script>
-  <main id="main-content" tabindex="-1">
   <!-- HERO -->
   <div style="padding:clamp(3rem,7vw,5rem) clamp(1rem,4vw,3rem) clamp(1.5rem,4vw,3rem);text-align:center;border-bottom:1px solid var(--color-border)">
     <div style="display:inline-block;padding:.35rem .9rem;border-radius:var(--radius-full);background:color-mix(in oklab,var(--color-water) 15%,transparent);color:var(--color-water);font-size:var(--text-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.25rem">Separate from land listings</div>
     <h1 style="font-family:var(--font-display);font-weight:800;font-size:var(--text-2xl);letter-spacing:.02em;line-height:1.1;margin-bottom:1rem;max-width:700px;margin-left:auto;margin-right:auto">Florida Outfitters Directory</h1>
-    <p style="font-size:var(--text-lg);color:var(--color-text-muted);max-width:560px;margin:0 auto 1.75rem;line-height:1.55">Explore Florida hunting and fishing experiences from listed outfitters. Confirm each guide’s credentials and trip details before booking. Separate from private land leases.</p>
+    <p style="font-size:var(--text-lg);color:var(--color-text-muted);max-width:560px;margin:0 auto 1.75rem;line-height:1.55">Licensed guides and outfitters offering fully-guided Florida hunting and fishing experiences. This is a separate category from private land leases.</p>
 
     <div style="background:color-mix(in oklab,var(--color-accent) 10%,transparent);border:1px solid color-mix(in oklab,var(--color-accent) 25%,transparent);border-radius:var(--radius-lg);padding:1rem 1.5rem;max-width:680px;margin:0 auto;display:flex;gap:.75rem;align-items:flex-start;text-align:left">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -330,7 +186,7 @@
     <h2 class="section-title">Land Leases vs. Outfitters</h2>
     <p class="section-sub">These are two completely separate systems on LeaseWild. Here's how they differ:</p>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.25rem;margin-bottom:3rem">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-bottom:3rem">
       <div style="background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:1.75rem">
         <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem">
           <div style="width:40px;height:40px;border-radius:var(--radius-md);background:color-mix(in oklab,var(--color-primary) 15%,transparent);display:flex;align-items:center;justify-content:center">
@@ -354,8 +210,8 @@
           <h3 style="font-family:var(--font-display);font-weight:800;font-size:var(--text-base)">Outfitters (Guide Services)</h3>
         </div>
         <ul style="list-style:none;display:flex;flex-direction:column;gap:.6rem">
-          <li style="font-size:var(--text-sm);color:var(--color-text-muted);display:flex;gap:.5rem"><span style="color:var(--color-water);font-weight:700">✓</span> Guided experiences offered by independent outfitters</li>
-          <li style="font-size:var(--text-sm);color:var(--color-text-muted);display:flex;gap:.5rem"><span style="color:var(--color-water);font-weight:700">✓</span> Confirm what guide services, gear, and access are included</li>
+          <li style="font-size:var(--text-sm);color:var(--color-text-muted);display:flex;gap:.5rem"><span style="color:var(--color-water);font-weight:700">✓</span> Fully guided experiences with a licensed guide</li>
+          <li style="font-size:var(--text-sm);color:var(--color-text-muted);display:flex;gap:.5rem"><span style="color:var(--color-water);font-weight:700">✓</span> Guide provides expertise, gear, and access</li>
           <li style="font-size:var(--text-sm);color:var(--color-text-muted);display:flex;gap:.5rem"><span style="color:var(--color-water);font-weight:700">✓</span> Listed and managed by the outfitter</li>
           <li style="font-size:var(--text-sm);color:var(--color-text-muted);display:flex;gap:.5rem"><span style="color:var(--color-water);font-weight:700">✓</span> NOT connected to land lease listings</li>
         </ul>
@@ -363,14 +219,11 @@
       </div>
     </div>
 
-    <!-- Approved outfitters only; pending applications are private. -->
     <p class="section-label">Directory</p>
-    <h2 class="section-title">Florida Outfitters</h2>
-    <p class="section-sub">Explore active Florida outfitter experiences. Confirm guide credentials, licenses, and trip details before booking. Listed prices may exclude applicable taxes, LeaseWild fees, and optional add-ons; review the full checkout total before authorizing payment.</p>
-    <div class="lw-directory-search"><div class="lw-directory-field"><label for="outfitter-search">Search outfitter experiences</label><input id="outfitter-search" type="search" autocomplete="off" placeholder="Search title, description, species, or county" aria-controls="outfitter-directory" disabled /></div><div class="lw-directory-field"><label for="outfitter-max-price">Maximum listed price (USD)</label><input id="outfitter-max-price" type="text" inputmode="decimal" autocomplete="off" placeholder="Any price" aria-controls="outfitter-directory" disabled /></div><button id="outfitter-search-clear" type="button" disabled>Clear filters</button></div>
-    <div id="outfitter-directory" aria-busy="true">
-      <p id="outfitter-directory-status" role="status" aria-live="polite" style="color:var(--color-text-muted)">Loading approved outfitters…</p>
-    </div>
+    <h2 class="section-title">Florida Outfitter Experiences</h2>
+    <p class="section-sub">Browse approved experiences and request a booking with the host.</p>
+    <div id="lw-outfitter-directory" class="outfitter-grid" aria-live="polite">Loading experiences...</div>
+
     <!-- RULES -->
     <p class="section-label">Platform Rules</p>
     <h2 class="section-title">Outfitter Guidelines</h2>
@@ -394,8 +247,8 @@
       <div class="rule-card">
         <div class="rule-icon" style="background:color-mix(in oklab,var(--color-primary) 12%,transparent)">✓</div>
         <div>
-          <h4 style="font-weight:700;font-size:var(--text-sm);margin-bottom:.3rem">Required guide credentials and permits</h4>
-          <p style="font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.6">Outfitters must maintain all licenses, registrations, permits, and credentials applicable to their specific activities. Requirements vary by service; guests should independently verify credentials before booking.</p>
+          <h4 style="font-weight:700;font-size:var(--text-sm);margin-bottom:.3rem">Must hold valid Florida guide license</h4>
+          <p style="font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.6">All listed outfitters must hold and maintain a valid Florida freshwater or saltwater guide license as required by FWC.</p>
         </div>
       </div>
       <div class="rule-card">
@@ -409,16 +262,15 @@
 
     <!-- APPLY FORM -->
     <div id="apply-form" style="background:var(--color-primary);border-radius:var(--radius-xl);padding:clamp(2rem,5vw,3.5rem);text-align:center;color:#fff">
-      <h2 style="font-family:var(--font-display);font-weight:800;font-size:var(--text-xl);letter-spacing:.01em;margin-bottom:.75rem">Outfitter applications — temporarily unavailable</h2>
-      <p style="color:rgba(255,255,255,.78);font-size:var(--text-base);margin-bottom:1.75rem;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.6">Outfitter applications are temporarily unavailable through this form. Browse current experiences while we finish the application process.</p>
-      <a href="outfitter-terms.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.85rem 1.5rem;border-radius:999px;background:#fff;color:var(--color-primary);font-weight:800;text-decoration:none">Review outfitter requirements</a>
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:var(--text-xl);letter-spacing:.01em;margin-bottom:.75rem">Apply to be listed as an outfitter</h2>
+      <p style="color:rgba(255,255,255,.78);font-size:var(--text-base);margin-bottom:1.75rem;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.6">We're accepting applications from licensed Florida outfitters now. No fee to apply — we'll reach out when the directory goes live.</p>
+      <a class="btn-white" href="outfitter-portal.html">Create or manage your outfitter listing</a>
     </div>
   </div>
 
-  </main>
   <footer>
     <div class="footer-inner">
-      <span style="font-family:var(--font-display);font-weight:800;font-size:1.1rem"><span style="color:var(--color-text)">Lease</span><span style="color:var(--color-accent)">Wild</span></span>
+      <span style="font-family:var(--font-display);font-weight:800;font-size:1.1rem"><span style="color:var(--color-text)">Lease</span><span style="color:#c17f3a">Wild</span></span>
       <div class="footer-links">
         <a href="listings.html">Browse Land</a>
         <a href="outfitters.html">Outfitters</a>
@@ -431,86 +283,13 @@
   </footer>
 
   <script>
-    function toggleTheme(){ document.documentElement.setAttribute("data-theme","light"); }
-
+    function toggleTheme() {
+      var html = document.documentElement;
+      var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      try { if(window.LeaseWildConsent.allows('preferences')) localStorage.setItem('lw-theme', next); } catch(e) {}
+    }
 
   </script>
-<script>
-(function(){
- const root=document.getElementById('outfitter-directory');
- if(!root)return;
- function notice(text,retry){root.setAttribute('aria-busy','false');root.replaceChildren();const p=document.createElement('p');p.style.cssText='grid-column:1/-1;color:var(--color-text-muted)';p.textContent=text;p.setAttribute('role','status');root.appendChild(p);if(retry){const b=document.createElement('button');b.type='button';b.textContent='Try loading outfitters again';b.style.cssText='grid-column:1/-1;justify-self:start;margin-top:12px;min-height:48px;padding:12px 20px;border-radius:999px;border:1px solid var(--color-border);background:var(--color-primary);color:#fff;font-weight:700;cursor:pointer';b.addEventListener('click',()=>location.reload());root.appendChild(b)}}
- root.setAttribute('aria-busy','true');
- const search=document.getElementById('outfitter-search'),maxPrice=document.getElementById('outfitter-max-price'),clearSearch=document.getElementById('outfitter-search-clear');
- const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),30000);
- const url='https://kbkdfpmlyggfijkyjxoi.supabase.co/rest/v1/outfitter_listings?select=id,user_id,title,bio,price,price_label,counties,species,photos&status=eq.active&order=updated_at.desc,user_id.asc,id.asc';
- const key='sb_publishable_Q_jURQQCTqad2iY5KXXEew_-s70fPLm';
- // Fetch all pages before calculating per-outfitter ambiguity; partial inventory is unsafe.
- async function loadDirectory(){
-   const pageSize=60,maxRecords=600,items=[];
-   for(let offset=0;offset<maxRecords;offset+=pageSize){
-     const r=await fetch(url+'&limit='+pageSize+'&offset='+offset,{headers:{'apikey':key,'Accept':'application/json'},cache:'no-store',signal:controller.signal});
-     if(!r.ok)throw Error('Directory request '+r.status);
-     const page=await r.json();
-     if(!Array.isArray(page))throw Error('Malformed directory page');
-     // Offset pagination can shift while listings change; never render duplicate trips.
-     const seen=new Set(items.map(item=>item&&item.id));
-     for(const item of page){
-       if(!item||typeof item.id!=='string'||!item.id||seen.has(item.id))throw Error('Unstable or invalid outfitter listing pagination');
-       seen.add(item.id);
-     }
-     items.push(...page);
-     if(page.length<pageSize)return items;
-   }
-   // A full final page does not prove that more records exist. Probe one extra row.
-   const probe=await fetch(url+'&limit=1&offset='+maxRecords,{headers:{'apikey':key,'Accept':'application/json'},cache:'no-store',signal:controller.signal});
-   if(!probe.ok)throw Error('Directory pagination probe '+probe.status);
-   const extra=await probe.json();
-   if(!Array.isArray(extra))throw Error('Malformed directory pagination probe');
-   if(extra.length===0)return items;
-   // Fail closed rather than offer links when additional duplicates may be unseen.
-   throw Error('Directory exceeds safe pagination limit');
- }
- loadDirectory().then(data=>{
- clearTimeout(timeout);root.setAttribute('aria-busy','false');
- if(!Array.isArray(data)){notice('The directory returned an unexpected response. Please try again.',true);return}
- if(!data.length){notice('No approved outfitters are listed yet.');return}
- root.replaceChildren();
- // User-level detail links cannot distinguish multiple active experiences.
- const counts=new Map();for(const x of data){if(x&&typeof x.user_id==='string')counts.set(x.user_id,(counts.get(x.user_id)||0)+1)}
- let rendered=0;let unavailable=0;let prioritizedPhoto=false;
- for(const item of data){
- if(!item||typeof item.user_id!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(item.user_id))continue;
- rendered++;
- const displayTitle=typeof item.title==='string'&&item.title.trim()?item.title.trim():'Florida Outfitter';
- const card=document.createElement('article');card.className='experience-card';
- const ambiguous=(counts.get(item.user_id)||0)>1;if(ambiguous)unavailable++;
- const href=ambiguous?'#outfitter-directory':'outfitter-experience.html?id='+encodeURIComponent(item.user_id);
- const media=document.createElement(ambiguous?'div':'a');media.className='experience-card__media';if(!ambiguous){media.href=href;media.setAttribute('aria-label','View '+displayTitle);}
- const photoCandidates=Array.isArray(item.photos)?item.photos:[item.photos];const validPhotos=[...new Set(photoCandidates.filter(u=>typeof u==='string').filter(u=>{try{if(!u||/[\s\u0000-\u001f\u007f]/.test(u))return false;const parsed=new URL(u);return parsed.protocol==='https:'&&!!parsed.hostname&&!parsed.username&&!parsed.password;}catch{return false;}}))].slice(0,5);
- if(validPhotos.length){const img=document.createElement('img');img.alt='';img.loading=prioritizedPhoto?'lazy':'eager';if(!prioritizedPhoto){img.fetchPriority='high';prioritizedPhoto=true;}img.decoding='async';img.referrerPolicy='no-referrer';let photoIndex=0;img.addEventListener('error',()=>{photoIndex++;if(photoIndex<validPhotos.length){img.src=validPhotos[photoIndex];return;}img.remove();media.classList.add('experience-card__placeholder');media.textContent='LeaseWild experience';});img.src=validPhotos[0];media.append(img)}else{media.classList.add('experience-card__placeholder');media.textContent='LeaseWild experience'}
- const body=document.createElement('div');body.className='experience-card__body';
- const heading=document.createElement('div');heading.className='experience-card__heading';
- const title=document.createElement('h3');title.className='experience-card__title';const titleLink=document.createElement(ambiguous?'span':'a');if(!ambiguous)titleLink.href=href;titleLink.textContent=displayTitle;title.append(titleLink);heading.append(title);
- const price=document.createElement('div');price.className='experience-card__price';if(item.price!=null&&String(item.price).trim()!==''&&Number.isFinite(Number(item.price))&&Number(item.price)>=0){const strong=document.createElement('strong');strong.textContent=Number(item.price).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});const unit=document.createElement('span');unit.textContent=typeof item.price_label==='string'&&item.price_label.trim()?item.price_label.trim():'per trip';price.append(strong,unit)}else{price.textContent='Price on request'}heading.append(price);body.append(heading);
- const location=document.createElement('p');location.className='experience-card__location';const countyNames=(Array.isArray(item.counties)?item.counties:[item.counties]).filter(v=>typeof v==='string'&&v.trim()).map(v=>v.trim());location.textContent='⌖ '+(countyNames.length?countyNames.join(', '):'Florida');body.append(location);
- const speciesNames=(Array.isArray(item.species)?item.species:[item.species]).filter(v=>typeof v==='string'&&v.trim()).map(v=>v.trim());if(speciesNames.length){const species=document.createElement('p');species.className='experience-card__species';species.textContent=speciesNames.join(' · ');body.append(species)}
- if(typeof item.bio==='string'&&item.bio.trim()){const desc=document.createElement('p');desc.className='experience-card__description';desc.textContent=item.bio;body.append(desc)}
- const action=document.createElement(ambiguous?'span':'a');if(!ambiguous)action.href=href;action.className='experience-card__action';action.textContent=ambiguous?'Booking temporarily unavailable':'View experience';if(!ambiguous)action.setAttribute('aria-label','View experience: '+displayTitle);if(ambiguous){action.style.cssText='opacity:.65;cursor:not-allowed';const explanation=document.createElement('p');explanation.className='experience-card__description';explanation.textContent='This outfitter has multiple experiences. Booking is paused until each trip can be identified reliably.';body.append(explanation)}body.append(action);
- card.dataset.bookingUnavailable=ambiguous?'true':'false';
- card.dataset.listedPrice=item.price!=null&&String(item.price).trim()!==''&&Number.isFinite(Number(item.price))&&Number(item.price)>=0?String(Number(item.price)):'';
- card.dataset.search=[displayTitle,...countyNames,...speciesNames,typeof item.bio==='string'?item.bio:''].join(' ').toLocaleLowerCase('en-US').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
- card.append(media,body);root.append(card);
- }
- if(!rendered){notice('No valid outfitter experiences could be displayed. Please try again or contact LeaseWild.',true);return}
- const summary=document.createElement('p');summary.setAttribute('role','status');summary.setAttribute('aria-live','polite');summary.style.cssText='grid-column:1/-1;margin:0;color:var(--color-text-muted);font-weight:600';summary.textContent=rendered+' outfitter experience'+(rendered===1?'':'s')+' shown'+(unavailable?' · '+unavailable+' temporarily unavailable for booking':'');root.prepend(summary);
- const emptySearch=document.createElement('p');emptySearch.id='outfitter-filter-feedback';emptySearch.setAttribute('role','status');emptySearch.style.cssText='grid-column:1/-1;color:var(--color-text-muted)';emptySearch.hidden=true;root.append(emptySearch);
- function applySearch(){const q=search.value.toLocaleLowerCase('en-US').replace(/[^\p{L}\p{N}]+/gu,' ').trim();const terms=q.split(/\s+/).filter(Boolean);const rawMax=maxPrice.value.trim();const hasMax=rawMax!=='';const validMax=!hasMax||(Number.isFinite(Number(rawMax))&&Number(rawMax)>=0&&Number(rawMax)<=100000000&&/^\d+(?:\.\d{1,2})?$/.test(rawMax));const limit=hasMax&&validMax?Number(rawMax):Infinity;maxPrice.setAttribute('aria-invalid',String(!validMax));if(!validMax)maxPrice.setAttribute('aria-errormessage','outfitter-filter-feedback');else maxPrice.removeAttribute('aria-errormessage');let shown=0,shownUnavailable=0;for(const card of root.querySelectorAll('.experience-card')){const listed=card.dataset.listedPrice;const match=validMax&&(!search.value.trim()||terms.length>0)&&terms.every(term=>card.dataset.search.split(' ').some(word=>word.startsWith(term)))&&(!hasMax||(listed!==''&&Number(listed)<=limit));card.hidden=!match;if(match){shown++;if(card.dataset.bookingUnavailable==='true')shownUnavailable++;}}summary.textContent=shown+' of '+rendered+' outfitter experience'+(rendered===1?'':'s')+' shown'+(shownUnavailable?' · '+shownUnavailable+' temporarily unavailable for booking':'');emptySearch.hidden=shown!==0;emptySearch.textContent=shown?'':(!validMax?'Enter a maximum price from $0 to $100,000,000 with no more than two decimal places.':(search.value.trim()&&!terms.length?'Enter at least one letter or number to search experiences.':'No matching experiences. Adjust your search or maximum listed price.'));clearSearch.disabled=!search.value.trim()&&!rawMax;}
- search.disabled=false;maxPrice.disabled=false;clearSearch.disabled=true;search.addEventListener('input',applySearch);maxPrice.addEventListener('input',applySearch);clearSearch.addEventListener('click',()=>{search.value='';maxPrice.value='';applySearch();search.focus()});
- if(rendered<data.length){const warning=document.createElement('p');warning.setAttribute('role','note');warning.style.cssText='grid-column:1/-1;margin-top:1.25rem;color:var(--color-text-muted)';warning.textContent='Some experiences could not be displayed because their listing information is incomplete. Please try again later.';root.append(warning)}
- 
- }).catch(e=>{clearTimeout(timeout);console.error('Outfitter directory:',e);notice(e.name==='AbortError'?'The directory timed out. Please try again.':'Could not load the complete outfitter directory safely. Please try again or contact LeaseWild.',true)});
-})();
-</script>
-<script src="/leasewild-navigation.js?v=20261111-unified" defer></script></body>
+</body>
 </html>

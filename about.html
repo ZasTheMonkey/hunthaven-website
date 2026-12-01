@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-<head>
-  <link rel="stylesheet" href="/leasewild-consent.css">
-  <script src="/leasewild-consent.js"></script>
+<head><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/leasewild-consent.css"><script src="/leasewild-consent.js"></script>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
@@ -13,14 +12,14 @@
   <meta name="keywords" content="LeaseWild about, hunting land marketplace Florida, private land booking company Florida" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="LeaseWild" />
-  <link rel="canonical" href="https://leasewild.com/about.html" />
+  <link rel="canonical" href="https://leasewild-sandbox.pages.dev/about.html" />
 
   <!-- Open Graph -->
   <meta property="og:title" content="About LeaseWild — Florida's Private Hunting & Fishing Land Marketplace" />
   <meta property="og:description" content="LeaseWild is a Florida-based two-sided marketplace connecting landowners and outdoor enthusiasts for private hunting and fishing access. Founded by Zach Schmitt." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://leasewild.com/about.html" />
-  <meta property="og:image" content="https://leasewild.com/wildbook-logo.png" />
+  <meta property="og:url" content="https://leasewild-sandbox.pages.dev/about.html" />
+  <meta property="og:image" content="https://leasewild-sandbox.pages.dev/wildbook-logo.png" />
   <meta property="og:site_name" content="LeaseWild" />
   <meta property="og:locale" content="en_US" />
 
@@ -28,7 +27,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="About LeaseWild — Florida's Private Hunting & Fishing Land Marketplace" />
   <meta name="twitter:description" content="LeaseWild is a Florida-based two-sided marketplace connecting landowners and outdoor enthusiasts for private hunting and fishing access. Founded by Zach Schmitt." />
-  <meta name="twitter:image" content="https://leasewild.com/wildbook-logo.png" />
+  <meta name="twitter:image" content="https://leasewild-sandbox.pages.dev/wildbook-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
@@ -119,19 +118,6 @@
     footer{padding:var(--space-12) clamp(var(--space-4),4vw,var(--space-12));border-top:1px solid var(--color-border)}
     .footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:var(--space-6);flex-wrap:wrap}
 
-    /* Collapse the wide five-link/three-account header before it can overflow
-       tablet and compact-laptop viewports. The content grid remains fluid. */
-    @media(max-width:1350px){
-      .logo-full{display:none!important}
-      .logo-icon{display:block!important}
-      .nav-links{display:none}
-      .mobile-menu-btn{display:grid}
-      .nav-actions .btn-ghost,.nav-actions .btn-primary,.nav-actions .btn-accent{display:none!important}
-      .nav-mob-cta{display:none!important}
-      .nav-links.nav-open .nav-mob-cta{display:block!important}
-      .nav-links.nav-open .nav-divider{display:block;width:100%;height:1px;background:var(--color-border);margin:4px 0}
-    }
-
     @media(max-width:768px){
       .logo-full{display:none!important}
       .logo-icon{display:block!important}
@@ -148,7 +134,7 @@
     .nav-links.nav-open{display:flex!important;flex-direction:column;align-items:flex-start;position:absolute;top:100%;left:0;right:0;background:var(--color-bg);border-bottom:1px solid var(--color-border);padding:var(--space-4) clamp(var(--space-4),4vw,var(--space-12));gap:var(--space-4);z-index:99;}
     .nav-links.nav-open a{font-size:var(--text-base);padding:var(--space-2) 0;}
     </style>
-<link rel="stylesheet" href="/leasewild-theme.css?v=20261111-unified"><link rel="stylesheet" href="/leasewild-light-system.css?v=20261112-canonical"></head>
+</head>
 <body>
 
   <!-- NAV -->
@@ -171,6 +157,7 @@
         <a href="guest-portal.html" class="nav-mob-cta" style="color:var(--color-text-muted);font-weight:600">Hunter Login</a>
         <a href="outfitter-portal.html" class="nav-mob-cta" style="color:var(--color-water,#1a6b7a);font-weight:600">Outfitter Login</a>
         <a href="landowner-portal.html" class="nav-mob-cta" style="color:var(--color-text-muted);font-weight:600">Landowner Login</a>
+        <a href="demo.html" class="nav-mob-cta" style="color:var(--color-accent);font-weight:700">Demo</a>
         <a href="javascript:void(0)" class="nav-mob-cta" onclick="openWaitlist && openWaitlist('guest')" style="color:var(--color-primary);font-weight:700">Get early access</a>
       </div>
       <div class="nav-actions">
@@ -181,6 +168,7 @@
         <a href="outfitter-portal.html" class="btn btn-ghost" style="color:var(--color-water,#1a6b7a);border-color:var(--color-water,#1a6b7a)">Outfitter Login</a>
         <a href="landowner-portal.html" class="btn btn-ghost">Landowner Login</a>
         <button class="btn btn-primary" onclick="openWaitlist && openWaitlist('guest')">Get early access</button>
+        <a href="demo.html" class="btn btn-accent">Demo</a>
         <button class="mobile-menu-btn" aria-label="Open menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -377,12 +365,6 @@
           <p style="font-size:var(--text-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--color-accent);margin-bottom:var(--space-3)">CEO</p>
           <p style="font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.65">Passionate about connecting hunters and landowners. Leads all sales strategy and landowner acquisition across Florida.</p>
         </div>
-        <div class="value-card" style="text-align:center">
-          <div style="width:72px;height:72px;border-radius:50%;background:var(--color-water,#1a6b7a);display:grid;place-items:center;margin:0 auto var(--space-4);font-size:1.5rem;font-weight:800;color:#fff">AM</div>
-          <h3 style="font-size:var(--text-base);font-weight:700;margin-bottom:var(--space-1)">Aidan Martin</h3>
-          <p style="font-size:var(--text-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--color-water,#1a6b7a);margin-bottom:var(--space-3)">Chief Marketing Director</p>
-          <p style="font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.65">Drives brand awareness, digital marketing, and community growth for LeaseWild across the hunting and fishing community.</p>
-        </div>
       </div>
       <div class="fade-up" style="text-align:center;margin-top:var(--space-8)">
         <p style="font-size:var(--text-sm);color:var(--color-text-muted);margin-bottom:var(--space-4)">Interested in joining the team?</p>
@@ -416,6 +398,7 @@
         <a href="about.html">About</a>
       
         <span class="nav-divider"></span>
+        <a href="demo.html" class="nav-mob-cta" style="color:var(--color-accent);font-weight:700">Demo</a>
         <a href="javascript:void(0)" class="nav-mob-cta" onclick="openWaitlist && openWaitlist('guest')" style="color:var(--color-primary);font-weight:700">Get early access</a>
       </div>
       <span style="font-size:var(--text-xs);color:var(--color-text-faint)">© 2026 LeaseWild. All rights reserved.</span>
@@ -472,5 +455,5 @@
       });
     })();
   </script>
-<script src="/leasewild-navigation.js?v=20261111-unified" defer></script></body>
+</body>
 </html>

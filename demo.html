@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-<head>
-  <link rel="stylesheet" href="/leasewild-consent.css">
-  <script src="/leasewild-consent.js"></script>
+<head><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/leasewild-consent.css"><script src="/leasewild-consent.js"></script>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
@@ -112,10 +111,10 @@
     .section-title{font-family:var(--font-display);font-weight:800;font-size:var(--text-xl);letter-spacing:.01em;margin-bottom:.5rem}
     .section-sub{color:var(--color-text-muted);font-size:var(--text-base);margin-bottom:2rem}
   </style>
-<link rel="stylesheet" href="/leasewild-theme.css?v=20261111-light"><link rel="stylesheet" href="/leasewild-light-system.css?v=20261112-canonical"></head>
+</head>
 <body>
   <script>
-    try { var t = window.LeaseWildConsent.allows('preferences') ? localStorage.getItem('lw-theme') : null; if (t) document.documentElement.setAttribute('data-theme', t); } catch(e){}
+    try { var t = (window.LeaseWildConsent.allows('preferences') ? localStorage.getItem('lw-theme') : null); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e){}
   </script>
 
   <nav class="nav">
@@ -132,6 +131,7 @@
         <a href="about.html">About</a>
         <span class="nav-divider"></span>
         <a href="landowner-portal.html" class="nav-mob-cta" style="color:var(--color-text-muted);font-weight:600">Landowner Login</a>
+        <a href="demo.html" class="nav-mob-cta active" style="color:var(--color-accent);font-weight:700">Demo</a>
         <a href="javascript:void(0)" class="nav-mob-cta" onclick="openWaitlist('guest')" style="color:var(--color-primary);font-weight:700">Get early access</a>
       </div>
       <div class="nav-actions">
@@ -281,7 +281,7 @@
       var html = document.documentElement;
       var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       html.setAttribute('data-theme', next);
-      try { if (window.LeaseWildConsent.allows('preferences')) localStorage.setItem('lw-theme', next); } catch(e) {}
+      try { if(window.LeaseWildConsent.allows('preferences')) localStorage.setItem('lw-theme', next); } catch(e) {}
     }
     function toggleMenu() {
       document.getElementById('nav-links').classList.toggle('nav-open');

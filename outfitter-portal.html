@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-<head>
-  <link rel="stylesheet" href="/leasewild-consent.css">
-  <script src="/leasewild-consent.js"></script>
+<head><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/leasewild-consent.css"><script src="/leasewild-consent.js"></script>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
@@ -63,7 +62,7 @@
     .btn-primary:disabled{opacity:.6;cursor:not-allowed}
     .msg-box{padding:.75rem 1rem;border-radius:var(--radius-md);font-size:var(--text-sm);margin-bottom:1rem;display:none}
     .msg-box.error{background:var(--color-danger-light);color:var(--color-danger);border:1px solid #f5c6c6;display:block}
-    .msg-box.msg-success{background:var(--color-water-lt);color:var(--color-water);border:1px solid #9dd4dc;display:block}\n    .msg-box.msg-error{background:var(--color-danger-light);color:var(--color-danger);border:1px solid #f5c6c6;display:block}\n    .msg-box.success{background:var(--color-water-lt);color:var(--color-water);border:1px solid #9dd4dc;display:block}
+    .msg-box.success{background:var(--color-water-lt);color:var(--color-water);border:1px solid #9dd4dc;display:block}
 
     /* Disclaimer box */
     .disclaimer-box{background:color-mix(in oklab,var(--color-water) 8%,transparent);border:1.5px solid color-mix(in oklab,var(--color-water) 30%,transparent);border-radius:var(--radius-lg);padding:1.25rem 1.25rem 1rem;margin-bottom:1.25rem}
@@ -151,7 +150,7 @@
     .empty-state{text-align:center;padding:3rem 1rem}
     .empty-state p{color:var(--color-text-muted);font-size:var(--text-sm);margin-bottom:1.25rem}
   </style>
-<style>#portal-mob-bar,.portal-mob-bar{display:none!important}body{padding-bottom:0!important}</style><link rel="stylesheet" href="/leasewild-theme.css?v=20261111-unified"><link rel="stylesheet" href="/leasewild-light-system.css?v=20261112-canonical"></head>
+</head>
 <body>
 
   <!-- ── AUTH CARD ──────────────────────────────────────────── -->
@@ -277,7 +276,6 @@
 
     <div class="dash-tabs">
       <button class="dash-tab active" id="dtab-listing" onclick="switchDashTab('listing')">My Listing</button>
-      <button class="dash-tab" id="dtab-reservations" onclick="switchDashTab('reservations')">Reservations</button>
       <button class="dash-tab" id="dtab-messages" onclick="switchDashTab('messages')">
         Messages <span id="msg-badge" style="display:none;background:var(--color-accent);color:#fff;border-radius:var(--radius-full);font-size:.65rem;padding:.1rem .45rem;font-weight:700;margin-left:.3rem">!</span>
       </button>
@@ -288,20 +286,6 @@
 
     <!-- MY LISTING -->
     <div class="dash-panel active" id="dpanel-listing">
-      <div id="outfitter-listing-summary" style="border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:1.5rem;background:var(--color-surface-2)">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap">
-          <h3 id="out-summary-title" style="font-family:var(--font-display);font-size:var(--text-lg);margin:0">Your Outfitter listing</h3>
-          <span id="out-summary-status" style="border-radius:99px;padding:.3rem .7rem;background:#fff3d8;color:#815700;font-size:.8rem;font-weight:700">Loading</span>
-        </div>
-        <p id="out-summary-location" style="color:var(--color-text-muted);margin:.5rem 0"></p>
-        <p id="out-summary-species" style="color:var(--color-text-muted);margin:.3rem 0"></p>
-        <p id="out-summary-price" style="font-weight:700;margin:.5rem 0"></p>
-        <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
-          <button type="button" id="out-takedown-listing" onclick="changeOutfitterListingStatus('inactive')" style="padding:.65rem 1rem;background:white;color:#b33d2e;border:1px solid #b33d2e;border-radius:9px;font-weight:700" hidden>Take Down</button><button type="button" id="out-relist-listing" onclick="changeOutfitterListingStatus('pending')" style="padding:.65rem 1rem;background:#194638;color:white;border:0;border-radius:9px;font-weight:700" hidden>Request Relisting</button><button type="button" id="out-edit-listing" onclick="toggleOutfitterListingEditor(true)" style="padding:.65rem 1rem;background:#76552f;color:white;border:0;border-radius:9px;font-weight:700">Edit</button>
-          <a id="out-view-listing" href="outfitters.html" style="padding:.65rem 1rem;border:1px solid var(--color-border);border-radius:9px;color:var(--color-primary);font-weight:700;text-decoration:none">View listing</a>
-        </div>
-      </div>
-      <div id="outfitter-listing-editor" hidden>
       <!-- Listing status bar -->
       <div id="listing-status-bar" style="margin-bottom:.75rem"></div>
 
@@ -341,7 +325,6 @@
           <div class="field-inline"><label>Max Group Size</label><input type="number" id="lst-group-size" placeholder="4" min="1" max="20" /></div>
           <div class="field-inline"><label>Min Booking (days)</label><input type="number" id="lst-min-days" placeholder="1" min="1" /></div>
         </div>
-<div class="field-inline"><label>Hogs included per guest (optional)</label><input type="number" id="lst-included-hogs" min="0" max="20" value="0" placeholder="1"></div><div class="field-inline"><label>Price per additional hog ($)</label><input type="number" id="lst-extra-hog-price" min="0" step="0.01" placeholder="200"></div><p style="font-size:.85rem;color:#666">Example: 1 hog included per guest; each additional hog costs $200. This is shown to guests before requesting a trip.</p>
         <div class="field-inline"><label>Operating Counties in Florida</label><input type="text" id="lst-counties" placeholder="e.g. Marion, Alachua, Levy" /></div>
 
         <!-- Section 5: Links -->
@@ -360,7 +343,6 @@
         <input type="file" id="photo-file-input" accept="image/*" multiple style="display:none" onchange="handlePhotoUpload(event)" />
         <div id="photo-preview-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1rem"></div>
 
-<h4 style="margin:1.25rem 0 .5rem;font-family:var(--font-display)">Videos</h4><p style="font-size:var(--text-xs);color:var(--color-text-muted)">Upload up to 3 videos (MP4, MOV, WebM; 50 MB each). Videos will appear on your approved experience page.</p><input type="file" id="outfitter-video-input" accept="video/mp4,video/quicktime,video/webm" multiple onchange="handleOutfitterVideoUpload(event)" style="max-width:100%;margin:.7rem 0"/><div id="outfitter-video-preview" style="display:grid;gap:.75rem;margin-bottom:1rem"></div>
         <!-- Save button -->
         <div id="listing-msg" class="msg-box" style="margin-bottom:.75rem"></div>
         <div style="display:flex;gap:.75rem;flex-wrap:wrap">
@@ -369,7 +351,6 @@
         </div>
       </div>
 
-      </div>
       <!-- Platform Rules reminder -->
       <div class="profile-section">
         <h3>Platform Rules Reminder</h3>
@@ -385,42 +366,8 @@
       </div>
     </div>
 
-
-    <!-- RESERVATIONS -->
-    <div class="dash-panel" id="dpanel-reservations">
-<section id="outfitter-trip-requests" style="max-width:1150px;margin:2rem auto;padding:0 1rem">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem"><div><h2 style="font-family:var(--font-display);font-size:var(--text-xl);margin:0">Reservations <span id="out-trip-count" style="background:var(--color-accent);color:white;border-radius:99px;padding:.15rem .55rem;font:700 .75rem system-ui;display:none"></span></h2><p style="color:var(--color-text-muted);font-size:var(--text-sm)">Manage your reservations, guest details, and trip requests.</p></div><button id="refresh-trip-requests" type="button" style="padding:.65rem 1rem;background:var(--color-primary);color:#fff;border:0;border-radius:9px;font-weight:700">Refresh reservations</button></div>
-<div id="out-trip-tabs" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem"><button type="button" data-filter="requested">Pending</button><button type="button" data-filter="accepted">Accepted</button><button type="button" data-filter="declined">Declined</button><button type="button" data-filter="all">All</button></div>
-<div id="trip-requests-list" role="status">Sign in to view reservations.</div></section>
-<script>
-(function(){
-const root=document.getElementById('trip-requests-list'),refresh=document.getElementById('refresh-trip-requests'),tabs=document.getElementById('out-trip-tabs'),badge=document.getElementById('out-trip-count');let records=[],filter='all',cancellationByBooking={};
-function line(parent,label,value){const div=document.createElement('div');div.style.cssText='min-width:0;overflow-wrap:anywhere;word-break:break-word';const strong=document.createElement('strong');strong.textContent=label;div.append(strong,document.createElement('br'),document.createTextNode(value||'—'));parent.append(div)}
-function render(){root.replaceChildren();const pending=records.filter(x=>x.status==='requested').length;badge.textContent=pending;badge.style.display=pending?'inline':'none';for(const b of tabs.querySelectorAll('button')){const selected=b.dataset.filter===filter;b.style.cssText='padding:.55rem .9rem;border:1px solid var(--color-border);border-radius:99px;background:'+(selected?'var(--color-primary)':'var(--color-surface-2)')+';color:'+(selected?'#fff':'var(--color-text)')+';font-weight:700;cursor:pointer'}
-const rows=records.filter(x=>filter==='all'||x.status===filter);if(!rows.length){const empty=document.createElement('p');empty.textContent=filter==='requested'?'No pending requests.':'No reservations in this category.';empty.style.cssText='padding:1.5rem;text-align:center;color:var(--color-text-muted);background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:12px';root.append(empty);return}
-for(const item of rows){const card=document.createElement('article');card.style.cssText='background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:1.1rem 1.25rem;margin-bottom:.85rem;box-shadow:var(--shadow-sm)';const header=document.createElement('div');header.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap';const h=document.createElement('strong');h.textContent=item.guest_name||'Guest';const st=document.createElement('span');st.textContent=({requested:'Awaiting your approval',accepted:item.payment_status==='paid'?'Accepted — Paid':'Accepted — awaiting guest payment',declined:'Declined',cancelled:'Cancelled'})[item.status]||item.status;st.style.cssText='border-radius:99px;padding:.3rem .65rem;color:white;font-size:.75rem;font-weight:700;background:'+({requested:'#80531f',accepted:'#247343',declined:'#c0392b',cancelled:'#666'})[item.status];header.append(h,st);card.append(header);if(item.status==='accepted'){const payment=document.createElement('p');payment.textContent='Payment: '+(item.payment_status==='paid'?'Paid in Stripe TEST mode':'Not yet paid');card.append(payment)}
-const grid=document.createElement('div');grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1rem;margin:1rem 0;font-size:var(--text-sm);color:var(--color-text-muted)';line(grid,'Trip date',new Date(item.trip_date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}));line(grid,'Guests',String(item.guest_count));line(grid,'Email',item.contact_email);line(grid,'Booked',new Date(item.created_at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}));card.append(grid);if(item.notes){const notes=document.createElement('p');notes.textContent='Guest notes: '+item.notes;notes.style.cssText='padding:.75rem;background:var(--color-bg);border-radius:8px;overflow-wrap:anywhere';card.append(notes)}
-if(item.status==='requested'){const actions=document.createElement('div');actions.style.cssText='display:flex;flex-wrap:wrap;gap:.6rem';for(const [label,next,color] of [['Accept request','accepted','var(--color-primary)'],['Decline','declined','#a13d3d']]){const button=document.createElement('button');button.textContent=label;button.style.cssText='padding:.7rem 1rem;background:'+color+';color:#fff;border:0;border-radius:9px;font-weight:700;cursor:pointer';button.onclick=async()=>{if(!confirm(label+' for '+item.guest_name+'? The guest must pay separately after acceptance.'))return;button.disabled=true;const {data:{session}}=await sb.auth.getSession();if(!session){alert('Please sign in.');button.disabled=false;return}const {data,error}=await sb.from('outfitter_booking_requests').update({status:next}).eq('id',item.id).eq('outfitter_id',session.user.id).eq('status','requested').select('id');if(error||!data?.length){alert(error?.message||'Request already reviewed.');button.disabled=false;return}await load()};actions.append(button)}card.append(actions)}
-if(item.status==='accepted'||item.status==='requested'){
- const messageBtn=document.createElement('button');messageBtn.type='button';messageBtn.textContent='Message hunter';messageBtn.style.cssText='margin-top:12px;padding:10px 14px;border-radius:8px;background:#b6d5bc;color:#14251b;border:0;font-weight:700';
- messageBtn.onclick=function(){leasewildOutfitterBookingActions(sb,item.id,'message',item.payment_status==='paid')};card.append(messageBtn);
-}
-if(cancellationByBooking[item.id]){const c=cancellationByBooking[item.id];const note=document.createElement('p');note.style.cssText='padding:12px;border:1px solid #b97920;border-radius:8px;overflow-wrap:anywhere';note.textContent='Cancellation requested · '+c.status.replace(/_/g,' ')+' · Refund: '+c.refund_status.replace(/_/g,' ')+'. Review refund eligibility before taking action.';card.append(note)}
-root.append(card)}
-}
-async function load(){try{const {data:{session}}=await sb.auth.getSession();if(!session){root.textContent='Sign in to your Outfitter account to view reservations.';return}const {data,error}=await sb.from('outfitter_booking_requests').select('id,trip_date,guest_count,guest_name,contact_email,notes,status,payment_status,created_at').eq('outfitter_id',session.user.id).order('created_at',{ascending:false}).limit(100);if(error)throw error;records=data||[];cancellationByBooking={};const requests=await sb.from('outfitter_cancellation_requests').select('booking_id,status,refund_status').eq('outfitter_id',session.user.id).limit(100);if(!requests.error)(requests.data||[]).forEach(function(c){cancellationByBooking[c.booking_id]=c});render()}catch(e){root.textContent='Unable to load reservations: '+e.message}}
-tabs.onclick=e=>{const b=e.target.closest('button[data-filter]');if(!b)return;filter=b.dataset.filter;render()};refresh.onclick=load;document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});setTimeout(load,1000);
-})();
-</script>
-    </div>
     <!-- MESSAGES -->
     <div class="dash-panel" id="dpanel-messages">
-    <!-- OUTFITTER BOOKING CONVERSATIONS: distinct from landowner message threads -->
-    <section id="outfitter-booking-inbox" style="display:none;padding:16px 0" aria-label="Outfitter booking messages">
-      <h3 style="margin:0 0 12px">Outfitter trip conversations</h3>
-      <div id="outfitter-booking-inbox-list" role="status">Loading conversations…</div>
-    </section>
-    
       <div id="thread-list-view">
         <div class="thread-list" id="thread-list"><div class="empty-state"><p>No messages yet.</p></div></div>
       </div>
@@ -555,7 +502,7 @@ tabs.onclick=e=>{const b=e.target.closest('button[data-filter]');if(!b)return;fi
       var msg = document.getElementById('auth-msg');
       if (msg) msg.style.display = 'none';
     }
-    var sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    var sb = (window.LeaseWildGetClient||supabase.createClient)('https://kbkdfpmlyggfijkyjxoi.supabase.co', 'sb_publishable_Q_jURQQCTqad2iY5KXXEew_-s70fPLm');
     var currentUser = null;
     var currentConvId = null;
     var msgPollTimer = null;
@@ -570,39 +517,24 @@ tabs.onclick=e=>{const b=e.target.closest('button[data-filter]');if(!b)return;fi
 
     function showAuthMsg(txt, type) {
       var el = document.getElementById('auth-msg');
-      el.textContent = txt; el.className = 'msg-box ' + type; el.style.display = 'block';
-    }
-
-    async function outfitterMembership(user) {
-      var result = await sb.from('portal_accounts').select('account_type,verification_status,email_verified_at').eq('user_id', user.id).eq('account_type','outfitter').maybeSingle();
-      if (result.error) throw result.error;
-      return result.data;
+      el.textContent = txt; el.className = 'msg-box ' + type;
     }
 
     async function signIn() {
       var email = document.getElementById('si-email').value.trim();
-      var pass = document.getElementById('si-pass').value;
-      if (!email || !pass) { showAuthMsg('Please enter email and password.', 'error'); return; }
-      var btn = document.getElementById('si-btn');
-      btn.disabled = true; btn.textContent = 'Signing in…';
-      try {
-        var { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
-        if (error) { showAuthMsg(error.message, 'error'); return; }
-        var membership = await outfitterMembership(data.user);
-        if (!membership) {
-          showAuthMsg('Your email is registered, but you have not created an Outfitter account. Choose Create Account to register this separate role with the same email and password.', 'error');
-          return;
-        }
-        if (!membership.email_verified_at) {
-          showAuthMsg('Your Outfitter profile exists, but its separate email confirmation is still pending. Check your inbox for the Outfitter activation email.', 'error');
-          return;
-        }
-        loadDashboard(data.user);
-      } catch (err) {
-        showAuthMsg('Unable to verify your Outfitter account: ' + (err.message || 'Please try again.'), 'error');
-      } finally {
-        btn.disabled = false; btn.textContent = 'Sign In';
+      var pass  = document.getElementById('si-pass').value;
+      if (!email || !pass) { showAuthMsg('Please enter email and password.','error'); return; }
+      var btn = document.getElementById('si-btn'); btn.disabled = true; btn.textContent = 'Signing in…';
+      var { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
+      btn.disabled = false; btn.textContent = 'Sign In';
+      if (error) { showAuthMsg(error.message, 'error'); return; }
+      // Check role
+      var meta = data.user?.user_metadata || {};
+      if (meta.role && meta.role !== 'outfitter') {
+        showAuthMsg('This account is not an outfitter account. Please use the correct portal.', 'error');
+        await sb.auth.signOut(); return;
       }
+      loadDashboard(data.user);
     }
 
     function showSignupMsg(txt, type) {
@@ -614,83 +546,40 @@ tabs.onclick=e=>{const b=e.target.closest('button[data-filter]');if(!b)return;fi
     }
 
     async function signUp() {
-      var first = document.getElementById('su-first').value.trim();
-      var last = document.getElementById('su-last').value.trim();
-      var phone = document.getElementById('su-phone').value.trim();
-      var email = document.getElementById('su-email').value.trim();
-      var pass = document.getElementById('su-pass').value;
+      var first    = document.getElementById('su-first').value.trim();
+      var last     = document.getElementById('su-last').value.trim();
+      var phone    = document.getElementById('su-phone').value.trim();
+      var email    = document.getElementById('su-email').value.trim();
+      var pass     = document.getElementById('su-pass').value;
       var business = document.getElementById('su-business').value.trim();
-      var type = document.getElementById('su-type').value;
-      var license = document.getElementById('su-license').value.trim();
-      var city = document.getElementById('su-city').value.trim();
+      var type     = document.getElementById('su-type').value;
+      var license  = document.getElementById('su-license').value.trim();
+      var city     = document.getElementById('su-city').value.trim();
+      var agreeP   = document.getElementById('su-agree-platform').checked;
+      var agreeT   = document.getElementById('su-agree-terms').checked;
+
       if (!first || !last || !phone || !email || !pass || !business || !type || !city) {
-        showSignupMsg('Please fill in all required fields.', 'error'); return;
+        showSignupMsg('Please fill in all required fields.','error'); return;
       }
-      if (!document.getElementById('su-agree-platform').checked || !document.getElementById('su-agree-terms').checked) {
-        showSignupMsg('Please accept both agreements.', 'error'); return;
+      if (!agreeP || !agreeT) {
+        showSignupMsg('You must agree to both the Platform Rules and Terms of Service to create an account.','error'); return;
       }
-      if (pass.length < 8) {
-        showSignupMsg('Password must be at least 8 characters.', 'error'); return;
+      var passRe = /^(?=.*[!@#$%^&*()_\-+=\[\]{}|;:,.<>?]).{8,}$/;
+      if (!passRe.test(pass)) {
+        showSignupMsg('Password must be at least 8 characters and include at least 1 special character.','error'); return;
       }
-      var btn = document.getElementById('su-btn');
-      btn.disabled = true; btn.textContent = 'Creating account…';
-      try {
-        // Every portal profile requires explicit registration, regardless of whether
-        // the email already belongs to a different LeaseWild portal.
-        var user;
-        var login = await sb.auth.signInWithPassword({ email: email, password: pass });
-        if (!login.error && login.data.user) {
-          user = login.data.user;
-        } else {
-          // Supabase does not reveal whether an email exists. Attempt new-user signup,
-          // but never treat an obfuscated repeated signup as successful registration.
-          var signup = await sb.auth.signUp({
-            email: email, password: pass,
-            options: {
-              data: {full_name: first + ' ' + last, first_name: first, last_name: last, phone: phone},
-              emailRedirectTo: 'https://leasewild-sandbox.pages.dev/outfitter-portal.html'
-            }
-          });
-          if (signup.error) { showSignupMsg(signup.error.message, 'error'); return; }
-          if (!signup.data.user || !signup.data.user.identities || !signup.data.user.identities.length) {
-            showSignupMsg('This email may already have a LeaseWild login. Enter its existing password (or reset it using Sign In). No Outfitter account was created.', 'error');
-            return;
-          }
-          if (!signup.data.session) {
-            showSignupMsg('Please confirm your new email, then return and submit this Outfitter registration again. No Outfitter profile has been created yet.', 'success');
-            return;
-          }
-          user = signup.data.user;
+      var btn = document.getElementById('su-btn'); btn.disabled = true; btn.textContent = 'Creating account…';
+      var { data, error } = await sb.auth.signUp({
+        email, password: pass,
+        options: {
+          data: { full_name: first+' '+last, first_name: first, last_name: last, phone, role: 'outfitter', business_name: business, outfitter_type: type, license_number: license, city },
+          emailRedirectTo: 'https://leasewild-sandbox.pages.dev/outfitter-portal.html'
         }
-        var existing = await outfitterMembership(user);
-        if (existing) {
-          if (existing.email_verified_at) {
-            showSignupMsg('Your Outfitter account already exists. Select Sign In.', 'success');
-            return;
-          }
-          var resend = await sb.functions.invoke('portal-account-activation', {body:{account_type:'outfitter'}});
-          showSignupMsg(resend.data?.ok ? 'Outfitter activation email sent. Check your inbox.' : 'Your Outfitter registration is pending, but email delivery failed: ' + (resend.data?.error || resend.error?.message || 'Please contact support.'), resend.data?.ok ? 'success' : 'error');
-          return;
-        }
-        var result = await sb.from('portal_accounts').insert({
-          user_id: user.id, account_type: 'outfitter', display_name: first + ' ' + last,
-          business_name: business, outfitter_type: type, license_number: license,
-          city: city, phone: phone, verification_status: 'pending'
-        });
-        if (result.error) { showSignupMsg('Unable to create Outfitter profile: ' + result.error.message, 'error'); return; }
-        var sent = await sb.functions.invoke('portal-account-activation', {body:{account_type:'outfitter'}});
-        if (sent.error || !sent.data || !sent.data.ok) {
-          showSignupMsg('Your Outfitter registration is saved, but the confirmation email could not be sent. Please contact support before trying again. ' + (sent.data?.error || sent.error?.message || ''), 'error');
-          return;
-        }
-        doSwitchTab('signin');
-        document.getElementById('si-email').value = email;
-        showAuthMsg('Outfitter registration submitted. Check your email for a separate Outfitter activation link before signing in.', 'success');
-      } catch (err) {
-        showSignupMsg('Registration failed: ' + (err.message || 'Please try again.'), 'error');
-      } finally {
-        btn.disabled = false; btn.textContent = 'Create Outfitter Account';
-      }
+      });
+      btn.disabled = false; btn.textContent = 'Create Outfitter Account';
+      if (error) { showSignupMsg(error.message,'error'); return; }
+      showSignupMsg('Account created! Check your email to confirm, then sign in.','success');
+      doSwitchTab('signin');
     }
 
     async function resetPassword() {
@@ -744,43 +633,12 @@ tabs.onclick=e=>{const b=e.target.closest('button[data-filter]');if(!b)return;fi
       loadOutfitterListing(user.id);
     }
 
-    async function loadOutfitterBookingInbox() {
-      var panel=document.getElementById('outfitter-booking-inbox');
-      var list=document.getElementById('outfitter-booking-inbox-list');
-      if(!panel||!list||!sb)return;
-      panel.style.display='block';
-      list.textContent='Loading conversations…';
-      try {
-        var result=await sb.auth.getUser();
-        var user=result.data?.user;
-        if(!user){list.textContent='Sign in to view outfitter conversations.';return;}
-        var bookings=await sb.from('outfitter_booking_requests').select('id,guest_name,trip_date,status,payment_status').eq('outfitter_id',user.id).in('status',['accepted','requested']).order('trip_date',{ascending:false}).limit(100);
-        if(bookings.error)throw bookings.error;
-        list.replaceChildren();
-        if(!bookings.data?.length){list.textContent='No outfitter reservations to message yet.';return;}
-        var ids=bookings.data.map(function(b){return b.id});
-        var messages=await sb.from('outfitter_booking_messages').select('booking_id,created_at').in('booking_id',ids).order('created_at',{ascending:false}).limit(500);
-        if(messages.error)throw messages.error;
-        var counts={};(messages.data||[]).forEach(function(m){counts[m.booking_id]=(counts[m.booking_id]||0)+1});
-        bookings.data.sort(function(a,b){return (counts[b.id]||0)-(counts[a.id]||0)});
-        bookings.data.forEach(function(b){
-          var item=document.createElement('div');item.style.cssText='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border:1px solid var(--color-border);border-radius:12px;padding:14px;margin-bottom:10px';
-          var info=document.createElement('div');info.style.cssText='min-width:0;overflow-wrap:anywhere';
-          var name=document.createElement('strong');name.textContent=b.guest_name||'Guest';info.append(name);
-          var date=document.createElement('p');date.textContent=b.trip_date+' · '+(counts[b.id]||0)+' message(s)';date.style.margin='4px 0';info.append(date);item.append(info);
-          var button=document.createElement('button');button.type='button';button.textContent='Open conversation';button.style.cssText='padding:10px 14px;border:0;border-radius:8px;background:#b6d5bc;color:#14251b;font-weight:700';
-          button.onclick=function(){leasewildOutfitterBookingActions(sb,b.id,'message',b.payment_status==='paid')};item.append(button);list.append(item);
-        });
-      }catch(e){list.textContent='Unable to load outfitter conversations: '+e.message;}
-    }
-
     function switchDashTab(t) {
-      ['listing','reservations','messages','promo','profile','settings'].forEach(function(x) {
+      ['listing','messages','promo','profile','settings'].forEach(function(x) {
         document.getElementById('dtab-'+x).classList.toggle('active', x===t);
         document.getElementById('dpanel-'+x).classList.toggle('active', x===t);
       });
-      if (t === 'messages') { loadThreads(); loadOutfitterBookingInbox(); }
-      if (t === 'reservations') document.getElementById('refresh-trip-requests')?.click();
+      if (t === 'messages') loadThreads();
       if (t === 'promo') loadPromoCodes('out');
     }
 
@@ -954,15 +812,12 @@ tabs.onclick=e=>{const b=e.target.closest('button[data-filter]');if(!b)return;fi
         .eq('user_id', userId)
         .maybeSingle();
 
-      updateOutfitterSummary(data);
       if (data) {
         document.getElementById('lst-title').value = data.title || '';
         document.getElementById('lst-bio').value = data.bio || '';
         document.getElementById('lst-price').value = data.price || '';
         document.getElementById('lst-price-label').value = data.price_label || 'per day';
         document.getElementById('lst-group-size').value = data.max_group_size || '';
-        document.getElementById('lst-included-hogs').value = data.included_hogs_per_guest || 0;
-        document.getElementById('lst-extra-hog-price').value = data.extra_hog_price ?? '';
         document.getElementById('lst-min-days').value = data.min_days || '';
         document.getElementById('lst-counties').value = data.counties || '';
         document.getElementById('lst-website').value = data.website || '';
@@ -1009,15 +864,12 @@ tabs.onclick=e=>{const b=e.target.closest('button[data-filter]');if(!b)return;fi
         price: parseFloat(document.getElementById('lst-price').value) || null,
         price_label: document.getElementById('lst-price-label').value,
         max_group_size: parseInt(document.getElementById('lst-group-size').value) || null,
-        included_hogs_per_guest: Number(document.getElementById('lst-included-hogs').value)||0,
-        extra_hog_price: document.getElementById('lst-extra-hog-price').value === '' ? null : Number(document.getElementById('lst-extra-hog-price').value),
         min_days: parseInt(document.getElementById('lst-min-days').value) || 1,
         counties: document.getElementById('lst-counties').value.trim(),
         website: document.getElementById('lst-website').value.trim(),
         instagram: document.getElementById('lst-instagram').value.trim(),
         species: species,
         photos: currentListingPhotos || [],
-        videos: currentListingVideos || [],
         updated_at: new Date().toISOString()
       };
       var { error } = await sb.from('outfitter_listings').upsert(payload, { onConflict: 'user_id' });
@@ -1034,7 +886,6 @@ tabs.onclick=e=>{const b=e.target.closest('button[data-filter]');if(!b)return;fi
     }
 
     var currentListingPhotos = [];
-    var currentListingVideos = [];
 
     function addPhotoPreview(url) {
       var grid = document.getElementById('photo-preview-grid');
@@ -1072,23 +923,17 @@ tabs.onclick=e=>{const b=e.target.closest('button[data-filter]');if(!b)return;fi
       event.target.value = '';
     }
 
-
-function renderOutfitterVideos(){const root=document.getElementById('outfitter-video-preview');if(!root)return;root.replaceChildren();for(const url of currentListingVideos){const wrap=document.createElement('div');wrap.style.cssText='border:1px solid var(--color-border);border-radius:12px;padding:.6rem';const video=document.createElement('video');video.src=url;video.controls=true;video.preload='metadata';video.playsInline=true;video.style.cssText='width:100%;max-height:240px;border-radius:8px;background:#111';const remove=document.createElement('button');remove.type='button';remove.textContent='Remove video';remove.style.cssText='display:block;margin-top:.5rem;padding:.5rem .8rem;border:1px solid #a33;color:#a33;border-radius:8px;background:transparent';remove.onclick=()=>{currentListingVideos=currentListingVideos.filter(x=>x!==url);renderOutfitterVideos()};wrap.append(video,remove);root.append(wrap)}}
-async function handleOutfitterVideoUpload(event){if(!currentUser){showListingMsg('Sign in before uploading videos.','error');return}const files=Array.from(event.target.files||[]);event.target.value='';if(currentListingVideos.length+files.length>3){showListingMsg('Maximum 3 videos per listing.','error');return}for(const file of files){if(!['video/mp4','video/quicktime','video/webm'].includes(file.type)||file.size>50*1024*1024){showListingMsg('Videos must be MP4, MOV, or WebM and under 50 MB.','error');continue}const ext=file.type==='video/mp4'?'mp4':file.type==='video/webm'?'webm':'mov';const path=currentUser.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;showListingMsg('Uploading '+file.name+'…','success');const {error}=await sb.storage.from('outfitter-videos').upload(path,file,{contentType:file.type,upsert:false});if(error){showListingMsg('Video upload failed: '+error.message,'error');continue}const {data}=sb.storage.from('outfitter-videos').getPublicUrl(path);currentListingVideos.push(data.publicUrl);renderOutfitterVideos();showListingMsg('Video uploaded. Select Save listing to publish your changes.','success')}}
-
     // ── INIT ─────────────────────────────────────────────────
     (async function() {
-      try {
-        var { data } = await sb.auth.getSession();
-        if (data && data.session) {
-          var membership = await outfitterMembership(data.session.user);
-          if (membership && membership.email_verified_at) loadDashboard(data.session.user);
+      var { data } = await sb.auth.getSession();
+      if (data && data.session) {
+        var meta = data.session.user.user_metadata || {};
+        if (meta.role && meta.role !== 'outfitter') {
+          // Wrong portal — silently ignore, show auth card
+          await sb.auth.signOut();
+          return;
         }
-        var activation = new URLSearchParams(window.location.search).get('activation');
-        if (activation === 'success') showAuthMsg('Outfitter email confirmed! Sign in to access your Outfitter account.', 'success');
-        else if (activation) showAuthMsg('Activation link expired or invalid. Please contact support for a new confirmation link.', 'error');
-      } catch (err) {
-        showAuthMsg('Could not load Outfitter account. Please sign in again.', 'error');
+        loadDashboard(data.session.user);
       }
     })();
   </script>
@@ -1135,7 +980,7 @@ async function handleOutfitterVideoUpload(event){if(!currentUser){showListingMsg
 
   <script>
   var _outPromoType = 'percent';
-  var SUPABASE_ANON = SUPABASE_ANON_KEY;
+  var SUPABASE_ANON = 'sb_publishable_Q_jURQQCTqad2iY5KXXEew_-s70fPLm';
 
   function openOutPromoModal() {
     document.getElementById('out-promo-modal').style.display = 'flex';
@@ -1173,19 +1018,49 @@ async function handleOutfitterVideoUpload(event){if(!currentUser){showListingMsg
   }
 
   async function saveOutPromoCode() {
-    const el=id=>document.getElementById(id),message=el('out-promo-msg');
-    const code=el('out-promo-code').value.trim().toUpperCase(),discount=Number(el('out-promo-amount').value);
-    const maxUses=el('out-promo-uses').value?Number(el('out-promo-uses').value):null,expires=el('out-promo-expires').value||null;
-    const {data:{session}}=await sb.auth.getSession();
-    if(!session){message.textContent='Sign in to create a code.';message.style.display='block';return}
-    const listingIds=[session.user.id];
-    if(!/^[A-Z0-9]{3,20}$/.test(code)||!Number.isFinite(discount)||discount<=0||(_outPromoType==='percent'&&discount>100)||listingIds.length!==1||(maxUses!==null&&(!Number.isInteger(maxUses)||maxUses<1))){message.textContent='Enter a valid code and discount, and select exactly one listing.';message.style.display='block';return}
-    message.style.display='block';message.textContent='Saving…';
-    const payload={code,discount_type:_outPromoType,discount_amount:discount,discount_pct:_outPromoType==='percent'?discount:0,listing_ids:listingIds,owner_id:session.user.id,owner_email:session.user.email,owner_role:'outfitter',max_uses:maxUses,uses:0,active:true,expires_at:expires};
-    const {error}=await sb.from('promo_codes').insert(payload);
-    if(error){message.textContent=error.code==='23505'?'That code already exists.':'Unable to create code: '+error.message;return}
-    message.textContent='Promo code created for your listing.';
-    setTimeout(()=>{closeOutPromoModal();loadPromoCodes('out')},700);
+    var code = document.getElementById('out-promo-code').value.trim();
+    var amount = parseFloat(document.getElementById('out-promo-amount').value);
+    var maxUses = parseInt(document.getElementById('out-promo-uses').value) || null;
+    var expires = document.getElementById('out-promo-expires').value || null;
+    var msg = document.getElementById('out-promo-msg');
+
+    if (!code) { msg.style.display='block'; msg.style.color='#c0392b'; msg.textContent='Please enter a promo code.'; return; }
+    if (!amount || amount <= 0) { msg.style.display='block'; msg.style.color='#c0392b'; msg.textContent='Please enter a valid discount amount.'; return; }
+    if (_outPromoType === 'percent' && amount > 100) { msg.style.display='block'; msg.style.color='#c0392b'; msg.textContent='Percentage cannot exceed 100%.'; return; }
+
+    var session = await sb.auth.getSession();
+    var email = session.data.session ? session.data.session.user.email : '';
+
+    var payload = {
+      code: code,
+      discount_type: _outPromoType,
+      discount_amount: amount,
+      discount_pct: _outPromoType === 'percent' ? amount : 0,
+      listing_ids: [],
+      owner_email: email,
+      owner_role: 'outfitter',
+      max_uses: maxUses,
+      uses: 0,
+      active: true,
+      expires_at: expires
+    };
+
+    msg.style.display='block'; msg.style.color='var(--color-text-muted)'; msg.textContent='Saving…';
+
+    var r = await fetch(SUPABASE_URL + '/rest/v1/promo_codes', {
+      method: 'POST',
+      headers: { apikey: SUPABASE_ANON, Authorization: 'Bearer ' + SUPABASE_ANON, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify(payload)
+    });
+
+    if (r.ok) {
+      msg.style.color = '#27ae60'; msg.textContent = 'Promo code created!';
+      setTimeout(function() { closeOutPromoModal(); loadPromoCodes('out'); }, 1200);
+    } else {
+      var err = await r.text();
+      msg.style.color = '#c0392b';
+      msg.textContent = err.includes('unique') ? 'That code already exists. Try a different one.' : 'Error saving code. Try again.';
+    }
   }
 
   async function loadPromoCodes(role) {
@@ -1194,7 +1069,10 @@ async function handleOutfitterVideoUpload(event){if(!currentUser){showListingMsg
     var session = await sb.auth.getSession();
     var email = session.data.session ? session.data.session.user.email : null;
     if (!email) return;
-    var {data:codes,error}=await sb.from('promo_codes').select('*').eq('owner_id',session.data.session.user.id).eq('owner_role','outfitter').order('created_at',{ascending:false});if(error){container.textContent='Could not load promo codes: '+error.message;return}codes=codes||[];
+    var res = await fetch(SUPABASE_URL + '/rest/v1/promo_codes?owner_email=eq.' + encodeURIComponent(email) + '&order=created_at.desc', {
+      headers: { apikey: SUPABASE_ANON, Authorization: 'Bearer ' + SUPABASE_ANON }
+    });
+    var codes = await res.json();
     if (!codes.length) {
       container.innerHTML = '<p style="color:var(--color-text-muted);font-size:var(--text-sm);text-align:center;padding:2rem 0">No promo codes yet.</p>';
       return;
@@ -1212,37 +1090,15 @@ async function handleOutfitterVideoUpload(event){if(!currentUser){showListingMsg
     }).join('');
   }
 
-  async function toggleOutPromoActive(id,currentActive){const {error}=await sb.from('promo_codes').update({active:!currentActive}).eq('id',id);if(error){alert(error.message);return}loadPromoCodes('out')}
+  async function toggleOutPromoActive(id, currentActive) {
+    await fetch(SUPABASE_URL + '/rest/v1/promo_codes?id=eq.' + id, {
+      method: 'PATCH',
+      headers: { apikey: SUPABASE_ANON, Authorization: 'Bearer ' + SUPABASE_ANON, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ active: !currentActive })
+    });
+    loadPromoCodes('out');
+  }
   </script>
 
-
-<script>
-function toggleOutfitterListingEditor(open){const editor=document.getElementById('outfitter-listing-editor');if(!editor)return;editor.hidden=!open;if(open)editor.scrollIntoView({behavior:'smooth',block:'start'})}
-function updateOutfitterSummary(data){
- const get=id=>document.getElementById(id);
- const statusEl=get('out-summary-status');
- if(!data){
-   get('out-summary-title').textContent='Create your first Outfitter listing';
-   statusEl.textContent='Not published';
-   get('out-view-listing').hidden=true;
-   toggleOutfitterListingEditor(true);
-   return;
- }
- const status=data.status||'pending';
- get('out-takedown-listing').hidden=status!=='active';
- get('out-relist-listing').hidden=status!=='inactive';
- get('out-summary-title').textContent=data.title||'Your Outfitter listing';
- get('out-summary-location').textContent=data.counties||'Florida';
- get('out-summary-species').textContent=Array.isArray(data.species)?data.species.join(', '):'';
- get('out-summary-price').textContent=data.price!=null?('From $'+Number(data.price).toLocaleString()+' '+(data.price_label||'')):'';
- statusEl.textContent=({active:'Live',pending:'Pending',inactive:'Taken down'})[status]||status;
- statusEl.style.background=status==='active'?'#e8f5e9':'#fff3d8';
- statusEl.style.color=status==='active'?'#2d7a3a':'#815700';
- get('out-view-listing').hidden=status!=='active';
- get('out-view-listing').href='outfitter-experience.html?id='+encodeURIComponent(data.user_id);
- toggleOutfitterListingEditor(false);
-}
-async function changeOutfitterListingStatus(status){if(!currentUser)return;if(!confirm(status==='inactive'?'Take down this listing? Existing requests will remain visible.':'Submit this listing for approval again?'))return;const {error}=await sb.from('outfitter_listings').update({status,updated_at:new Date().toISOString()}).eq('user_id',currentUser.id);if(error){alert('Unable to update listing: '+error.message);return}const {data}=await sb.from('outfitter_listings').select('*').eq('user_id',currentUser.id).maybeSingle();updateOutfitterSummary(data)}
-</script><script src="outfitter-booking-actions.js"></script>
-<script src="/leasewild-navigation.js?v=20261111-unified" defer></script></body>
+<script src="/leasewild-booking-client.js" defer></script></body>
 </html>

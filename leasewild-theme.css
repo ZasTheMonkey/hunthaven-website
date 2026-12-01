@@ -1,4 +1,4 @@
-/* LeaseWild sandbox shared visual identity. Reference: homepage editorial light design.
+/* LeaseWild production shared visual identity. Reference: homepage editorial light design.
    Applied after page-local CSS so authenticated and discovery surfaces remain consistent. */
 :root,[data-theme="light"],[data-theme="dark"]{
  color-scheme:light;
@@ -113,7 +113,7 @@ html body #lw-site-menu-panel a:hover,html body #lw-site-menu-panel a:focus-visi
 html body #lw-site-menu-panel .lw-menu-heading{color:#63766b!important}
 html body #lw-site-menu-toggle{color-scheme:dark!important;background:#26352e!important;color:#fff!important;border-color:#44584d!important}
 
-/* Unified light-only sandbox UI. This file is loaded after page-local styles. */
+/* Unified light-only production UI. This file is loaded after page-local styles. */
 html,html[data-theme],html[data-theme="dark"],html[data-theme="light"]{color-scheme:light!important}
 html body{background:#f8faf7;color:#193d32}
 html body .nav,html body .dash-nav{background:#fff!important;color:#193d32!important;border-color:#d5ded7!important}

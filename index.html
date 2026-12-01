@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><meta name="robots" content="noindex,nofollow">
   <link rel="stylesheet" href="/leasewild-consent.css">
   <script src="/leasewild-consent.js"></script>
   <meta charset="UTF-8" />
@@ -13,7 +13,7 @@
   <meta name="keywords" content="private hunting land Florida, book hunting land Florida, hunting lease Florida, rent hunting land Florida, day hunting lease Florida, hunting land rental Florida, Florida deer hunting lease, hog hunting Florida private land, bass fishing pond rental Florida, turkey hunting Florida, private fishing water Florida, hunting land by owner Florida, hunting access Florida, short term hunting lease Florida" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="author" content="LeaseWild" />
-  <link rel="canonical" href="https://leasewild.com/" />
+  <link rel="canonical" href="https://leasewild-sandbox.pages.dev/" />
 
   <!-- Geo / Local SEO -->
   <meta name="geo.region" content="US-FL" />
@@ -25,8 +25,8 @@
   <meta property="og:title" content="LeaseWild — Book Private Hunting Land & Fishing Water in Florida" />
   <meta property="og:description" content="Explore private hunting and fishing properties in Florida. View available land access, property details, and booking options." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://leasewild.com/" />
-  <meta property="og:image" content="https://leasewild.com/wildbook-logo.png" />
+  <meta property="og:url" content="https://leasewild-sandbox.pages.dev/" />
+  <meta property="og:image" content="https://leasewild-sandbox.pages.dev/wildbook-logo.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="LeaseWild — Private Hunting & Fishing Land in Florida" />
@@ -38,16 +38,16 @@
   <meta name="twitter:site" content="@leasewild" />
   <meta name="twitter:title" content="LeaseWild — Book Private Hunting & Fishing Land in Florida" />
   <meta name="twitter:description" content="Explore private hunting and fishing land access in Florida. Browse properties and available booking options." />
-  <meta name="twitter:image" content="https://leasewild.com/wildbook-logo.png" />
+  <meta name="twitter:image" content="https://leasewild-sandbox.pages.dev/wildbook-logo.png" />
 
   <!-- Schema: LocalBusiness -->
   <script type="application/ld+json">{
     "@context": "https://schema.org",
     "@type": ["Organization", "LocalBusiness"],
     "name": "LeaseWild",
-    "url": "https://leasewild.com",
-    "logo": "https://leasewild.com/wildbook-logo.png",
-    "image": "https://leasewild.com/wildbook-logo.png",
+    "url": "https://leasewild-sandbox.pages.dev",
+    "logo": "https://leasewild-sandbox.pages.dev/wildbook-logo.png",
+    "image": "https://leasewild-sandbox.pages.dev/wildbook-logo.png",
     "description": "LeaseWild connects people seeking private hunting and fishing access with participating Florida landowners.",
     "areaServed": {"@type": "State", "name": "Florida"},
     "priceRange": "$–$$$",
@@ -61,7 +61,7 @@
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "LeaseWild",
-    "url": "https://leasewild.com",
+    "url": "https://leasewild-sandbox.pages.dev",
     "description": "Browse Florida hunting and fishing access listings."
   }</script>
 
@@ -1043,7 +1043,7 @@
       box-shadow: 0 0 0 3px rgba(45,90,39,.12), var(--shadow-md);
     }
 
-    /* Sandbox premium editorial refinement: preserve existing components and flows */
+    /* production premium editorial refinement: preserve existing components and flows */
     :root{--green:#244c37;--green-dk:#153827;--amber:#b68147;--bg:#f4f0e7;--surface2:#f8f5ef;--border:#dcd5c8;--shadow-md:0 10px 30px rgba(22,37,26,.10);--shadow-lg:0 22px 60px rgba(22,37,26,.15)}
     .nav{border-bottom-color:rgba(34,54,39,.14)}
     .nav-inner,.section,.proof-inner{max-width:1320px}
@@ -1158,7 +1158,7 @@ body .categories,body .section,body #listings-section{background:#fff!important;
 body .cat-pill{background:#fff!important;color:#304c3c!important;border-color:#dce6df!important}
 body .cat-pill.active{background:#183f35!important;color:#fff!important}
 </style><link rel="stylesheet" href="/leasewild-light-system.css?v=20261112-cachefix"></head>
-<body><div style="position:sticky;top:0;z-index:99999;background:#f8d86a;color:#243b24;text-align:center;padding:7px;font:700 13px system-ui">LEASEWILD SANDBOX — TEST DATA ONLY</div>
+<body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- ══════════════════════════════════════════
@@ -2039,7 +2039,7 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
       'description','photo_urls','allow_out_of_state','video_url','num_beds',
       'deer_activity','hogs_active','trail_cam_date'
     ].join(',');
-    fetch(SB_URL + '/rest/v1/listings?select=' + encodeURIComponent(PUBLIC_LISTING_FIELDS) + '&status=eq.active&order=created_at.desc', {
+    fetch(SB_URL + '/rest/v1/lw_public_listings?select=' + encodeURIComponent(PUBLIC_LISTING_FIELDS) + '&status=eq.active&order=created_at.desc', {
       headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
     })
     .then(function(r){ return r.json(); })
@@ -2632,7 +2632,7 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
 
   async function navSignOut() {
     try {
-      var _sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      var _sb = (window.LeaseWildGetClient||supabase.createClient)(SUPABASE_URL, SUPABASE_ANON_KEY);
       await _sb.auth.signOut();
     } catch(e) {}
     updateAccountTab(false, null);
@@ -2642,7 +2642,7 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
     if (_mobUserLoggedIn) {
       // Logged in — route to messages
       try {
-        var _sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        var _sb = (window.LeaseWildGetClient||supabase.createClient)(SUPABASE_URL, SUPABASE_ANON_KEY);
         _sb.auth.getSession().then(function(res) {
           var session = res.data && res.data.session;
           if (!session) { window.location.href = 'guest-portal.html'; return; }
@@ -2662,7 +2662,7 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
   // Check session on load and update the tab + desktop profile nav
   (function() {
     try {
-      var _sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      var _sb = (window.LeaseWildGetClient||supabase.createClient)(SUPABASE_URL, SUPABASE_ANON_KEY);
       _sb.auth.getSession().then(function(res) {
         var session = res.data && res.data.session;
         var meta = session ? (session.user.user_metadata || {}) : null;
@@ -2892,5 +2892,5 @@ document.addEventListener('keydown',function(event){
 },{capture:true});
 </script>
 <script src="/leasewild-navigation.js" defer></script>
-</body>
+<script src="/leasewild-booking-client.js" defer></script></body>
 </html>

@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-<head>
-  <link rel="stylesheet" href="/leasewild-consent.css">
-  <script src="/leasewild-consent.js"></script>
+<head><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/leasewild-consent.css"><script src="/leasewild-consent.js"></script>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
@@ -37,6 +36,16 @@
       --transition:180ms cubic-bezier(.16,1,.3,1);
       --font-display:'Oswald',system-ui,sans-serif;
       --font-body:'Barlow',system-ui,sans-serif;
+    }
+    [data-theme="light"]{
+      --color-bg:#111410;--color-surface:#171b14;--color-surface-2:#1d221a;
+      --color-surface-offset:#222720;--color-border:#2e342b;--color-divider:#252b23;
+      --color-text:#e8e2d4;--color-text-muted:#9a9485;--color-text-faint:#605e52;
+      --color-text-inverse:#111410;
+      --color-primary:#5a9470;--color-primary-hover:#6faa85;--color-primary-light:#1e2f22;
+      --color-accent:#d4783a;--color-accent-light:#2e1f10;
+      --color-water:#3d90b5;
+      --shadow-sm:0 1px 3px rgba(0,0,0,.25);--shadow-md:0 4px 16px rgba(0,0,0,.35);--shadow-lg:0 16px 48px rgba(0,0,0,.5);
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth;scroll-padding-top:6rem;-webkit-font-smoothing:antialiased}
@@ -130,7 +139,7 @@
     .footer-bottom a:hover{color:var(--color-text)}
     @media(max-width:768px){.footer-inner{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}}
   </style>
-<link rel="stylesheet" href="/leasewild-theme.css?v=20261112-light-unified"><link rel="stylesheet" href="/leasewild-light-system.css?v=20261112-canonical"></head>
+</head>
 <body>
 
 <nav class="nav" style="position:sticky">
@@ -147,6 +156,7 @@
       <a href="about.html">About</a>
         <span class="nav-divider"></span>
         <a href="landowner-portal.html" class="nav-mob-cta" style="color:var(--color-text-muted);font-weight:600">Landowner Login</a>
+        <a href="demo.html" class="nav-mob-cta" style="color:var(--color-accent);font-weight:700">Demo</a>
         <a href="javascript:void(0)" class="nav-mob-cta" onclick="openWaitlist && openWaitlist('guest')" style="color:var(--color-primary);font-weight:700">Get early access</a>
     </div>
     <div class="nav-actions">
@@ -155,6 +165,7 @@
         </button>
         <button class="btn btn-ghost" onclick="openWaitlist && openWaitlist('guest')">Sign In</button>
         <button class="btn btn-primary" onclick="openWaitlist && openWaitlist('guest')">Get early access</button>
+        <a href="demo.html" class="btn btn-accent">Demo</a>
         <button class="mobile-menu-btn" aria-label="Open menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -309,14 +320,6 @@
       <li>You are responsible for ensuring all members of your party meet these requirements</li>
     </ul>
 
-    <h3>1A. Group Reservations; Identification; Minors</h3>
-    <p><strong>Booking holder and additional adult guests.</strong> The individual making a reservation (the &ldquo;Booking Holder&rdquo;) must be at least eighteen (18) years old and is responsible for accurately identifying every person who will enter the property under that reservation. For a hunting reservation involving more than one person, the Booking Holder must provide the full legal name and a valid email address for each additional guest who is eighteen (18) years of age or older. LeaseWild may send each adult guest an individual, secure identification-document request from noreply@leasewild.com. Each adult guest must provide requested government-issued photo identification before the reservation begins, unless acceptable identification is already on file. Identification records may be associated with the reservation for verification, safety, compliance, and dispute-documentation purposes, subject to the Privacy Policy.</p>
-    <p><strong>Minor guests and mandatory adult accompaniment.</strong> A guest younger than eighteen (18) years of age (a &ldquo;Minor&rdquo;) is not required by LeaseWild to upload government-issued photo identification. The Booking Holder must nevertheless disclose each Minor's name and age and identify an accompanying adult who is at least eighteen (18) years old. That adult must be included in the same reservation, satisfy applicable documentation requirements, expressly accept responsibility for accompanying the Minor, and remain physically present with and provide appropriate supervision of the Minor throughout the hunting activity. A Minor may not make a reservation independently, enter or hunt on the property unaccompanied, or participate if the designated supervising adult is absent, missing required documentation, or no longer part of the reservation. The Booking Holder must designate another eligible accompanying adult before the Minor may participate.</p>
-    <p><strong>Legal requirements and host restrictions.</strong> Adult accompaniment and LeaseWild's identification exemption for Minors do not waive or replace any applicable hunting-license, hunter-education, youth-hunting, firearm-possession, land-access, supervision, or other legal requirements. The Booking Holder, supervising adult, and each participating guest must comply with all applicable federal, state, and local laws, wildlife-agency rules, and lawful property-specific restrictions. A host may impose stricter lawful age or supervision requirements, including prohibiting Minor participation, if disclosed before booking. LeaseWild may deny or suspend access where identity, supervision, eligibility, or compliance requirements have not been met.</p>
-    <p><strong>Accuracy and privacy.</strong> The Booking Holder represents that information submitted about each participant is accurate and that the Booking Holder is authorized to provide the information required for the reservation. LeaseWild will not require a Minor to submit an ID solely under this group-verification policy. Information about Minors will be limited to what is reasonably necessary to administer the reservation and applicable safety and legal obligations. Nothing in this section limits rights or protections that cannot lawfully be waived.</p>
-
-    <p><strong>Additional adult guest identification for reservation documentation.</strong> The Booking Holder may request and complete a reservation before additional adult guests have uploaded their identification. Each additional adult guest who has not already provided acceptable identification for the applicable reservation must submit the requested government-issued photo identification through LeaseWild's secure submission process before the property's scheduled check-in or hunt start time, determined in the property's local time zone. This same deadline applies to reservations made within seventy-two (72) hours of the scheduled start. Such documentation is maintained for reservation administration and documentation purposes and is not a prerequisite to submitting or paying for the reservation. A missing guest ID alone does not automatically cancel the reservation or trigger a refund. The Booking Holder remains responsible for timely documentation and compliance with applicable laws and property rules. The separate seventy-two (72) hour cancellation and refund policy remains unchanged.</p>
-
     <h3>2. What You Pay</h3>
     <p>Your total charge at checkout includes:</p>
     <ul>
@@ -344,8 +347,8 @@
 
     <h3>5. Refund Policy</h3>
     <ul>
-      <li><strong>At least 72 hours before the booking starts:</strong> Full refund</li>
-      <li><strong>Less than 72 hours before the booking starts:</strong> No refund for guest cancellations. Landowner cancellations receive a full refund.</li>
+      <li><strong>More than 72 hours before trip:</strong> Full refund minus LeaseWild service fee</li>
+      <li><strong>Within 72 hours of trip:</strong> No refund, except in cases of landowner cancellation</li>
       <li><strong>Landowner cancellation:</strong> Full refund including all fees</li>
       <li>Optional trip protection add-ons are non-refundable once added</li>
     </ul>
@@ -465,7 +468,7 @@
     <p>We retain your personal data for as long as your account is active and for a reasonable period thereafter for legal and business purposes. You may request deletion of your account and associated data at any time (see Section 6).</p>
 
     <h3>5. Cookies</h3>
-    <p>We use necessary cookies and browser storage for sign-in, booking and security. Optional appearance preferences are stored only if you allow them through Cookie settings, where you can also withdraw permission. No analytics or advertising trackers are enabled in this website build. See the <a href="privacy.html#cookies">cookie information in our Privacy Policy</a> for purposes, providers and storage choices. Cookie choices are separate from acceptance of these Terms.</p>
+    <p>We use cookies and similar technologies to keep you logged in, remember your preferences, and analyze Platform usage. You can control cookie settings in your browser. Note that disabling cookies may affect your ability to use certain Platform features.</p>
 
     <h3>6. Your Rights</h3>
     <p>Depending on your location, you may have the following rights regarding your personal data:</p>
@@ -557,34 +560,21 @@
   var btn=document.querySelector('.mobile-menu-btn');
   var links=document.querySelector('.nav-links');
   if(!btn||!links)return;
-  btn.setAttribute('aria-expanded',links.classList.contains('nav-open')?'true':'false');
-  function closeMenu(restoreFocus){
-    if(!links.classList.contains('nav-open'))return;
-    links.classList.remove('nav-open');
-    btn.setAttribute('aria-expanded','false');
-    btn.setAttribute('aria-label','Open menu');
-    btn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>';
-    if(restoreFocus)btn.focus();
-  }
   btn.addEventListener('click',function(e){
     e.stopPropagation();
     var open=links.classList.toggle('nav-open');
     btn.setAttribute('aria-label',open?'Close menu':'Open menu');
-    btn.setAttribute('aria-expanded',open?'true':'false');
     btn.innerHTML=open
       ?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>'
       :'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>';
   });
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&links.classList.contains('nav-open'))closeMenu(true);
-  });
   document.addEventListener('click',function(e){
     if(!btn.contains(e.target)&&!links.contains(e.target)){
-      closeMenu(false);
+      links.classList.remove('nav-open');
+      btn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>';
     }
   });
 })();
 </script>
 </body>
 </html>
-

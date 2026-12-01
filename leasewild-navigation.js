@@ -1,4 +1,4 @@
-/* Shared sandbox navigation. Does not persist location or account data. */
+/* Shared production navigation. Does not persist location or account data. */
 (function(){
 function init(){
  if(document.getElementById('lw-site-menu'))return;
@@ -35,14 +35,14 @@ function init(){
  });
  document.addEventListener('click',function(e){if(!nav.contains(e.target))close(false)});
  panel.addEventListener('click',function(e){if(e.target.closest('a'))close(false)});
- // Resolve the same sandbox session on every route, including portals using SB_URL/SB_ANON.
+ // Resolve the same production session on every route, including portals using SB_URL/SB_ANON.
  // The prior implementation relied on globals absent from portal pages and silently showed Sign in.
  async function checkSession(){
   try{
    if(typeof supabase==='undefined'||typeof supabase.createClient!=='function')return;
    const url='https://kbkdfpmlyggfijkyjxoi.supabase.co';
    const key='sb_publishable_Q_jURQQCTqad2iY5KXXEew_-s70fPLm';
-   const client=(typeof sb!=='undefined'&&sb&&sb.auth)?sb:supabase.createClient(url,key);
+   const client=(typeof sb!=='undefined'&&sb&&sb.auth)?sb:(window.LeaseWildGetClient||supabase.createClient)(url,key);
    const result=await client.auth.getSession();
    const signedIn=!!(result.data&&result.data.session);
    document.getElementById('lw-menu-signed-in').hidden=!signedIn;
