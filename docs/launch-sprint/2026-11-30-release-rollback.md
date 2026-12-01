@@ -4,7 +4,7 @@ Production is not released by this commit. Checkout and Connect remain disabled 
 
 ## Verified preservation evidence
 
-A pre-release logical PostgreSQL archive was encrypted using Windows user DPAPI and saved outside the repository. A full local PostgreSQL restore drill passed, restoring 10 customer accounts, 4 listings and 17 bookings. The manifest records archive checksums. The archive includes public/auth schema and data, storage metadata and migration history; it does not include object-storage file bytes, managed service configuration or a physical/PITR backup. It must be decrypted by the same Windows user. No synthetic accounts or credentials are included in the archive.
+A pre-release logical PostgreSQL archive was encrypted using Windows user DPAPI and saved outside the repository. A full local PostgreSQL restore drill passed, restoring 10 customer accounts, 4 listings and 17 bookings. The manifest records archive checksums. The archive includes public/auth schema and data, storage metadata and migration history; a separate ZIP archive backs up all 44 production listing photos (197,826,040 bytes), with every object and its inventory encrypted using Windows user DPAPI. Each photo was decrypted locally and hash-verified before completion. Managed service configuration and a physical/PITR backup are not included. It must be decrypted by the same Windows user. No synthetic accounts or credentials are included in the archive.
 
 ## Before enabling production
 
@@ -15,6 +15,8 @@ A pre-release logical PostgreSQL archive was encrypted using Windows user DPAPI 
 5. Deploy the verified production artifact and backend, register and verify the live signed webhook and worker schedule, then enable the release only when every gate passes. Do not run synthetic purchases in live mode.
 
 ## Operational rollback
+
+The verified current production website is GitHub Pages, with `main` at `/` and custom domain `leasewild.com`; the Cloudflare account has no production domain zone. Do not write `main`. A future gated release may publish the reviewed public artifact to a separate deployment branch and change the Pages source, preserving the domain. Record the previous Pages source and deployed commit before that change. Rollback restores those exact settings and previous artifact. Cloudflare `_headers` does not configure GitHub Pages response headers.
 
 Immediately disable lw_release_config.enabled and connect_enabled, then restore the previous website deployment. Keep the new backend webhook and worker processing existing reservations until every authorization, capture, refund, email and recovery operation reconciles. Disabling checkout must not disable refunds or authorization release. Roll back Edge code only to a version compatible with the additive tables. Preserve lw_reservations and all payment ledgers; do not drop them or reset the database.
 

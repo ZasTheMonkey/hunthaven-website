@@ -24,6 +24,7 @@ export function validateImage(bytes,type){
   while(pos+4<=bytes.length){
    if(bytes[pos++]!==255)return false;
    while(bytes[pos]===255)pos++;
+   if(pos+3>bytes.length)return false;
    const marker=bytes[pos++];
    if(marker===218)return dimensions;
    const length=view.getUint16(pos);if(length<2||pos+length>bytes.length)return false;

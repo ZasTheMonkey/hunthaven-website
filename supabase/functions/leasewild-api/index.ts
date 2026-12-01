@@ -14,6 +14,18 @@ const workerSecret=Deno.env.get('LW_WORKER_TOKEN')||'';
 const stripeKey=Deno.env.get('STRIPE_SECRET_KEY')||'';
 const db=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
 const uuid=(s:unknown)=>typeof s==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(s);
+async function readBytes(req:Request,limit:number){
+ must(Number(req.headers.get('content-length')||0)<=limit,'Request is too large',413);
+ const reader=req.body?.getReader();if(!reader)return new Uint8Array();
+ const chunks:Uint8Array[]=[];let size=0;
+ try{while(true){const item=await reader.read();if(item.done)break;size+=item.value.length;if(size>limit){await reader.cancel();throw new Failure(413,'Request is too large')}chunks.push(item.value)}}finally{reader.releaseLock()}
+ const bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length}return bytes;
+}
+async function readJson(req:Request){
+ const raw=new TextDecoder().decode(await readBytes(req,16384));let value;
+ try{value=JSON.parse(raw)}catch{throw new Failure(400,'Invalid JSON request')}
+ must(value&&typeof value==='object'&&!Array.isArray(value),'Invalid JSON request',400);return value;
+}
 class Failure extends Error { constructor(public status:number,message:string){super(message)} }
 function must(value:unknown,message:string,status=409):asserts value {if(!value)throw new Failure(status,message)}
 function result(data:unknown,status=200){return new Response(JSON.stringify(data),{status,headers:{
@@ -64,7 +76,7 @@ async function reservation(id:unknown,user:any){must(uuid(id),'Invalid reservati
  must(r&&(r.host_id===user.id||r.guest_id===user.id),'Reservation not found',404);return r;}
 async function queue(r:any,type:string,recipient:string,key:string){checked(await db.rpc('lw_queue_email',{p_reservation:r.id,p_recipient:recipient,p_event:type,p_key:key}))}
 async function audit(r:any,user:any,action:string,details={}){checked(await db.from('lw_audit_log').insert({reservation_id:r?.id,actor_id:user?.id,action,details}))}
-async function create(body:any,user:any){
+async function create(body:any,user:any,origin:string){
  const c=await config();must(c.enabled,'Secure booking is temporarily unavailable',503);await platform(c);
  must(uuid(body.listing_id)&&uuid(body.request_key)&&['land','outfitter'].includes(body.kind),'Invalid booking request',400);
  must(body.consent===true&&body.consent_version==='2026-11-30','Please review and accept the current booking terms',400);
@@ -91,7 +103,7 @@ async function create(body:any,user:any){
  if(r.stripe_session_id){const existing=await stripe.call('/v1/checkout/sessions/'+r.stripe_session_id);must(existing.status==='open','Checkout is no longer open');return {id:r.id,url:existing.url}}
  const session=await stripe.call('/v1/checkout/sessions','POST',{
   mode:'payment',customer_email:user.email,client_reference_id:r.id,expires_at:Math.floor(new Date(r.checkout_expires_at).getTime()/1000),
-  success_url:env.origin+'/guest-portal.html?reservation='+r.id,cancel_url:env.origin+'/guest-portal.html?reservation='+r.id,
+  success_url:origin+'/guest-portal.html?reservation='+r.id,cancel_url:origin+'/guest-portal.html?reservation='+r.id,
   automatic_tax:{enabled:c.tax_mode==='stripe',...(c.tax_mode==='stripe'?{liability:{type:'self'}}:{})},
   line_items:[{quantity:1,price_data:{currency:'usd',unit_amount:r.subtotal_cents,tax_behavior:'exclusive',product_data:{name:r.title,...(code?{tax_code:code}:{})}}}],
   payment_intent_data:{capture_method:'manual',transfer_data:{destination:r.destination_account},metadata:{lw_reservation_id:r.id,environment:project}},
@@ -105,7 +117,7 @@ async function create(body:any,user:any){
 async function claim(r:any,kind:string,amount:number,allowed:string[],user:any){
  if(r.operation_key){must(r.operation_kind===kind&&r.operation_amount===amount,'Another reservation operation requires reconciliation');return r;}
  const state=kind==='capture'?'capturing':kind==='refund'?'refunding':'releasing';
- const data=checked(await db.from('lw_reservations').update({state,operation_key:crypto.randomUUID(),operation_kind:kind,operation_amount:amount})
+ const data=checked(await db.from('lw_reservations').update({state,operation_key:crypto.randomUUID(),operation_kind:kind,operation_amount:amount,operation_previous_state:r.state,operation_actor:user.id})
   .eq('id',r.id).is('operation_key',null).in('state',allowed).select('*').maybeSingle());
  must(data,'Reservation changed; refresh and retry');await audit(data,user,kind+'_claimed',{amount});return data;
 }
@@ -123,7 +135,7 @@ async function approve(r:any,user:any){
  const p=await intent(r);
  if(late&&p.status==='requires_capture'){
   await stripe.call('/v1/payment_intents/'+p.id+'/cancel','POST',{},'lw-late-capture-release-'+r.operation_key);
-  checked(await db.from('lw_reservations').update({state:'expired',operation_key:null,operation_kind:null,operation_amount:null}).eq('id',r.id).eq('operation_key',r.operation_key));
+  checked(await db.from('lw_reservations').update({state:'expired',operation_key:null,operation_kind:null,operation_amount:null,operation_previous_state:null,operation_actor:null}).eq('id',r.id).eq('operation_key',r.operation_key));
   return {state:'expired'};
  }
  if(p.status!=='succeeded'){
@@ -132,11 +144,14 @@ async function approve(r:any,user:any){
    application_fee_amount:r.commission_cents+r.tax_cents},'lw-operation-'+r.operation_key);
  }
  const verified=await intent(r);must(verified.status==='succeeded'&&verified.amount_received===r.total_cents,'Capture reconciliation pending',503);
- checked(await db.from('lw_reservations').update({state:'confirmed',captured_cents:r.total_cents,operation_key:null,operation_kind:null,operation_amount:null,updated_at:new Date().toISOString()}).eq('id',r.id).eq('operation_key',r.operation_key));
+ checked(await db.from('lw_reservations').update({state:'confirmed',captured_cents:r.total_cents,operation_key:null,operation_kind:null,operation_amount:null,operation_previous_state:null,operation_actor:null,updated_at:new Date().toISOString()}).eq('id',r.id).eq('operation_key',r.operation_key));
  await queue(r,'confirmed',r.guest_id,'confirmed:'+r.id);return {state:'confirmed'};
 }
 async function cancel(r:any,user:any,body:any){
- if(['cancelled','declined','expired'].includes(r.state)&&!r.operation_key)return {state:r.state,refunded_cents:r.refunded_cents};
+ const prior=uuid(body.request_key)?checked(await db.from('lw_refund_requests').select('*').eq('reservation_id',r.id).eq('request_key',body.request_key).maybeSingle()):null;
+ if(prior){must(prior.actor_id===user.id&&prior.partial_amount_cents===(body.partial_amount_cents??null),'Refund request key already used',400);if(prior.completed)return prior.result;}
+
+ if(['cancelled','declined','expired'].includes(r.state)&&!r.operation_key&&!(r.state==='cancelled'&&r.host_id===user.id&&r.captured_cents>r.refunded_cents))return {state:r.state,refunded_cents:r.refunded_cents};
  must(!['capturing'].includes(r.state),'Capture is being reconciled; retry cancellation shortly');
  if(r.state==='checkout_pending'){
   must(!r.stripe_payment_intent,'Authorization is being verified; refresh and retry');
@@ -148,26 +163,30 @@ async function cancel(r:any,user:any,body:any){
   r=await claim(r,'release',0,['authorized'],user);
   if(p.status!=='canceled')await stripe.call('/v1/payment_intents/'+p.id+'/cancel','POST',{},'lw-operation-'+r.operation_key);
   const final=await intent(r);must(final.status==='canceled','Authorization release not yet verified',503);
-  checked(await db.from('lw_reservations').update({state:r.host_id===user.id?'declined':'cancelled',operation_key:null,operation_kind:null,operation_amount:null}).eq('id',r.id).eq('operation_key',r.operation_key));
+  checked(await db.from('lw_reservations').update({state:r.host_id===user.id?'declined':'cancelled',operation_key:null,operation_kind:null,operation_amount:null,operation_previous_state:null,operation_actor:null}).eq('id',r.id).eq('operation_key',r.operation_key));
   return {state:r.host_id===user.id?'declined':'cancelled'};
  }
  must(p.status==='succeeded','Payment is still settling');
  const requested=body.partial_amount_cents;
  if(requested!==undefined){must(r.host_id===user.id,'Only the host may issue a partial refund',403);must(Number.isSafeInteger(requested)&&requested>0,'Invalid partial refund',400)}
- const amount=requested??(refundable(r.starts_at,Date.now(),r.host_id===user.id)?r.captured_cents-r.refunded_cents:0);
+ const amount=prior?.amount_cents??requested??(refundable(r.starts_at,Date.now(),r.host_id===user.id)?r.captured_cents-r.refunded_cents:0);
  must(amount<=r.captured_cents-r.refunded_cents,'Refund exceeds the remaining captured amount',400);
  if(amount===0){checked(await db.from('lw_reservations').update({state:'cancelled'}).eq('id',r.id).eq('state','confirmed'));return {state:'cancelled',refunded_cents:r.refunded_cents}}
- r=await claim(r,'refund',amount,['confirmed'],user);
+ must(uuid(body.request_key),'A refund request key is required',400);
+ const claimed=checked(await db.rpc('lw_claim_refund',{p_reservation:r.id,p_actor:user.id,p_key:body.request_key,p_amount:amount,p_partial:requested??null}));
+ if(claimed.completed)return claimed.result;r=claimed.reservation;
  // Refund the guest from platform funds first. Transfer recovery must not make
  // an approved guest refund depend on the host's already-paid-out balance.
- const refund=await stripe.call('/v1/refunds','POST',{payment_intent:p.id,amount,metadata:{lw_reservation_id:r.id}},'lw-operation-'+r.operation_key);
+ const createdRefund=await stripe.call('/v1/refunds','POST',{payment_intent:p.id,amount,metadata:{lw_reservation_id:r.id}},'lw-refund-'+r.id+'-'+body.request_key);
+ // The original idempotent POST can retain a pending snapshot; always read
+ // the current provider state before committing a refund as successful.
+ const refund=await stripe.call('/v1/refunds/'+createdRefund.id);
+ must(refund.payment_intent===p.id&&refund.amount===amount,'Refund reconciliation mismatch',503);
+ must(!['failed','canceled'].includes(refund.status),'Refund failed at Stripe and requires staff reconciliation',409);
  must(refund.status==='succeeded','Refund is pending provider confirmation',503);
  const hostShare=Math.round((r.refunded_cents+amount)*(r.subtotal_cents-r.commission_cents)/r.total_cents)-Math.round(r.refunded_cents*(r.subtotal_cents-r.commission_cents)/r.total_cents);
  if(hostShare>0&&p.latest_charge?.transfer)checked(await db.from('lw_refund_recovery').upsert({refund_id:refund.id,reservation_id:r.id,transfer_id:typeof p.latest_charge.transfer==='string'?p.latest_charge.transfer:p.latest_charge.transfer.id,amount_cents:hostShare},{onConflict:'refund_id',ignoreDuplicates:true}));
- // Retried operations use the same provider key and the same pre-operation total.
- const refunded=r.refunded_cents+amount;const state=requested!==undefined&&refunded<r.captured_cents?'confirmed':'cancelled';
- checked(await db.from('lw_reservations').update({state,refunded_cents:refunded,operation_key:null,operation_kind:null,operation_amount:null}).eq('id',r.id).eq('operation_key',r.operation_key));
- await queue(r,'refund',r.guest_id,'refund:'+refund.id);return {state,refunded_cents:refunded};
+ return checked(await db.rpc('lw_complete_refund',{p_reservation:r.id,p_key:body.request_key,p_refund:refund.id}));
 }
 async function reconcileAuthorization(session:any,eventId:string,eventCreated:number){
  const p=session.payment_intent,id=session.metadata?.lw_reservation_id;
@@ -183,14 +202,19 @@ async function reconcileAuthorization(session:any,eventId:string,eventCreated:nu
   p_authorized_at:new Date((p.latest_charge?.created||eventCreated)*1000).toISOString()}));
 }
 async function webhook(req:Request){
- const raw=await req.text();must(await verifyStripeSignature(raw,req.headers.get('stripe-signature')||'',Deno.env.get('LEASEWILD_WEBHOOK_SECRET')||''),'Invalid webhook signature',400);
+ const raw=new TextDecoder().decode(await readBytes(req,1048576));must(await verifyStripeSignature(raw,req.headers.get('stripe-signature')||'',Deno.env.get('LEASEWILD_WEBHOOK_SECRET')||''),'Invalid webhook signature',400);
  const event=JSON.parse(raw);must(event.livemode===env.live,'Webhook payment mode mismatch',400);
  if(event.type!=='checkout.session.completed')return result({received:true});
  const session=await stripe.call('/v1/checkout/sessions/'+event.data.object.id,'GET',{expand:['payment_intent.latest_charge']});
  await reconcileAuthorization(session,event.id,event.created);
  return result({received:true});
 }
-async function connect(user:any,body:any){
+async function connectStatus(user:any){
+ const a=checked(await db.rpc('lw_service_account',{p_user:user.id}));
+ if(!a)return {linked:false,ready:false};must(a.livemode===env.live,'Connect account mode mismatch',503);
+ try{await accountReady(a.account_id,a.legacy);return {linked:true,ready:true,legacy:a.legacy}}catch(e){if(e instanceof Failure&&e.status===409)return {linked:true,ready:false,legacy:a.legacy};throw e;}
+}
+async function connect(user:any,body:any,origin:string){
  must(body.country==='US','Confirm a United States host business before onboarding',400);
  const c=await config();must(c.connect_enabled,'Secure Stripe onboarding is temporarily unavailable',503);await platform(c);
  const ownsLand=checked(await db.from('listings').select('id').eq('owner_id',user.id).limit(1));
@@ -202,12 +226,14 @@ async function connect(user:any,body:any){
   configuration:{recipient:{capabilities:{stripe_balance:{stripe_transfers:{requested:true}}}}},metadata:{leasewild_user_id:user.id,environment:project}},'lw-connect-'+project+'-'+user.id);
   acct=checked(await db.rpc('lw_service_account',{p_user:user.id,p_account:remote.id,p_live:env.live}));}
  must(acct.livemode===env.live,'Connect account mode mismatch',503);
- const link=await stripe.call('/v2/core/account_links','POST',{account:acct.account_id,use_case:{type:'account_onboarding',account_onboarding:{configurations:['recipient'],refresh_url:env.origin+'/landowner-portal.html?connect=refresh',return_url:env.origin+'/landowner-portal.html?connect=return'}}});
+ if(acct.legacy)return {url:'https://dashboard.stripe.com'};
+ const portal=body.portal==='outfitter'?'/outfitter-portal.html':'/landowner-portal.html';
+ const link=await stripe.call('/v2/core/account_links','POST',{account:acct.account_id,use_case:{type:'account_onboarding',account_onboarding:{refresh_url:origin+portal+'?connect=refresh',return_url:origin+portal+'?connect=return'}}});
  return {url:link.url};
 }
 async function identity(req:Request,user:any){
  must(Number(req.headers.get('content-length')||0)<=6*1024*1024,'Document is too large',413);
- const form=await req.formData(),file=form.get('file');must(file instanceof File,'Choose a synthetic PNG or JPEG image',400);
+ const form=await new Response(await readBytes(req,6*1024*1024),{headers:{'Content-Type':req.headers.get('content-type')||''}}).formData(),file=form.get('file');must(file instanceof File,'Choose a synthetic PNG or JPEG image',400);
  const data=new Uint8Array(await file.arrayBuffer());must(validateImage(data,file.type),'Unsupported image or file size',400);
  const id=crypto.randomUUID(),path=user.id+'/'+id+(file.type==='image/png'?'.png':'.jpg');
  checked(await db.storage.from('lw-private-identity').upload(path,data,{contentType:file.type,upsert:false}));
@@ -229,9 +255,10 @@ async function deliverEmails(){
   const job=checked(await db.from('lw_email_outbox').update({status:'sending',claimed_at:new Date().toISOString(),attempts:item.attempts+1}).eq('id',item.id).eq('status','pending').eq('attempts',item.attempts).select('id').maybeSingle());
   if(!job)continue;
   try{
-   const r=checked(await db.from('lw_reservations').select('title,check_in,check_out,total_cents').eq('id',item.reservation_id).single());
+   const r=checked(await db.from('lw_reservations').select('title,check_in,check_out,total_cents,host_id,kind').eq('id',item.reservation_id).single());
    const subject=({approval_requested:'Reservation awaiting your approval',confirmed:'Your reservation is confirmed',refund:'Your refund was issued',message:'You have a new reservation message'} as Record<string,string>)[item.event_type]||'Reservation update';
-   const text=(env.live?'':'SYNTHETIC SANDBOX TEST — no live purchase.\n\n')+subject+'\n'+r.title+'\n'+r.check_in+' through '+r.check_out+'\nReservation total: USD '+(r.total_cents/100).toFixed(2)+'\n\nSign in for details: '+env.origin+'/guest-portal.html';
+   const portal=item.recipient_id===r.host_id?(r.kind==='outfitter'?'outfitter-portal.html':'landowner-portal.html'):'guest-portal.html';
+   const text=(env.live?'':'SYNTHETIC SANDBOX TEST — no live purchase.\n\n')+subject+'\n'+r.title+'\n'+r.check_in+' through '+r.check_out+'\nReservation total: USD '+(r.total_cents/100).toFixed(2)+'\n\nSign in for details: '+env.origin+'/'+portal+'?reservation='+item.reservation_id;
    const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json','Idempotency-Key':'lw-email-'+item.id},body:JSON.stringify({from:c.sender_email,to:[email],subject:(env.live?'':'[SANDBOX] ')+subject,text}),signal:AbortSignal.timeout(15000)});
    must(response.ok,'Email provider temporarily unavailable',503);const provider=await response.json();
    checked(await db.from('lw_email_outbox').update({status:'sent',provider_id:provider.id,last_error:null}).eq('id',item.id).eq('status','sending'));accepted++;
@@ -247,13 +274,15 @@ async function worker(req:Request){
  const token=(req.headers.get('authorization')||'').replace(/^Bearer /i,'');
  must(workerSecret&&token.length===workerSecret.length&&token===workerSecret,'Worker authorization required',401);
  let expired=0,recovered=0;
- const rows=checked(await db.from('lw_reservations').select('*').in('state',['checkout_pending','authorized','releasing','capturing','refunding']).limit(100));
+ const due=new Date().toISOString();
+ const rows=checked(await db.from('lw_reservations').select('*').or('state.in.(capturing,releasing,refunding),and(state.eq.checkout_pending,checkout_expires_at.lte.'+due+'),and(state.eq.authorized,approval_deadline.lte.'+due+')').order('created_at').limit(100));
  for(const r of rows){
-  if(r.state==='refunding'){try{await cancel(r,{id:r.host_id},{partial_amount_cents:r.operation_amount})}catch{await audit(r,null,'refund_requires_retry')}continue;}
+  if(r.state==='refunding'){try{const q=checked(await db.from('lw_refund_requests').select('actor_id,partial_amount_cents').eq('reservation_id',r.id).eq('request_key',r.operation_key).single());await cancel(r,{id:q.actor_id},{request_key:r.operation_key,...(q.partial_amount_cents===null?{}:{partial_amount_cents:q.partial_amount_cents})})}catch{await audit(r,null,'refund_requires_retry')}continue;}
+  if(r.state==='capturing'){try{await approve(r,{id:r.host_id})}catch{await audit(r,null,'capture_requires_retry')}continue;}
+  if(r.state==='releasing'){try{await cancel(r,{id:r.operation_actor||r.host_id},{action:'cancel'})}catch{await audit(r,null,'release_requires_retry')}continue;}
   const deadline=r.state==='checkout_pending'?r.checkout_expires_at:r.approval_deadline;
   if(!deadline||Date.parse(deadline)>Date.now())continue;
   try{
-   if(r.state==='capturing'){await approve(r,{id:r.host_id});continue}
    if(r.state==='checkout_pending'){
     if(r.stripe_session_id){const s=await stripe.call('/v1/checkout/sessions/'+r.stripe_session_id,'GET',{expand:['payment_intent.latest_charge']});
      if(s.status==='open')await stripe.call('/v1/checkout/sessions/'+s.id+'/expire','POST',{},'lw-expire-'+r.id);
@@ -282,7 +311,7 @@ async function handleRequest(req:Request){
   must(req.method==='POST','Method not allowed',405);
   if(new URL(req.url).searchParams.has('diagnostic')){
    must(workerSecret&&req.headers.get('authorization')==='Bearer '+workerSecret,'Service authorization required',401);
-   const diagnosticBody=await req.json();
+   const diagnosticBody=await readJson(req);
    if(!env.live&&uuid(diagnosticBody.reservation_id)){
     const r=checked(await db.from('lw_reservations').select('*').eq('id',diagnosticBody.reservation_id).single());
     must(!r.livemode&&r.title.startsWith('QA ONLY'),'Dedicated TEST reservation required',403);
@@ -301,9 +330,10 @@ async function handleRequest(req:Request){
   if(!env.live)must(user.app_metadata?.qa_fixture==='leasewild-release-20261130','Dedicated release QA identity required in the sandbox',403);
   must(checked(await db.rpc('lw_check_limit',{p_user:user.id,p_action:req.headers.get('content-type')?.startsWith('multipart/form-data')?'identity':'api',p_max:req.headers.get('content-type')?.startsWith('multipart/form-data')?5:100})),'Too many requests. Please wait a few minutes.',429);
   if(req.headers.get('content-type')?.startsWith('multipart/form-data'))return result(await identity(req,user));
-  const body=await req.json();
-  if(body.action==='create')return result(await create(body,user));
-  if(body.action==='connect')return result(await connect(user,body));
+  const body=await readJson(req);
+  if(body.action==='create')return result(await create(body,user,req.headers.get('origin')!));
+  if(body.action==='connect_status')return result(await connectStatus(user));
+  if(body.action==='connect')return result(await connect(user,body,req.headers.get('origin')!));
   if(body.action==='guest_invites'){
    return result(checked(await db.from('lw_reservation_guests').select('id,reservation_id,verification_status').eq('email',user.email.toLowerCase()).eq('is_minor',false)));
   }
@@ -318,14 +348,25 @@ async function handleRequest(req:Request){
    checked(await db.from('lw_reservation_guests').update({document_id:doc.id,verification_status:doc.status==='approved'?'approved':doc.status==='rejected'?'rejected':'submitted'}).eq('id',g.id));
    return result({ok:true});
   }
+  if(body.action==='admin_legacy_bookings'){
+   must(await admin(user.id),'Admin permission required',403);
+   return result(checked(await db.from('bookings').select('id,check_in,check_out,guests,status,total').order('created_at',{ascending:false}).limit(100)));
+  }
+  if(body.action==='admin_reservations'){
+   must(await admin(user.id),'Admin permission required',403);
+   return result(checked(await db.from('lw_reservations').select('id,title,kind,check_in,check_out,guests,state,total_cents,captured_cents,refunded_cents').order('created_at',{ascending:false}).limit(100)));
+  }
   if(body.action==='admin_listings'){
    must(await admin(user.id),'Admin permission required',403);
-   return result(checked(await db.from('listings').select('id,county,state,description,status').order('created_at',{ascending:false}).limit(100)));
+   const land=checked(await db.from('listings').select('id,county,state,description,status').order('created_at',{ascending:false}).limit(100));
+   const experiences=checked(await db.from('outfitter_listings').select('id,title,counties,bio,status').order('created_at',{ascending:false}).limit(100));
+   return result([...land.map((x:any)=>({...x,kind:'land'})),...experiences.map((x:any)=>({id:x.id,county:x.counties,state:'FL',description:x.title+' - '+(x.bio||''),status:x.status,kind:'outfitter'}))]);
   }
   if(body.action==='admin_listing_review'){
    must(await admin(user.id),'Admin permission required',403);
    must(uuid(body.id)&&['active','inactive'].includes(body.status),'Invalid listing review',400);
-   checked(await db.from('listings').update({status:body.status}).eq('id',body.id));
+   must(body.kind===undefined||['land','outfitter'].includes(body.kind),'Invalid listing kind',400);
+   checked(await db.from(body.kind==='outfitter'?'outfitter_listings':'listings').update({status:body.status}).eq('id',body.id));
    return result({ok:true});
   }
   if(body.action==='admin_documents'){

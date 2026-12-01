@@ -26,3 +26,4 @@ jobs:
         run: |
           python3 qa/build_release.py
           python3 qa/build_release.py --environment sandbox --output dist-sandbox
+          python3 qa/verify_artifact.py

@@ -319,11 +319,12 @@
         <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-bottom:.6rem">Check all that apply</p>
         <div style="display:flex;flex-wrap:wrap;gap:.5rem" id="species-checkboxes"></div>
 
+        <p>Per-trip and per-person prices cover the trip length you set below. Per-day prices multiply by the selected days, with that length as the minimum.</p>
         <!-- Section 4: Details -->
         <h4 style="margin:1.25rem 0 .5rem;font-family:var(--font-display);font-size:var(--text-sm);letter-spacing:.03em">Details</h4>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem">
           <div class="field-inline"><label>Max Group Size</label><input type="number" id="lst-group-size" placeholder="4" min="1" max="20" /></div>
-          <div class="field-inline"><label>Min Booking (days)</label><input type="number" id="lst-min-days" placeholder="1" min="1" /></div>
+          <div class="field-inline"><label>Trip length / minimum days</label><input type="number" id="lst-min-days" placeholder="1" min="1" max="30" /></div>
         </div>
         <div class="field-inline"><label>Operating Counties in Florida</label><input type="text" id="lst-counties" placeholder="e.g. Marion, Alachua, Levy" /></div>
 

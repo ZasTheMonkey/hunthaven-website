@@ -16,19 +16,22 @@ function openListingDetail(listing){
  function add(tag,text){var el=document.createElement(tag);el.textContent=text;sheet.append(el);return el}
  var close=add('button','Close listing details');close.type='button';close.style.cssText='min-height:44px;padding:10px';close.onclick=closeListingDetail;
  var title=add('h2',(listing.county||'Florida')+' private land');title.id='lw-listing-title';
- add('p',[listing.county,listing.state].filter(Boolean).join(', ')+' Â· '+(listing.acreage||'Ask host for acreage')+' acres');
+ add('p',[listing.county,listing.state].filter(Boolean).join(', ')+' · '+(listing.acreage||'Ask host for acreage')+' acres');
  add('p',listing.description||'Review property rules with the host before requesting a booking.');
  if(Array.isArray(listing.photo_urls))for(var url of listing.photo_urls.slice(0,6)){
   try{if(new URL(url).protocol!=='https:')continue;var img=document.createElement('img');img.src=url;img.alt='Host-supplied property photo';img.loading='lazy';img.style.cssText='max-width:100%;height:auto;border-radius:8px';sheet.append(img)}catch(_){}
  }
- add('p','Listed rate: $'+Number(listing.price_per_day||0).toFixed(2)+' per day. Cleaning: $'+Number(listing.cleaning_fee||0).toFixed(2)+'. Final tax and total are shown in secure checkout.');
+ var rate=Number(listing.price_per_day),cleaning=Number(listing.cleaning_fee||0),priced=Number.isFinite(rate)&&rate>0&&Number.isFinite(cleaning)&&cleaning>=0;
+ add('p',priced?'Listed rate: $'+rate.toFixed(2)+(listing.pricing_type==='per_person'?' per person per day.':' per day for the property.')+' Cleaning per booking: $'+cleaning.toFixed(2)+'. Final tax and total are shown in secure checkout.':'The host has not published a valid online price. Please contact LeaseWild about this listing.');
+ if(!priced){var support=add('a','Contact LeaseWild');support.href='contact.html?listing='+encodeURIComponent(listing.id);}
  function field(name,id,type){var label=document.createElement('label');label.textContent=name;label.htmlFor=id;label.style.cssText='display:block;margin-top:14px;font-weight:600';var input=document.createElement('input');input.id=id;input.type=type;input.required=true;input.style.cssText='display:block;width:100%;padding:12px;margin-top:6px;border:1px solid #7e947f;border-radius:8px;font:inherit';label.append(input);sheet.append(label);return input}
  var cin=field('Check-in','bk-checkin','date'),cout=field('Check-out','bk-checkout','date');
  var today=new Date();cin.min=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
- cin.onchange=function(){var d=new Date(cin.value+'T12:00:00');d.setDate(d.getDate()+Math.max(1,Number(listing.min_stay)||1));cout.min=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');if(cout.value<cout.min)cout.value=''};
+ cin.onchange=function(){var d=new Date(cin.value+'T12:00:00');d.setDate(d.getDate()+Math.max(1,parseInt(listing.min_stay,10)||1));cout.min=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');if(cout.value<cout.min)cout.value=''};
  var guests=field('Number of guests','bk-guests','number');guests.min='1';guests.max=String(Math.min(30,Number(listing.max_guests)||1));guests.step='1';guests.value='1';
  add('p','Dates are reserved only after server validation. Your card is authorized, then charged only if the host approves within 24 hours. Otherwise the authorization is released.');
- var button=add('button','Request booking â†’');button.id='bk-btn';button.type='button';button.style.cssText='width:100%;margin-top:16px;min-height:48px;padding:12px;background:#245138;color:white;border:0;border-radius:8px;font:inherit';button.onclick=function(){if(window.submitBookingStripe)window.submitBookingStripe()};
+ var button=add('button','Request booking →');button.id='bk-btn';button.type='button';button.style.cssText='width:100%;margin-top:16px;min-height:48px;padding:12px;background:#245138;color:white;border:0;border-radius:8px;font:inherit';button.onclick=function(){if(window.submitBookingStripe)window.submitBookingStripe()};
+ if(!priced){button.disabled=true;button.textContent='Host price pending';cin.disabled=true;cout.disabled=true;guests.disabled=true;}
  var message=add('p','');message.id='bk-msg';message.setAttribute('role','status');
  modal.append(sheet);document.body.append(modal);document.body.style.overflow='hidden';close.focus();modal._priorFocus=prior;
  modal.addEventListener('keydown',function(e){if(e.key==='Escape'){closeListingDetail();return}if(e.key==='Tab'){var controls=Array.from(sheet.querySelectorAll('button,input,a')).filter(x=>!x.disabled);var first=controls[0],last=controls[controls.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});

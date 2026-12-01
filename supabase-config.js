@@ -3,3 +3,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 
 // Reuse one Auth client per project across navigation and portal integrations.
 (function(){const clients=new Map();window.LeaseWildGetClient=function(url,key){if(!clients.has(url))clients.set(url,supabase.createClient(url,key));return clients.get(url)};}());
+
+// Financial portals are intended for direct navigation, including hosts where
+// custom response headers are unavailable. Cloudflare also denies framing.
+if (window.top !== window.self) document.documentElement.style.setProperty('display', 'none', 'important');

@@ -6,7 +6,7 @@
   "live_tax_registrations": [],
   "user_tax_confirmation": "Company formed in Montana only; Florida tax collection registration/treatment unconfirmed",
   "test_stripe_account": "acct_1TOJ2rAO40Rp32aF",
-  "new_connect_gate": "account_creation_losses_collector_unavailable in isolated test platform; user updated a different account",
+  "new_connect_gate": "Platform responsibility agreement saved by owner and verified in Dashboard. New v2 Express recipient created; corrected account_links request returns HTTP 200. Hosted synthetic setup reaches final TEST agreement; submission and capability readiness pending.",
   "tests": {
     "release-payment-results": {
       "mode": "Stripe TEST only",
@@ -245,6 +245,486 @@
           "configured": true
         }
       }
+    },
+    "release-directory-security-results": {
+      "results": [
+        {
+          "test": "anonymous can browse approved safe listing",
+          "passed": true
+        },
+        {
+          "test": "anonymous can browse approved experience directory",
+          "passed": true
+        },
+        {
+          "test": "anonymous cannot request owner email from directory",
+          "passed": true
+        },
+        {
+          "test": "signed-in guest can browse approved safe listing",
+          "passed": true
+        },
+        {
+          "test": "signed-in guest can browse approved experience directory",
+          "passed": true
+        },
+        {
+          "test": "signed-in guest cannot request owner email from directory",
+          "passed": true
+        },
+        {
+          "test": "anonymous base listing denied",
+          "passed": true
+        },
+        {
+          "test": "unrelated signed-in account cannot read private listing row",
+          "passed": true
+        },
+        {
+          "test": "owner retains private listing access",
+          "passed": true
+        },
+        {
+          "test": "owner cannot self-publish; change is pending review",
+          "passed": true
+        },
+        {
+          "test": "pending owner edit disappears from public projection immediately",
+          "passed": true
+        },
+        {
+          "test": "browser cannot change the curated public projection",
+          "passed": true
+        },
+        {
+          "test": "owner cannot transfer protected ownership",
+          "passed": true
+        },
+        {
+          "test": "ordinary account cannot review listing",
+          "passed": true
+        }
+      ]
+    },
+    "release-expiry-results": {
+      "scope": "Real Stripe TEST manual authorization; isolated direct-API fixture with deadline moved into the past. Not a 24-hour wall-clock wait or a completed second hosted checkout.",
+      "late_approval_status": 409,
+      "worker": {
+        "expired": 1,
+        "recovered": 0,
+        "email": {
+          "provider_accepted": 0,
+          "configured": true
+        }
+      },
+      "provider": {
+        "reservation_id": "4dad4708-d52b-4e8e-b87a-64ce6201477a",
+        "state": "expired",
+        "livemode": false,
+        "intent_status": "canceled",
+        "amount_received": 0,
+        "application_fee_amount": null,
+        "charge": {
+          "id": "ch_3Uhf05AO40Rp32aF2lqEHjmn",
+          "captured": false,
+          "amount_refunded": 0
+        },
+        "refunds": []
+      }
+    },
+    "release-disabled-checkout-results": {
+      "new_checkout_disabled_status": 503,
+      "recovery_worker_status": 200,
+      "worker": {
+        "expired": 0,
+        "recovered": 0,
+        "email": {
+          "provider_accepted": 0,
+          "configured": true
+        }
+      }
+    },
+    "release-late-refund-results": {
+      "scope": "Real Stripe TEST capture and refunds; direct-API fixture with start time moved within 72 hours. No live funds or real trip.",
+      "tests": {
+        "authorized": {
+          "status": 200,
+          "result": {
+            "id": "fee6af55-df85-41ec-9207-d87bd4775b72",
+            "status": "requires_capture",
+            "timing_simulated": true
+          }
+        },
+        "host captures TEST authorization": {
+          "status": 200,
+          "result": {
+            "state": "confirmed"
+          }
+        },
+        "late guest cancellation has no automatic refund": {
+          "status": 200,
+          "result": {
+            "state": "cancelled",
+            "refunded_cents": 0
+          }
+        },
+        "host partial refund retains cancelled state": {
+          "status": 200,
+          "result": {
+            "state": "cancelled",
+            "refunded_cents": 2500
+          }
+        },
+        "same partial-refund key cannot refund twice": {
+          "status": 200,
+          "result": {
+            "state": "cancelled",
+            "refunded_cents": 2500
+          }
+        },
+        "same refund key cannot change amount": {
+          "status": 400,
+          "result": {
+            "error": "Refund request key already used"
+          }
+        },
+        "host refunds remaining balance after cancellation": {
+          "status": 200,
+          "result": {
+            "state": "cancelled",
+            "refunded_cents": 10000
+          }
+        },
+        "full-refund retry returns the original result": {
+          "status": 200,
+          "result": {
+            "state": "cancelled",
+            "refunded_cents": 10000
+          }
+        },
+        "old partial-refund replay remains immutable after full refund": {
+          "status": 200,
+          "result": {
+            "state": "cancelled",
+            "refunded_cents": 2500
+          }
+        }
+      },
+      "provider": {
+        "reservation_id": "fee6af55-df85-41ec-9207-d87bd4775b72",
+        "state": "cancelled",
+        "livemode": false,
+        "intent_status": "succeeded",
+        "amount_received": 10000,
+        "application_fee_amount": 2000,
+        "charge": {
+          "id": "ch_3UhfF0AO40Rp32aF1eGqrNzo",
+          "captured": true,
+          "amount_refunded": 10000,
+          "transfer": "tr_3UhfF0AO40Rp32aF1b1utrcn"
+        },
+        "refunds": [
+          {
+            "id": "re_3UhfF0AO40Rp32aF1VauXyNG",
+            "amount": 7500,
+            "status": "succeeded"
+          },
+          {
+            "id": "re_3UhfF0AO40Rp32aF12V5Xsms",
+            "amount": 2500,
+            "status": "succeeded"
+          }
+        ]
+      },
+      "worker": {
+        "expired": 0,
+        "recovered": 2,
+        "email": {
+          "provider_accepted": 3,
+          "configured": true
+        }
+      }
+    },
+    "production-schema-migration-drill": {
+      "database": "local restored production backup only",
+      "applied_migrations": [
+        "20261130230321_secure_reservation_core.sql",
+        "20261130232856_legacy_connect_compatibility.sql",
+        "20261130233258_validate_legacy_listing_numbers.sql",
+        "20261130235500_guest_verification_workflow.sql",
+        "20261201001601_safe_public_directories_and_owner_writes.sql",
+        "20261201004209_preserve_cancelled_refund_state.sql",
+        "20261201004621_idempotent_refund_requests.sql"
+      ],
+      "schedule_migration": "tested on actual isolated Supabase environment; local extension unavailable"
+    },
+    "release-extended-pricing-results": {
+      "mode": "Stripe TEST unpaid Checkout sessions only",
+      "results": [
+        {
+          "test": "land checkout created",
+          "passed": true
+        },
+        {
+          "test": "land authoritative quote 41500",
+          "passed": true
+        },
+        {
+          "test": "land unpaid test session cancelled",
+          "passed": true
+        },
+        {
+          "test": "outfitter checkout created",
+          "passed": true
+        },
+        {
+          "test": "outfitter authoritative quote 75000",
+          "passed": true
+        },
+        {
+          "test": "outfitter unpaid test session cancelled",
+          "passed": true
+        },
+        {
+          "test": "outfitter checkout created",
+          "passed": true
+        },
+        {
+          "test": "outfitter authoritative quote 50000",
+          "passed": true
+        },
+        {
+          "test": "outfitter unpaid test session cancelled",
+          "passed": true
+        },
+        {
+          "test": "unsupported package duration rejected",
+          "passed": true
+        },
+        {
+          "test": "staff can review both host listing types",
+          "passed": true
+        },
+        {
+          "test": "unrelated cannot review outfitter listing",
+          "passed": true
+        }
+      ]
+    },
+    "release-final-permission-results": {
+      "results": [
+        {
+          "test": "staff can read secure reservation status",
+          "passed": true,
+          "status": 200
+        },
+        {
+          "test": "ordinary account cannot read staff reservation status",
+          "passed": true,
+          "status": 403
+        },
+        {
+          "test": "refund request ledger is private",
+          "passed": true,
+          "status": 403
+        },
+        {
+          "test": "temporary TEST driver removed",
+          "passed": true,
+          "status": 401
+        },
+        {
+          "test": "due-only recovery query executes successfully",
+          "passed": true,
+          "status": 200
+        }
+      ]
+    },
+    "release-outfitter-results": {
+      "scope": "Real Stripe TEST Checkout creation, server pricing, idempotency, overlap rejection and unpaid cancellation; no guided-trip payment submitted",
+      "results": [
+        {
+          "test": "outfitter TEST checkout is created",
+          "passed": true
+        },
+        {
+          "test": "server calculates per-person price and 20 percent fee despite forged client totals",
+          "passed": true
+        },
+        {
+          "test": "repeated checkout intent returns the same reservation and session",
+          "passed": true
+        },
+        {
+          "test": "overlapping independent request is rejected",
+          "passed": true
+        },
+        {
+          "test": "unpaid outfitter checkout cancels without a charge",
+          "passed": true
+        }
+      ]
+    },
+    "release-request-bound-results": {
+      "results": [
+        {
+          "test": "oversized authenticated JSON is rejected before parsing",
+          "passed": true
+        },
+        {
+          "test": "oversized public webhook payload transport probe",
+          "passed": null,
+          "result": "No pass claimed: the earlier client request timed out before receiving a response."
+        },
+        {
+          "test": "chunked request without content-length remains bounded",
+          "passed": true
+        },
+        {
+          "test": "bounded multipart preserves a valid synthetic image",
+          "passed": true
+        },
+        {
+          "test": "declared PNG cannot contain script instead of image data",
+          "passed": true
+        },
+        {
+          "test": "malformed JPEG returns a validation error",
+          "passed": true
+        }
+      ]
     }
+  },
+  "email_delivery": {
+    "provider": "Resend",
+    "delivered": 6,
+    "scope": "Only designated synthetic QA recipient aliases; no production customer notifications",
+    "verified_host_portal_link": true
+  },
+  "production_hosting": {
+    "provider": "GitHub Pages",
+    "source_branch": "main",
+    "path": "/",
+    "cname": "leasewild.com",
+    "https_enforced": true,
+    "main_modified": false,
+    "production_route_changed": false
+  },
+  "unverified": [
+    "Live tax registration and applicable booking tax classification",
+    "New recipient Connect onboarding on the test platform",
+    "Live application key/account pin, webhook, migrations and website deployment",
+    "Production domain routing for the intended deployment provider",
+    "Second hosted checkout stalled; expiry was independently verified through a labelled direct-API TEST fixture with a simulated deadline"
+  ],
+  "evidence_updated_utc": "2026-12-01T02:30:19.278448+00:00",
+  "critical_release_gates_remaining": [
+    "Accountant-approved Florida land access and guided-trip tax treatment and any required registrations; live Stripe registrations empty",
+    "Complete synthetic new Express onboarding and verify destination-charge lifecycle",
+    "Implement and verify signed dispute events, host transfer recovery and won-dispute restoration",
+    "Final deployed portal regression and production release configuration"
+  ],
+  "production_admin_existing_account_verified": true,
+  "production_admin_membership_assigned": false,
+  "production_preservation": {
+    "accounts": 10,
+    "listings": 4,
+    "bookings": 17,
+    "storage_objects": 44,
+    "encrypted_database_backup": true,
+    "encrypted_storage_backup": true,
+    "local_restore_and_additive_migration_drill": true
+  },
+  "limitations": [
+    "Actual 24-hour deadline release tested by moving a TEST fixture deadline; no 24-hour wall-clock wait claimed",
+    "Large webhook request timed out before an HTTP response; its end-to-end size rejection remains unverified",
+    "Resend provider acceptance verified; inbox delivery is not independently verified",
+    "GitHub Pages does not apply Cloudflare _headers; production response headers are not claimed fixed"
+  ],
+  "production-schema-migration-drill": {
+    "database": "local restored production backup only",
+    "applied_migrations": [
+      "20261130230321_secure_reservation_core.sql",
+      "20261130232856_legacy_connect_compatibility.sql",
+      "20261130233258_validate_legacy_listing_numbers.sql",
+      "20261130235500_guest_verification_workflow.sql",
+      "20261201001601_safe_public_directories_and_owner_writes.sql",
+      "20261201004209_preserve_cancelled_refund_state.sql",
+      "20261201004621_idempotent_refund_requests.sql",
+      "20261201010933_prompt_operation_recovery.sql",
+      "20261201011445_invoker_public_projections.sql",
+      "20261201015221_supported_booking_pricing.sql"
+    ],
+    "schedule_migration": "tested on actual isolated Supabase environment; local extension unavailable"
+  },
+  "production-backup-manifest": {
+    "project": "teohfzegpoxzimfsmviy",
+    "scope": [
+      "public",
+      "auth",
+      "storage metadata",
+      "migration history"
+    ],
+    "format": "PostgreSQL custom archive encrypted with Windows user DPAPI",
+    "archive_sha256": "91be0d35e3ccbcbd8a63c54e90eb278952ee2df2cb6e587d41e6355e601baf7e",
+    "encrypted_sha256": "c26f55e39d8f5c44c896ccf1d1648811af5bcb21a97df0e7d15a0eacb3720c04",
+    "bytes": 278803,
+    "catalog_verified": true,
+    "encryption_roundtrip_verified": true,
+    "full_restore_drill": true,
+    "blob_bytes_included": false,
+    "restored_counts": {
+      "accounts": 10,
+      "listings": 4,
+      "bookings": 17
+    }
+  },
+  "production-storage-backup-manifest": {
+    "objects": 44,
+    "plaintext_bytes": 197826040,
+    "archive": "leasewild-production-storage-before-release.zip",
+    "sha256": "ca5140d26ca1df0138802449983c965d63dc3b23274c73497d369de75c1e1562",
+    "encryption": "Each object and its inventory encrypted with the current Windows user DPAPI",
+    "verification": "Every object decrypted locally and checked against its SHA-256 before completion",
+    "production_mutations": false
+  },
+  "production-hosting-evidence": {
+    "pages_settings_read": true,
+    "status": "built",
+    "build_type": "legacy",
+    "source": {
+      "branch": "main",
+      "path": "/"
+    },
+    "cname": "leasewild.com",
+    "https_enforced": true,
+    "html_url": "https://leasewild.com/",
+    "production_mutations": false
+  },
+  "stripe-test-provider-evidence": {
+    "reservation_id": "7fe1b073-6c61-4765-be12-5ced41485887",
+    "state": "cancelled",
+    "livemode": false,
+    "intent_status": "succeeded",
+    "amount_received": 10000,
+    "application_fee_amount": 2000,
+    "charge": {
+      "id": "ch_3UheBGAO40Rp32aF3tHKYqgt",
+      "captured": true,
+      "amount_refunded": 10000,
+      "transfer": "tr_3UheBGAO40Rp32aF3nW29cZK"
+    },
+    "refunds": [
+      {
+        "id": "re_3UheBGAO40Rp32aF3OWmn7EY",
+        "amount": 7500,
+        "status": "succeeded"
+      },
+      {
+        "id": "re_3UheBGAO40Rp32aF38WzYRGs",
+        "amount": 2500,
+        "status": "succeeded"
+      }
+    ]
   }
 }

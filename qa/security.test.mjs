@@ -14,6 +14,8 @@ test('document content and declared MIME type must match; uploads are bounded',(
  assert.equal(validateImage(new Uint8Array([...png,60,115,99,114,105,112,116,62]),'image/png'),false);
  assert.equal(validateImage(png,'image/png'),true);
  assert.equal(validateImage(png,'image/jpeg'),false);
+ const malformedJpeg=new Uint8Array(40).fill(255);malformedJpeg[1]=216;malformedJpeg[39]=217;
+ assert.equal(validateImage(malformedJpeg,'image/jpeg'),false);
  assert.equal(validateImage(new Uint8Array(6*1024*1024),'image/png'),false);
  assert.equal(validateImage(new TextEncoder().encode('<script>alert(1)</script>'),'image/png'),false);
 });

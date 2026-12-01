@@ -16,10 +16,14 @@
   if(error||!item){title.textContent='Experience unavailable';return;}
   title.textContent=item.title;const details=document.getElementById('experience-details');details.append(make('p',item.counties||'Florida'),make('p',item.bio),make('p','Listed price: $'+Number(item.price).toFixed(2)+' '+(item.price_label||'')+'. Final tax and total are shown at checkout.'));
   for(const url of (item.photos||[]).slice(0,6)){try{if(new URL(url).protocol!=='https:')continue;const img=document.createElement('img');img.src=url;img.alt='Host-supplied experience photograph';img.loading='lazy';details.append(img)}catch{}}
-  const form=document.getElementById('experience-booking');form.hidden=false;const date=document.getElementById('trip-date'),guests=document.getElementById('trip-guests');guests.max=Math.min(30,item.max_group_size||1);
+  const form=document.getElementById('experience-booking');form.hidden=false;const date=document.getElementById('trip-date'),endDate=document.getElementById('trip-end'),guests=document.getElementById('trip-guests');guests.max=Math.min(30,item.max_group_size||1);
   const now=new Date();date.min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+  const minimum=Math.max(1,Number(item.min_days)||1),daily=/^per day$/i.test(item.price_label||'');
+  endDate.readOnly=!daily;details.append(make('p',daily?'Minimum booking: '+minimum+' day(s). The daily rate is multiplied by your selected days.':'This trip package lasts '+minimum+' day(s). The listed rate covers the complete package.'));
+  date.onchange=()=>{if(!date.value)return;const end=new Date(date.value+'T12:00:00Z');end.setUTCDate(end.getUTCDate()+minimum);endDate.min=end.toISOString().slice(0,10);end.setUTCDate(end.getUTCDate()+30-minimum);endDate.max=end.toISOString().slice(0,10);if(!daily||!endDate.value||endDate.value<endDate.min||endDate.value>endDate.max)endDate.value=endDate.min;};
+  if(!Number.isFinite(Number(item.price))||Number(item.price)<=0||minimum>30){form.hidden=true;status.textContent='Online booking is unavailable until the host confirms the trip price and duration.';return;}
   let fingerprint='',key='';form.onsubmit=async event=>{event.preventDefault();const button=form.querySelector('button');if(button.disabled)return;button.disabled=true;
-   try{const end=new Date(date.value+'T12:00:00Z');end.setUTCDate(end.getUTCDate()+1);const payload={action:'create',kind:'outfitter',listing_id:item.id,check_in:date.value,check_out:end.toISOString().slice(0,10),guests:Number(guests.value),consent:true,consent_version:'2026-11-30'};const next=JSON.stringify(payload);if(next!==fingerprint){key=crypto.randomUUID();fingerprint=next}LeaseWildBooking.redirect((await LeaseWildBooking.api({...payload,request_key:key})).url)}catch(e){status.textContent=e.message;button.disabled=false}
+   try{const payload={action:'create',kind:'outfitter',listing_id:item.id,check_in:date.value,check_out:endDate.value,guests:Number(guests.value),consent:true,consent_version:'2026-11-30'};const next=JSON.stringify(payload);if(next!==fingerprint){key=crypto.randomUUID();fingerprint=next}LeaseWildBooking.redirect((await LeaseWildBooking.api({...payload,request_key:key})).url)}catch(e){status.textContent=e.message;button.disabled=false}
   };
  }
 }());

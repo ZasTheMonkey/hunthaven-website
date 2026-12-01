@@ -11,7 +11,7 @@
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw Error(data.error||'Request could not be completed.');return data;
  }
- function redirect(url){const target=new URL(url);if(target.protocol!=='https:'||!['checkout.stripe.com','connect.stripe.com'].includes(target.hostname))throw Error('Unexpected payment destination');location.assign(target.href)}
+ function redirect(url){const target=new URL(url);if(target.protocol!=='https:'||!['checkout.stripe.com','connect.stripe.com','dashboard.stripe.com'].includes(target.hostname))throw Error('Unexpected payment destination');location.assign(target.href)}
  window.LeaseWildBooking={api,client,redirect};
  let inflight=false,lastFingerprint='',requestKey='';
  window.submitBookingStripe=async function(){
@@ -42,8 +42,11 @@
   }catch(error){tell(error.message)}finally{inflight=false;button.disabled=false;button.textContent='Request booking →'}
  };
  window.submitPreReservation=window.submitBookingStripe;
- window.connectStripe=async()=>{try{if(!confirm('Is your host business based in the United States?'))return;redirect((await api({action:'connect',country:'US'})).url)}catch(e){alert(e.message)}};
+ window.connectStripe=async()=>{try{if(!confirm('Is your host business based in the United States?'))return;redirect((await api({action:'connect',country:'US',portal:location.pathname.includes('outfitter')?'outfitter':'landowner'})).url)}catch(e){alert(e.message)}};
  function action(label,handler){const button=node('button',label);button.type='button';button.style.cssText='min-height:44px;padding:10px 14px;margin:6px 8px 6px 0;border:1px solid #28563b;border-radius:8px;background:white;color:#193d2b;font:inherit;cursor:pointer';button.onclick=async()=>{button.disabled=true;try{await handler()}catch(e){status.textContent=e.message}finally{button.disabled=false}};return button}
+ const refundKeys=new Map();
+ function refundKey(id,intent){const key='lw-refund-intent:'+id+':'+intent;if(!refundKeys.has(key)){let saved;try{saved=sessionStorage.getItem(key)}catch{}const value=/^[0-9a-f-]{36}$/i.test(saved||'')?saved:crypto.randomUUID();refundKeys.set(key,value);try{sessionStorage.setItem(key,value)}catch{}}return refundKeys.get(key)}
+ function clearRefundKey(id,intent){const key='lw-refund-intent:'+id+':'+intent;refundKeys.delete(key);try{sessionStorage.removeItem(key)}catch{}}
  let root,status,generation=0;
  async function load(){
   const current=++generation;
@@ -56,19 +59,25 @@
    const records=await api({action:'list'});if(current!==generation)return;
    status.textContent=records.length?'Only reservations created through the secure booking service appear here.':'No secure reservations yet. Existing booking records remain in your original booking history.';
    root.append(action('Refresh reservations',load));
+   if(/\/(landowner|outfitter)-portal(?:\.html)?$/.test(location.pathname)){
+    const payout=node('p','Checking secure payout setup...');root.append(node('h3','Payout account'),payout);
+    try{const state=await api({action:'connect_status'});payout.textContent=state.ready?'Payout setup is ready.':state.linked?'Complete your Stripe verification before accepting payments.':'Set up Stripe before accepting paid reservations.';root.append(action(state.linked?'Open secure Stripe setup':'Set up secure payouts',window.connectStripe));}catch{payout.textContent='Payout status is temporarily unavailable. Please retry.'}
+   }
+
    for(const r of records){
     const card=node('article');card.style.cssText='padding:16px 0;border-top:1px solid #d7dfd7';
     card.append(node('h3',r.title),node('p',r.check_in+' to '+r.check_out+' · '+r.guests+' guest(s) · '+r.state.replaceAll('_',' ')),node('p','Total: $'+(r.total_cents/100).toFixed(2)+' · Refunded: $'+(r.refunded_cents/100).toFixed(2)));
     const host=r.host_id===session.user.id;
-    if(host&&['authorized','capturing'].includes(r.state))card.append(action('Approve and capture payment',async()=>{await api({action:'approve',id:r.id});await load()}));
+    if(host&&['authorized','capturing'].includes(r.state))card.append(action('Approve and capture payment',async()=>{if(!confirm('Approve this booking and capture $'+(r.total_cents/100).toFixed(2)+' for '+r.check_in+' through '+r.check_out+'?'))return;await api({action:'approve',id:r.id});await load()}));
     if(!['cancelled','declined','expired'].includes(r.state))card.append(action(host?'Decline / cancel reservation':'Preview cancellation',async()=>{
      const amount=host||Date.parse(r.starts_at)-Date.now()>=72*3600000?r.captured_cents-r.refunded_cents:0;
      const summary=node('p',r.captured_cents?'Expected refund: $'+(amount/100).toFixed(2)+'. The server verifies the policy when you confirm.':'This releases the uncaptured authorization. Your bank may take time to remove the hold.');
-     card.append(summary,action('Confirm cancellation',async()=>{await api({action:'cancel',id:r.id});await load()}));
+     card.append(summary,action('Confirm cancellation',async()=>{await api({action:'cancel',id:r.id,request_key:refundKey(r.id,'full')});await load()}));
     }));
-    if(host&&r.state==='confirmed'){
-     const label=node('label','Partial refund amount in USD');const field=document.createElement('input');field.type='number';field.min='.01';field.step='.01';field.max=((r.captured_cents-r.refunded_cents)/100).toFixed(2);label.append(field);card.append(label,action('Issue partial refund',async()=>{await api({action:'cancel',id:r.id,partial_amount_cents:Math.round(Number(field.value)*100)});await load()}));
+    if(host&&['confirmed','cancelled'].includes(r.state)&&r.captured_cents>r.refunded_cents){
+     const label=node('label','Partial refund amount in USD');const field=document.createElement('input');field.type='number';field.required=true;field.min='.01';field.step='.01';field.max=((r.captured_cents-r.refunded_cents)/100).toFixed(2);label.append(field);card.append(label,action('Issue partial refund',async()=>{if(!field.reportValidity())return;const amount=Math.round(Number(field.value)*100);if(!confirm('Refund $'+(amount/100).toFixed(2)+' for this booking?'))return;await api({action:'cancel',id:r.id,partial_amount_cents:amount,request_key:refundKey(r.id,'partial:'+amount)});clearRefundKey(r.id,'partial:'+amount);await load()}));
     }
+    if(host&&r.state==='cancelled'&&r.captured_cents>r.refunded_cents)card.append(action('Refund remaining balance ($'+((r.captured_cents-r.refunded_cents)/100).toFixed(2)+')',async()=>{await api({action:'cancel',id:r.id,request_key:refundKey(r.id,'full')});await load()}));
     if(['authorized','confirmed'].includes(r.state))card.append(action('Open messages',async()=>{
      const thread=node('div');const messages=await api({action:'messages',id:r.id});
      for(const m of messages)thread.append(node('p',(m.sender_id===session.user.id?'You: ':'Participant: ')+m.body));

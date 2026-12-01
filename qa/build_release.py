@@ -1,12 +1,17 @@
 from pathlib import Path
-import argparse,re,shutil,os
+import argparse,re,shutil,os,json
 p=argparse.ArgumentParser();p.add_argument('--environment',choices=['production','sandbox'],default='production');p.add_argument('--output',default='dist');a=p.parse_args()
-root=Path(__file__).resolve().parents[1];out=(root/a.output).resolve();assert out.is_relative_to(root) and out!=root
+root=Path(__file__).resolve().parents[1];out=(root/a.output).resolve();assert out in {(root/'dist').resolve(),(root/'dist-sandbox').resolve()}
 out.mkdir(exist_ok=True)
+public_files=json.loads((root/'qa/public-files.json').read_text(encoding='utf-8'))
+assert all((root/name).is_file() and '/' not in name and '\\' not in name for name in public_files)
+for previous in out.iterdir():
+ assert previous.is_file(), 'Unexpected directory in generated artifact'
+ if previous.name not in public_files+['_headers']:previous.unlink()
 production='teohfzegpoxzimfsmviy';sandbox='kbkdfpmlyggfijkyjxoi'
 key='sb_publishable_Q_jURQQCTqad2iY5KXXEew_-s70fPLm'
 for f in root.iterdir():
- if f.is_file() and f.suffix in ['.html','.js','.css','.png','.ico','.xml','.txt'] and f.name not in ['supabase-schema.sql','server.js']:
+ if f.name in public_files:
   if f.suffix in ['.png','.ico']:shutil.copy2(f,out/f.name);continue
   text=f.read_text(encoding='utf-8')
   if a.environment=='sandbox':
