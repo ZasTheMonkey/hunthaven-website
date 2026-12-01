@@ -9,7 +9,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — LeaseWild</title>
   <meta name="description" content="LeaseWild Privacy Policy — how we collect, use, and protect your personal information on the LeaseWild marketplace." />
-  <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://leasewild.com/privacy.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -340,9 +339,15 @@
       .footer-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
       .footer-links { flex-wrap: wrap; gap: 14px; }
     }
+    .legal-skip { position: fixed; top: 8px; left: 8px; z-index: 1000; padding: 12px; background: #fff; color: #1a1a1a; transform: translateY(-150%); }
+    .legal-skip:focus { transform: translateY(0); outline: 2px solid #2d5a27; }
+    .policy-section a, .contact-block { overflow-wrap: anywhere; }
+    .contact-block > div { min-width: 0; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
+<a class="legal-skip" href="#privacy-content">Skip to privacy policy</a>
 
 <!-- NAV -->
 <nav class="nav" id="main-nav">
@@ -362,6 +367,7 @@
 </nav>
 
 <!-- PAGE HERO -->
+<main id="privacy-content" tabindex="-1">
 <div class="page-hero">
   <div class="page-hero-inner">
     <span class="effective-date">Effective June 11, 2026</span>
@@ -549,6 +555,7 @@
   </section>
 
 </div><!-- /page-wrap -->
+</main>
 
 <!-- FOOTER -->
 <footer>

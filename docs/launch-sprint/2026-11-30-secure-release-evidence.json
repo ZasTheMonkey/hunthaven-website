@@ -4,9 +4,9 @@
   "live_stripe_account": "acct_1TOIxWAWVdCaYBeC",
   "live_tax_settings_status": "active",
   "live_tax_registrations": [],
-  "user_tax_confirmation": "Company formed in Montana only; Florida tax collection registration/treatment unconfirmed",
+  "user_tax_confirmation": "User states 6.5 percent and answered yes to Florida registration/accountant approval for both categories; covered counties not specified. Actual live Stripe Tax registrations still empty at last read; classification and service-location handling not verified.",
   "test_stripe_account": "acct_1TOJ2rAO40Rp32aF",
-  "new_connect_gate": "Platform responsibility agreement saved by owner and verified in Dashboard. New v2 Express recipient created; corrected account_links request returns HTTP 200. Hosted synthetic setup reaches final TEST agreement; submission and capability readiness pending.",
+  "new_connect_gate": "RESOLVED: platform agreement saved by owner; corrected v2 account link HTTP 200; synthetic hosted onboarding completed with owner approval; fresh recipient capability ready=true, legacy=false. Real hosted TEST authorization, host capture, full refund and 80-dollar transfer recovery passed for new Express host.",
   "tests": {
     "release-payment-results": {
       "mode": "Stripe TEST only",
@@ -593,6 +593,74 @@
           "passed": true
         }
       ]
+    },
+    "release-new-connect-results": {
+      "mode": "Stripe TEST only",
+      "hosted_onboarding_submitted_with_owner_approval": true,
+      "synthetic_identity_only": true,
+      "official_stripe_test_bank_autofill": true,
+      "return_origin": "https://leasewild-sandbox.pages.dev",
+      "http_status": 200,
+      "account_status": {
+        "linked": true,
+        "ready": true,
+        "legacy": false
+      }
+    },
+    "release-new-express-payment-results": {
+      "mode": "Stripe TEST actual newly onboarded v2 Express account",
+      "results": [
+        {
+          "test": "actual hosted Checkout produced signed authorization",
+          "passed": true
+        },
+        {
+          "test": "unrelated cannot capture new Express payment",
+          "passed": true
+        },
+        {
+          "test": "new Express host can capture authorized booking",
+          "passed": true
+        },
+        {
+          "test": "full new Express booking refund verified",
+          "passed": true
+        },
+        {
+          "test": "recovery worker processes new Express refund",
+          "passed": true
+        },
+        {
+          "test": "Stripe confirms TEST capture 100, commission 20 and full refund 100",
+          "passed": true
+        },
+        {
+          "test": "host 80-dollar transfer recovery is complete",
+          "passed": true
+        }
+      ],
+      "provider_evidence": {
+        "reservation_id": "c6e59738-5f5b-4c20-931c-c4f44eb2cb25",
+        "state": "cancelled",
+        "livemode": false,
+        "intent_status": "succeeded",
+        "amount_received": 10000,
+        "application_fee_amount": 2000,
+        "charge": {
+          "id": "ch_3UhgwDAO40Rp32aF0tCxik8K",
+          "captured": true,
+          "amount_refunded": 10000,
+          "transfer": "tr_3UhgwDAO40Rp32aF0u28TpwK"
+        },
+        "refunds": [
+          {
+            "id": "re_3UhgwDAO40Rp32aF01VSKlKv",
+            "amount": 10000,
+            "status": "succeeded"
+          }
+        ]
+      },
+      "host_recovery_cents": 8000
     }
   },
   "email_delivery": {
@@ -617,10 +685,9 @@
     "Production domain routing for the intended deployment provider",
     "Second hosted checkout stalled; expiry was independently verified through a labelled direct-API TEST fixture with a simulated deadline"
   ],
-  "evidence_updated_utc": "2026-12-01T02:30:19.278448+00:00",
+  "evidence_updated_utc": "2026-12-01T02:40:12.846264+00:00",
   "critical_release_gates_remaining": [
-    "Accountant-approved Florida land access and guided-trip tax treatment and any required registrations; live Stripe registrations empty",
-    "Complete synthetic new Express onboarding and verify destination-charge lifecycle",
+    "Verify and configure actual live tax registration, approved categories and county/service-location treatment; no blanket 6.5 percent rate invented",
     "Implement and verify signed dispute events, host transfer recovery and won-dispute restoration",
     "Final deployed portal regression and production release configuration"
   ],
@@ -653,7 +720,8 @@
       "20261201004621_idempotent_refund_requests.sql",
       "20261201010933_prompt_operation_recovery.sql",
       "20261201011445_invoker_public_projections.sql",
-      "20261201015221_supported_booking_pricing.sql"
+      "20261201015221_supported_booking_pricing.sql",
+      "20261201023300_cleaning_fee_commission_alignment.sql"
     ],
     "schedule_migration": "tested on actual isolated Supabase environment; local extension unavailable"
   },
