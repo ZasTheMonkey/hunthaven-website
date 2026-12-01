@@ -44,6 +44,9 @@
  window.submitPreReservation=window.submitBookingStripe;
  window.connectStripe=async()=>{try{if(!confirm('Is your host business based in the United States?'))return;redirect((await api({action:'connect',country:'US'})).url)}catch(e){alert(e.message)}};
  function action(label,handler){const button=node('button',label);button.type='button';button.style.cssText='min-height:44px;padding:10px 14px;margin:6px 8px 6px 0;border:1px solid #28563b;border-radius:8px;background:white;color:#193d2b;font:inherit;cursor:pointer';button.onclick=async()=>{button.disabled=true;try{await handler()}catch(e){status.textContent=e.message}finally{button.disabled=false}};return button}
+ const refundKeys=new Map();
+ function refundKey(id,intent){const key='lw-refund-intent:'+id+':'+intent;if(!refundKeys.has(key)){let saved;try{saved=sessionStorage.getItem(key)}catch{}const value=/^[0-9a-f-]{36}$/i.test(saved||'')?saved:crypto.randomUUID();refundKeys.set(key,value);try{sessionStorage.setItem(key,value)}catch{}}return refundKeys.get(key)}
+ function clearRefundKey(id,intent){const key='lw-refund-intent:'+id+':'+intent;refundKeys.delete(key);try{sessionStorage.removeItem(key)}catch{}}
  let root,status,generation=0;
  async function load(){
   const current=++generation;
@@ -64,11 +67,12 @@
     if(!['cancelled','declined','expired'].includes(r.state))card.append(action(host?'Decline / cancel reservation':'Preview cancellation',async()=>{
      const amount=host||Date.parse(r.starts_at)-Date.now()>=72*3600000?r.captured_cents-r.refunded_cents:0;
      const summary=node('p',r.captured_cents?'Expected refund: $'+(amount/100).toFixed(2)+'. The server verifies the policy when you confirm.':'This releases the uncaptured authorization. Your bank may take time to remove the hold.');
-     card.append(summary,action('Confirm cancellation',async()=>{await api({action:'cancel',id:r.id});await load()}));
+     card.append(summary,action('Confirm cancellation',async()=>{await api({action:'cancel',id:r.id,request_key:refundKey(r.id,'full')});await load()}));
     }));
-    if(host&&r.state==='confirmed'){
-     const label=node('label','Partial refund amount in USD');const field=document.createElement('input');field.type='number';field.min='.01';field.step='.01';field.max=((r.captured_cents-r.refunded_cents)/100).toFixed(2);label.append(field);card.append(label,action('Issue partial refund',async()=>{await api({action:'cancel',id:r.id,partial_amount_cents:Math.round(Number(field.value)*100)});await load()}));
+    if(host&&['confirmed','cancelled'].includes(r.state)&&r.captured_cents>r.refunded_cents){
+     const label=node('label','Partial refund amount in USD');const field=document.createElement('input');field.type='number';field.min='.01';field.step='.01';field.max=((r.captured_cents-r.refunded_cents)/100).toFixed(2);label.append(field);card.append(label,action('Issue partial refund',async()=>{const amount=Math.round(Number(field.value)*100);await api({action:'cancel',id:r.id,partial_amount_cents:amount,request_key:refundKey(r.id,'partial:'+amount)});clearRefundKey(r.id,'partial:'+amount);await load()}));
     }
+    if(host&&r.state==='cancelled'&&r.captured_cents>r.refunded_cents)card.append(action('Refund remaining balance ($'+((r.captured_cents-r.refunded_cents)/100).toFixed(2)+')',async()=>{await api({action:'cancel',id:r.id,request_key:refundKey(r.id,'full')});await load()}));
     if(['authorized','confirmed'].includes(r.state))card.append(action('Open messages',async()=>{
      const thread=node('div');const messages=await api({action:'messages',id:r.id});
      for(const m of messages)thread.append(node('p',(m.sender_id===session.user.id?'You: ':'Participant: ')+m.body));

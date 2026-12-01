@@ -1,27 +1,7 @@
 /*
-  Content-Security-Policy: connect-src 'self' https://kbkdfpmlyggfijkyjxoi.supabase.co wss://kbkdfpmlyggfijkyjxoi.supabase.co; form-action 'self'; frame-src 'self' https://checkout.stripe.com; base-uri 'self'
-  X-Robots-Tag: noindex, nofollow
-
-/guest-portal.html
-  Cache-Control: no-store, max-age=0, must-revalidate
-
-/outfitter-portal.html
-  Cache-Control: no-store, max-age=0, must-revalidate
-
-/outfitter-booking-actions.js
-  Cache-Control: no-store, max-age=0, must-revalidate
-
-/
-  Cache-Control: no-store, max-age=0, must-revalidate
-
-/index.html
-  Cache-Control: no-store, max-age=0, must-revalidate
-
-/leasewild-theme.css
-  Cache-Control: no-store, max-age=0, must-revalidate
-
-/leasewild-light-system.css
-  Cache-Control: no-store, max-age=0, must-revalidate
-
-/leasewild-navigation.js
-  Cache-Control: no-store, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self)
+  Cache-Control: no-cache
