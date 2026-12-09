@@ -37,7 +37,7 @@
       --font-display:'Oswald',system-ui,sans-serif;
       --font-body:'Barlow',system-ui,sans-serif;
     }
-    [data-theme="light"]{
+    [data-theme="dark"]{
       --color-bg:#111410;--color-surface:#171b14;--color-surface-2:#1d221a;
       --color-surface-offset:#222720;--color-border:#2e342b;--color-divider:#252b23;
       --color-text:#e8e2d4;--color-text-muted:#9a9485;--color-text-faint:#605e52;
@@ -85,6 +85,8 @@
       .nav-actions .btn-ghost,.nav-actions .btn-primary,.nav-actions .btn-accent{display:none!important}      .nav-desktop-only{display:none}
     }
 
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    .legal-section a{overflow-wrap:anywhere}
     /* PAGE LAYOUT */
     .page-wrap{max-width:860px;margin:0 auto;padding:clamp(var(--space-10),6vw,var(--space-20)) clamp(var(--space-4),4vw,var(--space-8))}
 
@@ -107,7 +109,7 @@
     .badge-landowner{background:var(--color-accent-light);color:var(--color-accent)}
     .badge-guest{background:var(--color-primary-light);color:var(--color-primary)}
     .badge-waiver{background:#fdecea;color:#c0392b}
-    [data-theme="light"] .badge-waiver{background:#2a1010;color:#e07070}
+    [data-theme="dark"] .badge-waiver{background:#2a1010;color:#e07070}
     .badge-privacy{background:var(--color-surface-offset);color:var(--color-text-muted)}
     .legal-section h2{font-size:var(--text-xl);font-weight:800;letter-spacing:.01em;margin-bottom:var(--space-6)}
     .legal-section h3{font-size:var(--text-lg);font-weight:700;letter-spacing:0;margin:var(--space-8) 0 var(--space-3)}
@@ -122,9 +124,9 @@
     .highlight-box{background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-5) var(--space-6);margin:var(--space-6) 0}
     .highlight-box p{color:var(--color-text);margin:0;font-weight:600}
     .highlight-box.warning{background:#fdecea;border-color:#f0b0aa}
-    [data-theme="light"] .highlight-box.warning{background:#2a1010;border-color:#5a2020}
+    [data-theme="dark"] .highlight-box.warning{background:#2a1010;border-color:#5a2020}
     .highlight-box.warning p{color:#c0392b}
-    [data-theme="light"] .highlight-box.warning p{color:#e07070}
+    [data-theme="dark"] .highlight-box.warning p{color:#e07070}
 
     /* FOOTER */
     footer{background:var(--color-surface);border-top:1px solid var(--color-border);padding:clamp(var(--space-10),5vw,var(--space-16)) clamp(var(--space-4),4vw,var(--space-12))}
@@ -148,7 +150,7 @@
       <svg width="34" height="34" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="4,9 11,29 19,15 27,29 34,9" fill="none" stroke="#c17f3a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="19" cy="10" rx="3.5" ry="5" fill="#2d5a27" transform="rotate(-5,19,10)"/></svg>
       <span style="font-family:var(--font-display);font-weight:800;font-size:1.4rem;letter-spacing:.01em;"><span style="color:var(--color-text)">Lease</span><span style="color:#c17f3a;">Wild</span></span>
     </a>
-    <div class="nav-links">
+    <div class="nav-links" id="legal-nav-links">
       <a href="listings.html">Browse Land</a>
       <a href="fishing.html">Fishing</a>
         <a href="outfitters.html">Outfitters</a>
@@ -166,7 +168,7 @@
         <button class="btn btn-ghost" onclick="openWaitlist && openWaitlist('guest')">Sign In</button>
         <button class="btn btn-primary" onclick="openWaitlist && openWaitlist('guest')">Get early access</button>
         <a href="demo.html" class="btn btn-accent">Demo</a>
-        <button class="mobile-menu-btn" aria-label="Open menu">
+        <button type="button" class="mobile-menu-btn" aria-label="Open menu" aria-controls="legal-nav-links" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
       </div>
@@ -566,14 +568,20 @@
   btn.addEventListener('click',function(e){
     e.stopPropagation();
     var open=links.classList.toggle('nav-open');
+    btn.setAttribute('aria-expanded',String(open));
     btn.setAttribute('aria-label',open?'Close menu':'Open menu');
     btn.innerHTML=open
       ?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>'
       :'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>';
   });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&links.classList.contains('nav-open')){btn.click();btn.focus();}
+  });
   document.addEventListener('click',function(e){
     if(!btn.contains(e.target)&&!links.contains(e.target)){
       links.classList.remove('nav-open');
+      btn.setAttribute('aria-expanded','false');
+      btn.setAttribute('aria-label','Open menu');
       btn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>';
     }
   });
