@@ -334,13 +334,17 @@
 
     /* ── MOBILE ── */
     @media (max-width: 600px) {
+      .nav-inner { gap: 8px; }
+      .nav-right { min-width: 0; }
       .nav-link { display: none; }
-      .nav-link.show-mobile { display: inline-flex; }
+      .nav-link.show-mobile { display: inline-flex; white-space: normal; text-align: center; padding: 0.45rem 0.5rem; }
       .footer-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
       .footer-links { flex-wrap: wrap; gap: 14px; }
     }
     .legal-skip { position: fixed; top: 8px; left: 8px; z-index: 1000; padding: 12px; background: #fff; color: #1a1a1a; transform: translateY(-150%); }
     .legal-skip:focus { transform: translateY(0); outline: 2px solid #2d5a27; }
+    a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .effective-date, .footer-copy, .footer-links a { color: var(--muted); }
     .policy-section a, .contact-block { overflow-wrap: anywhere; }
     .contact-block > div { min-width: 0; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -361,7 +365,7 @@
     </a>
     <div class="nav-right">
       <a href="list-your-land.html" class="nav-link">List your land</a>
-      <a href="landowner-portal.html" class="nav-link">Landowner Login</a>
+      <a href="landowner-portal.html" class="nav-link show-mobile">Landowner Login</a>
     </div>
   </div>
 </nav>
