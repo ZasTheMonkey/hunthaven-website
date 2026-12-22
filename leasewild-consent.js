@@ -42,8 +42,17 @@
   }
   function close() {
     panel.hidden = true;
-    if (previousFocus?.isConnected && !panel.contains(previousFocus)) previousFocus.focus();
-    else reopen.focus();
+    // Restore sensible focus without jumping to the page-bottom settings link.
+    if (previousFocus?.isConnected && !panel.contains(previousFocus)) {
+      previousFocus.focus({ preventScroll: true });
+    } else {
+      const target = document.querySelector('main, #main-content') || document.body;
+      const existing = target.getAttribute('tabindex');
+      if (existing === null) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+      if (existing === null) target.removeAttribute('tabindex');
+    }
+    previousFocus = null;
   }
   function save(preferences) {
     record = { version: VERSION, necessary: true, preferences, updatedAt: Date.now() };
@@ -62,7 +71,7 @@
   function init() {
     const host = document.createElement('div');
     host.id = 'lw-consent';
-    host.innerHTML = '<button type="button" id="lw-consent-reopen" aria-controls="lw-consent-panel">Cookie settings</button>' +
+    host.innerHTML = '<div id="lw-consent-footer"><button type="button" id="lw-consent-reopen" aria-controls="lw-consent-panel">Cookie settings</button></div>' +
       '<section id="lw-consent-panel" role="region" aria-labelledby="lw-consent-title" hidden>' +
       '<h2 id="lw-consent-title">Your privacy choices</h2>' +
       '<p>We use necessary cookies and browser storage for sign-in, booking and security. With your permission, we can also remember appearance preferences. Optional storage is off until you choose.</p>' +

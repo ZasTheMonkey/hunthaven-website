@@ -55,3 +55,54 @@ test('every HTML entry loads the consent gate before other scripts', () => {
     assert.match(html.match(/<script\b[^>]*>/i)[0], /leasewild-consent\.js/, file);
   }
 });
+
+test('confirmation closes notice; page-bottom settings remain available without scroll jump', () => {
+  function init(saved) {
+    const data = new Map(saved ? [['lw-cookie-consent', saved]] : []);
+    const elements = new Map();
+    function element(id) {
+      const attrs = new Map(), handlers = {};
+      return { id, hidden: false, isConnected: true, checked: false, textContent: '',
+        addEventListener(name, fn) { handlers[name] = fn; },
+        click() { handlers.click?.(); }, focus(options) { document.activeElement = this; this.focusOptions = options; },
+        getAttribute(k) { return attrs.get(k) ?? null; }, setAttribute(k,v) { attrs.set(k,v); }, removeAttribute(k) { attrs.delete(k); },
+        contains(other) { return other === this || (id === 'lw-consent-panel' && other?.id?.startsWith('lw-consent-') && other.id !== 'lw-consent-reopen'); }
+      };
+    }
+    const document = { readyState: 'complete', documentElement: {setAttribute(){}},
+      body: element('body'), activeElement: null,
+      querySelector() { return this.body; },
+      createElement() { const host = element('host'); Object.defineProperty(host,'innerHTML',{set(value) {
+        for(const match of value.matchAll(/id="([^"]+)"/g)) elements.set(match[1],element(match[1]));
+        elements.get('lw-consent-panel').hidden = true;
+      }}); return host; },
+      getElementById(id) { return elements.get(id); }
+    };
+    document.body.appendChild = () => {};
+    const context = {Date,JSON,Object,Number,CustomEvent:class {},document,
+      localStorage:{getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)},
+      window:{addEventListener(){},dispatchEvent(){}}
+    };
+    vm.runInNewContext(source, context);
+    return {data,elements,document};
+  }
+  const first=init(), panel=first.elements.get('lw-consent-panel');
+  assert.equal(panel.hidden,false);
+  const accept=first.elements.get('lw-consent-accept');
+  accept.focus(); accept.click();
+  assert.equal(panel.hidden,true);
+  assert.equal(first.document.activeElement,first.document.body);
+  assert.deepEqual({...first.document.body.focusOptions},{preventScroll:true});
+  const reopened=init(first.data.get('lw-cookie-consent'));
+  assert.equal(reopened.elements.get('lw-consent-panel').hidden,true);
+  const footerButton=reopened.elements.get('lw-consent-reopen');
+  footerButton.focus(); footerButton.click();
+  assert.equal(reopened.elements.get('lw-consent-panel').hidden,false);
+  reopened.elements.get('lw-consent-reject').click();
+  assert.equal(reopened.elements.get('lw-consent-panel').hidden,true);
+  assert.equal(reopened.document.activeElement,footerButton);
+  assert.equal(JSON.parse(reopened.data.get('lw-cookie-consent')).preferences,false);
+  const css=fs.readFileSync(path.join(root,'leasewild-consent.css'),'utf8');
+  assert.match(css, /#lw-consent #lw-consent-reopen\s*\{[^}]*position:\s*static/);
+  assert.doesNotMatch(css, /#lw-consent-reopen\s*\{[^}]*position:\s*fixed/);
+});
