@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+<link rel="stylesheet" href="/leasewild-consent.css"><script src="/leasewild-consent.js"></script>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
@@ -225,7 +226,7 @@
   <script>
     (async function() {
       try {
-        var _sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        var _sb = (window.LeaseWildGetClient||supabase.createClient)(SUPABASE_URL, SUPABASE_ANON_KEY);
         var { data } = await _sb.auth.getSession();
         if (!data?.session?.user) {
           window.location.href = 'landowner-portal.html?next=list-your-land.html';
@@ -274,8 +275,8 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         Founding Landowner Program — Free to Join
       </div>
-      <h1>Earn passive income from your land<br><span style="color:#c17f3a">without the risk</span></h1>
-      <p>Verified guests only. Signed waivers. $1M coverage. Your location stays private until after booking. You set the rules, approve the guests, and keep 80%. We handle everything else.</p>
+      <h1>Earn income from your land<br><span style="color:#c17f3a">on your terms</span></h1>
+      <p>Set availability, prices and property rules. Review booking requests and keep 80% of the booking amount before applicable adjustments. Hosting involves risks and responsibilities.</p>
     </div>
   </div>
 
@@ -323,7 +324,7 @@
       </div>
       <div>
         <p style="font-weight:700;font-size:var(--text-sm)">Founding landowner perks</p>
-        <p style="font-size:var(--text-xs);color:var(--color-text-muted)">Free featured placement at launch</p>
+        <p style="font-size:var(--text-xs);color:var(--color-text-muted)">Review listing and payout requirements</p>
       </div>
     </div>
   </div>
@@ -606,7 +607,7 @@
             <label for="terms-agree" style="font-size:var(--text-sm);color:var(--color-text-muted);cursor:pointer;line-height:1.5">
               I have read and agree to the <a href="terms.html#landowner" target="_blank" style="color:var(--color-accent);font-weight:700;text-decoration:underline">Landowner Agreement</a>,
               <a href="terms.html#terms" target="_blank" style="color:var(--color-accent);font-weight:700;text-decoration:underline">Terms of Service</a>, and
-              <a href="terms.html#privacy" target="_blank" style="color:var(--color-accent);font-weight:700;text-decoration:underline">Privacy Policy</a>.
+              <a href="privacy.html" target="_blank" style="color:var(--color-accent);font-weight:700;text-decoration:underline">Privacy Policy</a>.
               I confirm I have legal authority to list this property and agree to comply with all applicable hunting and fishing regulations.
             </label>
           </div>
@@ -690,8 +691,8 @@
       <div class="sidebar-card">
         <h3>Founding Landowner perks</h3>
         <ul class="perks-list">
-          <li>Free featured placement when we launch — your listing shows up first</li>
-          <li>No commission taken for your first 6 months</li>
+          <li>Featured placement may be available subject to program terms</li>
+          <li>Standard 20% commission applies from the first booking</li>
           <li>"Founding Landowner" badge on your profile forever</li>
           <li>Direct line to our team — we help you set the right price</li>
           <li>First access to new features and payout tools</li>
@@ -951,7 +952,7 @@
   });
 
   // ── FORM SUBMISSION → SUPABASE ────────────────────────
-  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const sb = (window.LeaseWildGetClient||supabase.createClient)(SUPABASE_URL, SUPABASE_ANON_KEY);
 
   async function submitForm(e) {
     e.preventDefault();
@@ -1231,7 +1232,7 @@
       suggList.style.display = 'none';
     }
   });
-  
+
   // Hog toggle
   var hogsOn = false;
   function toggleHogs() {

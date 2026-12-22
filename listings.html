@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+<link rel="stylesheet" href="/leasewild-consent.css"><script src="/leasewild-consent.js"></script>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
@@ -315,7 +316,7 @@
         <a href="guest-portal.html" class="nav-mob-cta" style="color:var(--color-text-muted);font-weight:600">Hunter Login</a>
         <a href="outfitter-portal.html" class="nav-mob-cta" style="color:var(--color-water,#1a6b7a);font-weight:600">Outfitter Login</a>
         <a href="landowner-portal.html" class="nav-mob-cta" style="color:var(--color-text-muted);font-weight:600">Landowner Login</a>
-        <a href="demo.html" class="nav-mob-cta" style="color:var(--color-accent);font-weight:700">Demo</a>
+
         <a href="javascript:void(0)" class="nav-mob-cta" onclick="openWaitlist && openWaitlist('guest')" style="color:var(--color-primary);font-weight:700">Get early access</a>
       </div>
       <div class="nav-actions">
@@ -326,7 +327,7 @@
         <a href="outfitter-portal.html" class="btn btn-ghost" style="color:var(--color-water,#1a6b7a);border-color:var(--color-water,#1a6b7a)">Outfitter Login</a>
         <a href="landowner-portal.html" class="btn btn-ghost">Landowner Login</a>
         <button class="btn btn-primary" onclick="openWaitlist && openWaitlist('guest')">Get early access</button>
-        <a href="demo.html" class="btn btn-accent">Demo</a>
+
         <button class="mobile-menu-btn" aria-label="Open menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -355,7 +356,7 @@
         <button class="card-filter-btn" data-filter="lastminute" onclick="filterCards(this,'lastminute')">⚡ Last Minute</button>
         <button class="card-filter-btn" data-filter="deerhigh" onclick="filterCards(this,'deerhigh')">🦌 Deer Active</button>
         <button class="card-filter-btn" data-filter="hogsactive" onclick="filterCards(this,'hogsactive')">🐗 Hogs Active</button>
-        
+
         <button class="card-filter-btn" data-filter="fishing" onclick="filterCards(this,'fishing')">Fishing</button>
         <div style="margin-left:auto;display:flex;gap:var(--space-2)">
           <button class="card-filter-btn" data-size="any" onclick="filterSize(this,'any')">Any size</button>
@@ -424,7 +425,7 @@
   <script src="supabase-config.js"></script>
   <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
   <script>
-  const sbClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const sbClient = (window.LeaseWildGetClient||supabase.createClient)(SUPABASE_URL, SUPABASE_ANON_KEY);
   var allListings = [];
   var _ftype='all', _fsize='any', _fspecies='all';
 
@@ -556,7 +557,7 @@
   (async function loadListings() {
     var { data, error } = await sbClient
       .from('listings')
-      .select('*')
+      .select('id,created_at,status,state,county,acreage,pricing_type,price_per_day,max_guests,cleaning_fee,min_stay,activities,description,photo_urls,allow_out_of_state,video_url,num_beds,deer_activity,hogs_active,trail_cam_date,allowed_zone')
       .eq('status','active')
       .order('created_at', { ascending: false });
 
@@ -578,7 +579,7 @@
     if (typeof updateMapWithRealListings === 'function') updateMapWithRealListings(allListings);
   })();
   </script>
-    
+
   <!-- FOOTER -->
   <footer>
     <div class="footer-inner">
@@ -656,7 +657,7 @@
       <div id="waitlist-form-view">
         <p style="font-size:var(--text-xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--color-primary);margin-bottom:.75rem">Early Access</p>
         <h2 style="font-size:var(--text-xl);font-weight:800;letter-spacing:.02em;margin-bottom:.4rem">Get early access</h2>
-        <p style="font-size:var(--text-sm);color:var(--color-text-muted);margin-bottom:1.25rem">Be first to book when LeaseWild goes live. Bookings open July 1, 2026.</p>
+        <p style="font-size:var(--text-sm);color:var(--color-text-muted);margin-bottom:1.25rem">Be first to book when LeaseWild goes live. Bookings open January 2027 (target).</p>
         <form id="waitlist-form" onsubmit="submitWaitlist(event)">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.6rem">
             <input type="text" id="wl-first" required placeholder="First name"
@@ -685,7 +686,7 @@
       <div id="waitlist-success-view" style="display:none;text-align:center;padding:var(--space-4) 0">
         <div style="font-size:2.5rem;margin-bottom:1rem">🎯</div>
         <h2 style="font-size:var(--text-xl);font-weight:800;letter-spacing:.02em;margin-bottom:.75rem">You're on the list!</h2>
-        <p style="font-size:var(--text-sm);color:var(--color-text-muted);margin-bottom:1.5rem">We'll reach out when bookings open July 1, 2026. You'll be among the first to know.</p>
+        <p style="font-size:var(--text-sm);color:var(--color-text-muted);margin-bottom:1.5rem">We'll reach out when bookings open January 2027 (target). You'll be among the first to know.</p>
         <button onclick="closeWaitlist()" class="btn btn-primary" style="width:100%;justify-content:center;padding:.85rem 1.5rem">Done</button>
       </div>
     </div>
