@@ -10,3 +10,7 @@ Scope: staging/leasewild-full-clone and isolated Cloudflare sandbox. No producti
 - Local test: 4 property-rule tests passed; 29 scripts and JSON-LD parsed; Python builder compiled. Browser and authenticated booking/refund, onboarding save/reload, reviews eligibility, mobile devices, and production SEO verification are outstanding unless separately recorded.
 
 Release gate: do not promote entire sandbox branch to production. Reconcile approved production changes, verify exact inventory, test complete authenticated workflows, and obtain launch approval.
+
+Follow-up: Public browser smoke checks loaded the homepage, listing browse, cancellation guidance and landowner sign-in redirect. Corrected placeholder legal/support footer links and a pre-existing relative admin consent script path. Actual authenticated landowner submission and mobile viewport checks remain outstanding.
+
+Regression suite: 13/13 tests passed after correcting the consent script path. These are unit/static tests, not live payment or mobile E2E tests.
