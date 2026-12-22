@@ -1157,7 +1157,7 @@ body .editorial-secondary{background:#fff!important;color:#183f35!important;bord
 body .categories,body .section,body #listings-section{background:#fff!important;color:#193d32!important}
 body .cat-pill{background:#fff!important;color:#304c3c!important;border-color:#dce6df!important}
 body .cat-pill.active{background:#183f35!important;color:#fff!important}
-</style><link rel="stylesheet" href="/leasewild-light-system.css?v=20261112-cachefix"></head>
+</style><link rel="stylesheet" href="/leasewild-light-system.css?v=20261112-cachefix"><link rel="stylesheet" href="/leasewild-home.css"></head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -1175,33 +1175,15 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
         <span class="wordmark"><span style="color:var(--text)">Lease</span><span style="color:#c17f3a">Wild</span></span>
       </a>
 
-      <!-- Center search pill (desktop) -->
-      <button type="button" class="nav-search" onclick="openSearchSheet()" aria-label="Open property search">
-        <div class="ns-pill">
-          Where<span>Search properties</span>
-        </div>
-        <div class="ns-pill">
-          Check-in<span>Add dates</span>
-        </div>
-        <div class="ns-pill" style="border-right:none">
-          Type<span>Hunt · Fish · Any</span>
-        </div>
-        <span class="ns-btn" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        </span>
-      </button>
-
-      <!-- Right side -->
+      <div class="lw-home-links" aria-label="Explore">
+        <a href="index.html?activity=hunt#listings-section">Hunting</a>
+        <a href="fishing.html">Fishing</a>
+        <a href="outfitters.html">Outfitters</a>
+        <a href="about.html">About</a>
+      </div>
       <div class="nav-right">
-        <a href="list-your-land.html" class="nav-link">List your land</a>
-        <a href="guest-portal.html" class="nav-link">Hunter Login</a>
-        <a href="outfitter-portal.html" class="nav-link">Outfitter Login</a>
-        <a href="landowner-portal.html" class="nav-link">Landowner Login</a>
-        <!-- Logged-out: browse inventory CTA -->
-        <a class="nav-cta" id="nav-cta-waitlist" href="listings.html" style="display:flex">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-          Browse listings
-        </a>
+        <a href="list-your-land.html" class="lw-list-land">List your land</a>
+        <details class="lw-login" id="nav-cta-waitlist"><summary>Log in</summary><div><a href="guest-portal.html">Hunter / angler</a><a href="landowner-portal.html">Landowner</a><a href="outfitter-portal.html">Outfitter</a></div></details>
         <!-- Logged-in: profile avatar dropdown -->
         <div id="nav-profile-wrap" style="display:none;position:relative">
           <button id="nav-profile-btn" onclick="toggleProfileMenu()" style="display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border-radius:var(--r-full);border:1.5px solid var(--border);background:var(--surface2);cursor:pointer;font-family:var(--font-body)">
@@ -1216,12 +1198,8 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
             <button onclick="navSignOut()" style="width:100%;text-align:left;padding:.55rem 1rem;font-size:.9rem;font-weight:600;color:var(--color-danger,#c0392b);background:none;border:none;cursor:pointer;font-family:inherit" onmouseover="this.style.background='var(--divider)'" onmouseout="this.style.background=''">Sign out</button>
           </div>
         </div>
-        <!-- mobile search -->
-        <button class="nav-ham" onclick="openSearchSheet()" aria-label="Search">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        </button>
         <!-- mobile hamburger menu -->
-        <button class="nav-ham" id="mob-menu-btn" onclick="toggleMobMenu()" aria-label="Menu" style="background:none;border:1.5px solid var(--border)">
+        <button class="nav-ham" id="mob-menu-btn" onclick="toggleMobMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mob-menu-drawer" style="background:none;border:1.5px solid var(--border)">
           <svg id="mob-ham-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           <svg id="mob-close-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -1230,7 +1208,7 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
 
     <!-- Mobile slide-down menu -->
     <div id="mob-menu-drawer" style="display:none;background:var(--surface2);border-top:1px solid var(--border);padding:1rem 1.25rem 1.5rem;position:absolute;top:100%;left:0;right:0;z-index:299;box-shadow:0 8px 24px rgba(0,0,0,.12)">
-      <nav style="display:flex;flex-direction:column;gap:.15rem">
+      <nav style="display:flex;flex-direction:column;gap:.15rem"><a href="index.html?activity=hunt#listings-section">Explore hunting</a><a href="fishing.html">Explore fishing</a>
         <a href="list-your-land.html" onclick="closeMobMenu()" style="padding:.75rem .5rem;font-weight:600;font-size:1rem;color:var(--text);text-decoration:none;border-bottom:1px solid var(--divider)">List your land</a>
         <a href="guest-portal.html" onclick="closeMobMenu()" style="padding:.75rem .5rem;font-weight:600;font-size:1rem;color:var(--text);text-decoration:none;border-bottom:1px solid var(--divider)">Hunter Login</a>
         <a href="outfitter-portal.html" onclick="closeMobMenu()" style="padding:.75rem .5rem;font-weight:600;font-size:1rem;color:#1a6b7a;text-decoration:none;border-bottom:1px solid var(--divider)">Outfitter Login</a>
@@ -1248,131 +1226,42 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
        HERO
   ══════════════════════════════════════════ -->
   <section class="hero" id="main-content" tabindex="-1">
-    <div class="hero-bg"></div>
-    <div class="hero-trees"></div>
-    <div class="hero-content">
-      <div class="hero-eyebrow">
-        <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>
-        Private hunting &amp; fishing access across Florida
+    <div class="lw-hero-layout">
+      <div class="hero-content">
+        <p class="lw-kicker">Private outdoor access · Florida first</p>
+        <h1>Private land.<br>Your <em>hunt.</em><br>Your <em>water.</em></h1>
+        <p class="hero-sub">Find private hunting land and fishing water. Explore real listings, review host rules and request the dates that work for you.</p>
+        <form class="lw-home-search" id="lw-home-search">
+          <label>Where are you going?<input id="lw-home-location" placeholder="Florida or county" type="search" autocomplete="off"></label>
+          <label>Activity<select id="lw-home-activity"><option value="all">All activities</option><option value="hunt">Hunting</option><option value="fish">Fishing</option></select></label>
+          <button type="submit" data-growth-event="homepage_browse_click">Find properties</button>
+        </form>
       </div>
-      <h1>Private land.<br>Your <em>hunt.</em><br>Your <em>water.</em></h1>
-      <p class="hero-sub">Explore Florida properties offered for hunting and fishing access. Compare host details, review rules, and find an experience that fits your plans.</p>
-
-      <!-- Desktop CTAs -->
-      <div class="hero-btns">
-        <a class="btn-hero-primary" href="#listings-section" data-growth-event="homepage_browse_click">Browse available properties</a>
-        <a class="btn-hero-secondary" href="list-your-land.html">List your land</a>
-      </div>
-
-      <div class="editorial-actions" aria-label="Explore LeaseWild">
-        <a href="#listings-section" class="editorial-primary" data-growth-event="homepage_browse_click">Explore available land <span aria-hidden="true">↗</span></a>
-        <button type="button" class="editorial-secondary" onclick="openSearchSheet()">Search by activity or county <span aria-hidden="true">⌕</span></button>
-      </div>
-      <p class="editorial-footnote">FLORIDA FIRST <span aria-hidden="true">·</span> HUNTING &amp; FISHING ACCESS</p>
-
-      <!-- Mobile search card -->
-      <div class="hero-search">
-        <button class="hs-row" onclick="openSearchSheet()" style="width:100%;text-align:left;background:none;border:none;cursor:pointer">
-          <div class="hs-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          </div>
-          <div class="hs-label">
-            <strong>Where do you want to go?</strong>
-            <span>County · Activity · Dates</span>
-          </div>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
-        </button>
-        <button class="hs-row" onclick="filterCards('hunt');document.getElementById('listings-section').scrollIntoView({behavior:'smooth'})" style="width:100%;text-align:left;background:none;border:none;cursor:pointer">
-          <div class="hs-icon" style="background:#d6e8d3">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          </div>
-          <div class="hs-label">
-            <strong>Hunting land</strong>
-            <span>Deer · Hog · Turkey · Quail</span>
-          </div>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
-        </button>
-        <button class="hs-row" onclick="filterCards('fish');document.getElementById('listings-section').scrollIntoView({behavior:'smooth'})" style="width:100%;text-align:left;background:none;border:none;cursor:pointer">
-          <div class="hs-icon" style="background:#cde9ee">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--water)" stroke-width="2"><path d="M17.5 2H6.5a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/><path d="M8 10h8M8 14h5"/></svg>
-          </div>
-          <div class="hs-label">
-            <strong>Private fishing water</strong>
-            <span>Bass · Trout · Bream</span>
-          </div>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
-        </button>
-      </div>
-
-      <!-- Trust badges -->
-      <div class="hero-trust">
-        <div class="trust-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-          Explore host-listed properties
-        </div>
-        <div class="trust-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          Review property rules
-        </div>
-        <div class="trust-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          Review checkout details
-        </div>
-        <div class="trust-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-          Check cancellation terms
-        </div>
-      </div>
+      <figure class="lw-hero-photo"><img src="lw-marsh.jpg" alt="Florida tidal marsh with grasses and driftwood" width="960" height="720" fetchpriority="high"><figcaption>Florida outdoors · NPS photo</figcaption></figure>
     </div>
   </section>
-
-  <!-- ══════════════════════════════════════════
-       CATEGORY PILLS
-  ══════════════════════════════════════════ -->
-  <div class="categories">
-    <div class="cat-inner">
-      <button class="cat-pill active" data-filter="all" aria-pressed="true" onclick="setCat(this,'all')">
-        <span style="font-size:1.3rem;line-height:1">&#127758;</span>
-        All
-      </button>
-      <button class="cat-pill" data-filter="deer" aria-pressed="false" onclick="setCat(this,'deer')">
-        <span style="font-size:1.3rem;line-height:1">&#129420;</span>
-        Deer
-      </button>
-      <button class="cat-pill" data-filter="hog" aria-pressed="false" onclick="setCat(this,'hog')">
-        <span style="font-size:1.3rem;line-height:1">&#128055;</span>
-        Wild Hog
-      </button>
-      <button class="cat-pill" data-filter="turkey" aria-pressed="false" onclick="setCat(this,'turkey')">
-        <span style="font-size:1.3rem;line-height:1">&#129413;</span>
-        Turkey
-      </button>
-      <button class="cat-pill" data-filter="duck" aria-pressed="false" onclick="setCat(this,'duck')">
-        <span style="font-size:1.3rem;line-height:1">&#129414;</span>
-        Duck
-      </button>
-      <button class="cat-pill" data-filter="dove" aria-pressed="false" onclick="setCat(this,'dove')">
-        <span style="font-size:1.3rem;line-height:1">&#128038;</span>
-        Dove
-      </button>
-      <button class="cat-pill" data-filter="bass" aria-pressed="false" onclick="setCat(this,'bass')">
-        <span style="font-size:1.3rem;line-height:1">&#128031;</span>
-        Bass Fishing
-      </button>
-      <button class="cat-pill" data-filter="pond" aria-pressed="false" onclick="setCat(this,'pond')">
-        <span style="font-size:1.3rem;line-height:1">&#127907;</span>
-        Private Ponds
-      </button>
-      <button class="cat-pill" data-filter="cabin" aria-pressed="false" onclick="setCat(this,'cabin')">
-        <span style="font-size:1.3rem;line-height:1">&#127968;</span>
-        Cabin Stays
-      </button>
-      <button class="cat-pill" data-filter="camp" onclick="setCat(this,'camp')">
-        <span style="font-size:1.3rem;line-height:1">&#9981;</span>
-        Camping
-      </button>
+  <section class="lw-discover" aria-labelledby="lw-species-heading">
+    <div class="lw-section-heading"><div><h2 id="lw-species-heading">Browse by species</h2><p>Choose an activity to see matching available properties.</p></div><button type="button" class="lw-view-all" data-filter="all" aria-pressed="true" onclick="selectHomeCategory('all')">Browse all →</button></div>
+    <div class="lw-species-grid">
+      <button class="cat-pill lw-species" data-filter="deer" aria-pressed="false" onclick="selectHomeCategory('deer')"><img src="lw-deer.jpg" loading="lazy" width="330" height="220" alt=""><span>Whitetail deer</span></button>
+      <button class="cat-pill lw-species" data-filter="hog" aria-pressed="false" onclick="selectHomeCategory('hog')"><img src="lw-hog.jpg" loading="lazy" width="330" height="220" alt=""><span>Wild hog</span></button>
+      <button class="cat-pill lw-species" data-filter="turkey" aria-pressed="false" onclick="selectHomeCategory('turkey')"><img src="lw-turkey.jpg" loading="lazy" width="330" height="220" alt=""><span>Wild turkey</span></button>
+      <button class="cat-pill lw-species" data-filter="duck" aria-pressed="false" onclick="selectHomeCategory('duck')"><img src="lw-duck.jpg" loading="lazy" width="330" height="220" alt=""><span>Waterfowl</span></button>
+      <button class="cat-pill lw-species" data-filter="bass" aria-pressed="false" onclick="selectHomeCategory('bass')"><img src="lw-bass.jpg" loading="lazy" width="330" height="220" alt=""><span>Bass fishing</span></button>
     </div>
-  </div>
+    <div class="lw-extra-filters">
+      <button class="cat-pill" data-filter="dove" aria-pressed="false" onclick="selectHomeCategory('dove')">Dove</button>
+      <button class="cat-pill" data-filter="pond" aria-pressed="false" onclick="selectHomeCategory('pond')">Private ponds</button>
+      <button class="cat-pill" data-filter="camp" aria-pressed="false" onclick="selectHomeCategory('camp')">Camping</button>
+      <button class="cat-pill" data-filter="cabin" aria-pressed="false" onclick="selectHomeCategory('cabin')">Cabin stays</button>
+    </div>
+    <div class="lw-photo-credit">Wildlife photos: <a href="https://commons.wikimedia.org/wiki/File:Adult_white_tailed_deer_buck_odocoileus_virginianus.jpg">USFWS</a>, <a href="https://commons.wikimedia.org/wiki/File:Wild_boar_or_wild_pig_sus_scrofa.jpg">Steve Hillebrand/USFWS</a>. Illustrative wildlife, not property inventory.</div>
+  </section>
+  <section class="lw-discover lw-states" aria-labelledby="lw-state-heading">
+    <div class="lw-section-heading"><div><h2 id="lw-state-heading">Browse by state</h2><p>We're starting in Florida. Explore current availability.</p></div></div>
+    <button class="lw-state-card" onclick="document.getElementById('lw-home-location').value='Florida';document.getElementById('lw-home-activity').value='all';submitHomeSearch(event)"><span><strong>Florida</strong><small id="lw-state-count" aria-live="polite">Checking availability…</small></span><span aria-hidden="true">→</span></button>
+    <details class="lw-coming-soon"><summary>Other states</summary><p>We aren't listing properties outside Florida yet. Check back as the marketplace grows.</p></details>
+  </section>
 
   <!-- ══════════════════════════════════════════
        MAIN — LISTINGS + MAP
@@ -1380,7 +1269,7 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
   <div class="main-layout" id="listings-section">
     <!-- LEFT: cards -->
     <div class="listings-col">
-      <p class="listings-count"><strong id="listings-count-num">Loading properties…</strong> in Florida</p>
+      <h2 class="lw-inventory-title">Available properties</h2><p class="listings-count"><strong id="listings-count-num">Loading properties…</strong> in Florida</p>
 
       <!-- Mobile map button — always visible on mobile -->
       <button id="mob-map-btn" onclick="openMapModal()">
@@ -1407,7 +1296,7 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
     <!-- RIGHT: sticky map -->
     <div class="map-col">
       <!-- Map location search -->
-      <div id="map-search-bar" style="position:absolute;top:12px;left:12px;right:12px;z-index:600;display:flex;gap:8px;align-items:center">
+      <div id="map-search-bar" hidden style="position:absolute;top:12px;left:12px;right:12px;z-index:600;display:flex;gap:8px;align-items:center">
         <div style="flex:1;position:relative">
           <svg style="position:absolute;left:10px;top:50%;transform:translateY(-50%);pointer-events:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b6656" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
           <input id="map-loc-input" type="text" placeholder="Search city, county, or ZIP…"
@@ -1512,88 +1401,16 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
       .lts-step{padding:20px 16px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
     }
   </style>
-  <div class="lts-wrap">
-    <div class="lts-inner">
-      <div class="lts-header">
-        <p class="section-eyebrow" style="margin-bottom:10px">Landowner Protection System</p>
-        <h2 class="lts-title">Every booking comes with three layers of protection</h2>
-        <p class="lts-sub">Built to remove every landowner objection. No strangers. No surprises. Full control.</p>
-      </div>
-      <div class="lts-steps">
-        <div class="lts-step fade-up">
-          <div class="lts-step-num">1</div>
-          <div class="lts-step-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg>
-          </div>
-          <div class="lts-step-label">Protected Booking</div>
-          <p class="lts-step-desc">Digital liability waiver signed at checkout. Guest agrees to your exact property rules before booking is confirmed.</p>
-        </div>
-
-      </div>
-      <div class="lts-footer">
-        <a href="landowner-protection.html">See every protection detail →</a>
-        <a href="list-your-land.html">List your land free →</a>
-      </div>
+  <section class="lw-discover lw-experiences" aria-labelledby="experience-heading">
+    <div class="lw-section-heading"><h2 id="experience-heading">Explore your way</h2></div>
+    <div class="lw-experience-grid">
+      <article><img src="lw-deer.jpg" alt="Whitetail deer" loading="lazy"><div><h3>For hunters</h3><p>Explore private land and check the species, dates and rules for each property.</p><a href="index.html?activity=hunt#listings-section">Explore hunting →</a></div></article>
+      <article><img src="lw-bass.jpg" alt="Largemouth bass" loading="lazy"><div><h3>For anglers</h3><p>Discover ponds, rivers and other private fishing access offered by local hosts.</p><a href="fishing.html">Explore fishing →</a></div></article>
     </div>
-  </div>
-
-  <div style="padding:64px 0 0">
-    <div class="split-cta">
-      <div class="split-panel green-panel">
-        <p style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:6px">For landowners</p>
-        <h2>Put your land to work, on your terms.</h2>
-        <p>Set your availability, describe permitted activities, and share property rules with prospective guests. Review the terms and responsibilities before accepting bookings.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px">
-          <span style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:600">✓ Set your own property rules</span>
-          <span style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:600">✓ Control availability</span>
-        </div>
-        <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
-          <a href="list-your-land.html" class="split-btn green-btn" style="margin:0">
-            Start earning free
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-          </a>
-          <a href="landowner-protection.html" style="color:rgba(255,255,255,.8);font-family:var(--font-body);font-size:.85rem;font-weight:600;text-decoration:none">Review host information →</a>
-        </div>
-      </div>
-      <div class="split-panel water-panel">
-        <p style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:12px">For anglers</p>
-        <h2>Discover fishing access beyond the usual spots.</h2>
-        <p>Browse host-listed Florida fishing access and review each property's location, rules, and available dates before booking.</p>
-        <a href="fishing.html" class="split-btn water-btn">
-          Explore fishing
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-        </a>
-      </div>
-    </div>
-
-  <!-- ══════════════════════════════════════════
-       BOOKING CLARITY
-  ══════════════════════════════════════════ -->
-  <section style="background:var(--bg);padding:0 0 64px" aria-labelledby="booking-clarity-title">
-    <div class="section" style="padding-bottom:24px">
-      <p class="section-eyebrow">Designed for informed bookings</p>
-      <h2 id="booking-clarity-title">The details that matter, before you commit.</h2>
-      <p class="section-sub">Explore active inventory, compare property-specific information, and review the booking details presented for each available property.</p>
-    </div>
-    <div style="max-width:1280px;margin:0 auto;padding:0 24px">
-      <div class="testi-grid">
-        <article class="testi fade-up">
-          <p class="section-eyebrow" style="margin-bottom:10px">01 · Explore</p>
-          <h3 style="font-size:1.05rem;margin-bottom:8px">Real active inventory</h3>
-          <p>Marketplace cards and map markers are loaded from active property records—not sample listings.</p>
-        </article>
-        <article class="testi fade-up">
-          <p class="section-eyebrow" style="margin-bottom:10px">02 · Compare</p>
-          <h3 style="font-size:1.05rem;margin-bottom:8px">Property-specific context</h3>
-          <p>Review the acreage, activities, access notes, rules, pricing, and availability supplied for each property.</p>
-        </article>
-        <article class="testi fade-up">
-          <p class="section-eyebrow" style="margin-bottom:10px">03 · Decide</p>
-          <h3 style="font-size:1.05rem;margin-bottom:8px">Clear next steps</h3>
-          <p>Open the full property view, select available dates, and review the displayed booking details before checkout.</p>
-        </article>
-      </div>
-    </div>
+  </section>
+  <section id="host" class="lw-host">
+    <div><h2>Your land. Your rules. Your income.</h2><p>Make your land available for recreation on your terms. Set pricing, permitted activities, availability and guest limits, then review booking requests.</p><p>Landowners keep 80% of nightly booking charges before applicable adjustments; LeaseWild receives 20% from the first booking. Income is not guaranteed and hosting involves responsibilities and risks.</p><div class="lw-host-actions"><a href="list-your-land.html">List your land</a><a href="landowner-protection.html">Review host responsibilities →</a></div></div>
+    <img src="lw-marsh.jpg" alt="Florida marshland, illustrative landscape" loading="lazy">
   </section>
 
   <!-- ══════════════════════════════════════════
@@ -1624,19 +1441,19 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
         </details>
         <details style="border:1px solid var(--border);border-radius:var(--r-md);padding:16px 18px">
           <summary style="font-weight:700;font-size:.9rem;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between">Do I need a hunting license on private land? <span style="font-size:1.2rem;color:var(--faint)">+</span></summary>
-          <p style="font-size:.875rem;color:var(--muted);margin-top:10px;line-height:1.65">Florida state regulations apply to private land for most species. Regulations are displayed on every listing. Fully private, non-navigable ponds do not require a Florida fishing license.</p>
+          <p style="font-size:.875rem;color:var(--muted);margin-top:10px;line-height:1.65">License and permit requirements vary by activity and location. Check the official Florida Fish and Wildlife Conservation Commission guidance before your trip. Booking access does not replace a license or permit.</p>
         </details>
         <details style="border:1px solid var(--border);border-radius:var(--r-md);padding:16px 18px">
           <summary style="font-weight:700;font-size:.9rem;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between">What is the cancellation policy? <span style="font-size:1.2rem;color:var(--faint)">+</span></summary>
-          <p style="font-size:.875rem;color:var(--muted);margin-top:10px;line-height:1.65">Flexible — full refund if you cancel 48+ hours before check-in. No refund within 48 hours of check-in.</p>
+          <p style="font-size:.875rem;color:var(--muted);margin-top:10px;line-height:1.65">Review the cancellation policy shown before checkout. Standard guest cancellation is fully refundable at least 72 hours before the start; later guest cancellation is not refundable.</p>
         </details>
         <details style="border:1px solid var(--border);border-radius:var(--r-md);padding:16px 18px">
           <summary style="font-weight:700;font-size:.9rem;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between">Can I list my land immediately? <span style="font-size:1.2rem;color:var(--faint)">+</span></summary>
-          <p style="font-size:.875rem;color:var(--muted);margin-top:10px;line-height:1.65">Yes — no approval needed. Create your landowner account, upload photos and details, and go live in minutes.</p>
+          <p style="font-size:.875rem;color:var(--muted);margin-top:10px;line-height:1.65">Create your landowner account, upload property details and complete verification. Listings are subject to approval before they become available.</p>
         </details>
         <details style="border:1px solid var(--border);border-radius:var(--r-md);padding:16px 18px">
           <summary style="font-weight:700;font-size:.9rem;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between">How much does it cost guests? <span style="font-size:1.2rem;color:var(--faint)">+</span></summary>
-          <p style="font-size:.875rem;color:var(--muted);margin-top:10px;line-height:1.65">Guests pay the listed daily rate + 20% service fee (on rate + cleaning fee) + Stripe payment processing fee (2.9% + $0.30). Optional trip protection available at checkout. No monthly subscription required.</p>
+          <p style="font-size:.875rem;color:var(--muted);margin-top:10px;line-height:1.65">Review the itemized price and applicable taxes or fees in secure checkout before authorizing payment. No monthly subscription is required.</p>
         </details>
       </div>
     </div>
@@ -1993,6 +1810,7 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
       article.dataset.acres = l.acreage || '';
       article.dataset.species = (l.activities || []).join(' ').toLowerCase();
       article.dataset.county = (l.county || '').toLowerCase();
+      article.dataset.state = (l.state || 'Florida').toLowerCase();
       article.style.cursor = 'pointer';
       article.onclick = function(){ openListingDetail(l); };
       article.innerHTML =
@@ -2044,14 +1862,18 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
     })
     .then(function(r){ return r.json(); })
     .then(function(data){
-      if (Array.isArray(data) && data.length > 0) {
+      if (!Array.isArray(data)) throw new Error('Invalid inventory response');
+      if (data.length > 0) {
         allListings = data;
         renderLiveCards(data);
+        updateHomeStateCount();
+        filterCards(_activeFilter);
         updateMapWithLiveListings(data); // swap map pins to live listings
       } else {
         renderListingState('No active properties yet','New hunting and fishing access is being added. Check back soon or list your land today.','List your land','list-your-land.html');
         var emptyCount = document.getElementById('listings-count-num');
         if (emptyCount) emptyCount.textContent = '0 properties';
+        document.getElementById('lw-state-count').textContent='No active properties yet';
       }
     })
     .catch(function(err){
@@ -2059,6 +1881,7 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
       renderListingState('Properties are temporarily unavailable','We could not load current availability. Please refresh or try again shortly.','','');
       var errorCount = document.getElementById('listings-count-num');
       if (errorCount) errorCount.textContent = 'Availability unavailable';
+      document.getElementById('lw-state-count').textContent='Availability unavailable';
     });
   })();
 
@@ -2519,17 +2342,37 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
   }
 
   /* ── CARD FILTER ── */
-  var _activeFilter = 'all';
+  var _activeFilter = new URLSearchParams(location.search).get('activity') || 'all';
+  var _homeLocation = '';
+  function updateHomeStateCount(){
+    var count=document.querySelectorAll('#cards-grid .card').length;
+    document.getElementById('lw-state-count').textContent=count ? count+' active '+(count===1?'property':'properties') : 'No active properties yet';
+  }
+  function submitHomeSearch(event){
+    event.preventDefault();
+    _homeLocation=document.getElementById('lw-home-location').value.trim().toLowerCase();
+    selectHomeCategory(document.getElementById('lw-home-activity').value,true);
+  }
+  function selectHomeCategory(filter,keepLocation){
+    if(!keepLocation){_homeLocation='';document.getElementById('lw-home-location').value='';}
+    document.querySelectorAll('[data-filter]').forEach(p=>{const selected=p.dataset.filter===filter;p.classList.toggle('active',selected);p.setAttribute('aria-pressed',String(selected));});
+    filterCards(filter);
+    document.getElementById('listings-section').scrollIntoView({behavior:'smooth'});
+  }
+  document.getElementById('lw-home-search').addEventListener('submit',submitHomeSearch);
+
   function filterCards(type){
     _activeFilter = type;
     var cards = document.querySelectorAll('#cards-grid .card');
     var visible = 0;
     cards.forEach(c=>{
-      var specific = {deer:/\bdeer\b/i,hog:/\bhogs?\b/i,turkey:/\bturkey\b/i,duck:/\bducks?\b/i,dove:/\bdove\b/i,bass:/\bbass\b/i,pond:/\bponds?\b/i,cabin:/\bcabins?\b/i};
+      var specific = {deer:/\bdeer\b/i,hog:/\bhogs?\b/i,turkey:/\bturkey\b/i,duck:/\b(ducks?|waterfowl|mallards?)\b/i,dove:/\bdove\b/i,bass:/\bbass\b/i,pond:/\bponds?\b/i,cabin:/\bcabins?\b/i};
       var show = type==='all'||(specific[type] ? specific[type].test(c.dataset.species||'') : c.dataset.type===type);
+      show = show && (!_homeLocation || _homeLocation==='fl' || _homeLocation==='florida' || (c.dataset.county||'').includes(_homeLocation) || (c.dataset.state||'').includes(_homeLocation));
       c.style.display = show?'':'none';
       if(show) visible++;
     });
+    if(!cards.length)return;
     document.getElementById('listings-count-num').textContent = visible+' propert'+(visible===1?'y':'ies');
     document.getElementById('filter-empty').style.display = visible===0?'block':'none';
     if(huntMap)plotMap(_currentMapData);
@@ -2593,7 +2436,7 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
       if (waitlistBtn) waitlistBtn.style.display = 'none';
       if (profileWrap) profileWrap.style.display = '';
     } else {
-      if (waitlistBtn) waitlistBtn.style.display = 'flex';
+      if (waitlistBtn) waitlistBtn.style.display = '';
       if (profileWrap) profileWrap.style.display = 'none';
     }
   }
@@ -2605,6 +2448,7 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
     var closeIcon = document.getElementById('mob-close-icon');
     var open = drawer.style.display === 'none' || drawer.style.display === '';
     drawer.style.display = open ? 'block' : 'none';
+    document.getElementById('mob-menu-btn').setAttribute('aria-expanded',String(open));
     if (hamIcon) hamIcon.style.display = open ? 'none' : '';
     if (closeIcon) closeIcon.style.display = open ? '' : 'none';
   }
@@ -2613,6 +2457,7 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
     var hamIcon = document.getElementById('mob-ham-icon');
     var closeIcon = document.getElementById('mob-close-icon');
     if (drawer) drawer.style.display = 'none';
+    document.getElementById('mob-menu-btn').setAttribute('aria-expanded','false');
     if (hamIcon) hamIcon.style.display = '';
     if (closeIcon) closeIcon.style.display = 'none';
   }
@@ -2874,7 +2719,7 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
 window.addEventListener('load',function(){
  const activity=new URLSearchParams(location.search).get('activity');
  if(activity==='hunt'||activity==='fish'){
-   if(typeof filterCards==='function')filterCards(activity);
+   if(typeof filterCards==='function')selectHomeCategory(activity);
    const target=document.getElementById('listings-section');
    if(target)target.scrollIntoView({block:'start'});
  }

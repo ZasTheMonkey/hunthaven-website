@@ -12,7 +12,7 @@ production='teohfzegpoxzimfsmviy';sandbox='kbkdfpmlyggfijkyjxoi'
 key='sb_publishable_Q_jURQQCTqad2iY5KXXEew_-s70fPLm'
 for f in root.iterdir():
  if f.name in public_files:
-  if f.suffix in ['.png','.ico']:shutil.copy2(f,out/f.name);continue
+  if f.suffix in ['.png','.ico','.jpg','.jpeg','.webp']:shutil.copy2(f,out/f.name);continue
   text=f.read_text(encoding='utf-8')
   if a.environment=='sandbox':
    text=text.replace(production,sandbox).replace('https://leasewild.com','https://leasewild-sandbox.pages.dev')

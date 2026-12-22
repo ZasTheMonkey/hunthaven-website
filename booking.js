@@ -21,6 +21,17 @@ function openListingDetail(listing){
  if(Array.isArray(listing.photo_urls))for(var url of listing.photo_urls.slice(0,6)){
   try{if(new URL(url).protocol!=='https:')continue;var img=document.createElement('img');img.src=url;img.alt='Host-supplied property photo';img.loading='lazy';img.style.cssText='max-width:100%;height:auto;border-radius:8px';sheet.append(img)}catch(_){}
  }
+ add('h3','Activities and property rules');
+ add('p',Array.isArray(listing.activities)&&listing.activities.length?listing.activities.join(' · '):'Confirm permitted activities with the host.');
+ add('p','Confirm campfires, pets, ATV/UTV use, vehicle and walk-in access, parking, camping, restricted areas and other host-specific rules before booking. Rules not provided are not permissions.');
+ add('p','Guest limit: '+(Number(listing.max_guests)>0?Number(listing.max_guests):'Confirm with host'));
+ add('h3','Hunting and fishing information');
+ add('p','Management unit or zone: confirm using the official state regulations and the host’s property-specific information. A booking does not replace required licenses, tags or permits.');
+ function resource(label,url){var a=add('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:block;margin:8px 0;color:#245138;text-decoration:underline'}
+ resource('Florida FWC hunting regulations','https://myfwc.com/hunting/regulations/');
+ resource('Florida FWC licenses and permits','https://myfwc.com/license/recreational/how-to-order/');
+ add('h3','Cancellation policy');
+ add('p','Standard guest cancellation: refundable at least 72 hours before the start; later guest cancellation is not refundable. Review the applicable terms and checkout details before authorizing payment.');
  var rate=Number(listing.price_per_day),cleaning=Number(listing.cleaning_fee||0),priced=Number.isFinite(rate)&&rate>0&&Number.isFinite(cleaning)&&cleaning>=0;
  add('p',priced?'Listed rate: $'+rate.toFixed(2)+(listing.pricing_type==='per_person'?' per person per day.':' per day for the property.')+' Cleaning per booking: $'+cleaning.toFixed(2)+'. Final tax and total are shown in secure checkout.':'The host has not published a valid online price. Please contact LeaseWild about this listing.');
  if(!priced){var support=add('a','Contact LeaseWild');support.href='contact.html?listing='+encodeURIComponent(listing.id);}
