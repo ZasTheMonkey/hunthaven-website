@@ -1445,7 +1445,7 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
         </details>
         <details style="border:1px solid var(--border);border-radius:var(--r-md);padding:16px 18px">
           <summary style="font-weight:700;font-size:.9rem;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between">What is the cancellation policy? <span style="font-size:1.2rem;color:var(--faint)">+</span></summary>
-          <p style="font-size:.875rem;color:var(--muted);margin-top:10px;line-height:1.65">Review the cancellation policy shown before checkout. Standard guest cancellation is fully refundable at least 72 hours before the start; later guest cancellation is not refundable.</p>
+          <p style="font-size:.875rem;color:var(--muted);margin-top:10px;line-height:1.65">Review the cancellation policy shown before checkout. Standard guest cancellation is fully refundable at least 72 hours before the start; later guest cancellation has no automatic refund; the host may issue a refund.</p>
         </details>
         <details style="border:1px solid var(--border);border-radius:var(--r-md);padding:16px 18px">
           <summary style="font-weight:700;font-size:.9rem;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between">Can I list my land immediately? <span style="font-size:1.2rem;color:var(--faint)">+</span></summary>
@@ -1792,7 +1792,7 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
       // acreage: if it's a string like "Under 50 acres" use as-is, if numeric add 'acres'
       var acreageRaw = l.acreage || '';
       var acreage = acreageRaw
-        ? (isNaN(parseInt(acreageRaw)) ? acreageRaw : parseInt(acreageRaw) + ' acres')
+        ? (isNaN(parseInt(acreageRaw)) ? acreageRaw : (/acres?|\bac\b/i.test(acreageRaw) ? acreageRaw : acreageRaw + ' acres'))
         : '';
       var acts = (l.activities || []).join(' · ');
       var firstPhoto = (l.photo_urls && l.photo_urls.length) ? l.photo_urls[0] : '';
@@ -2702,7 +2702,7 @@ body .cat-pill.active{background:#183f35!important;color:#fff!important}
 
   <!-- booking.js: openListingDetail, Stripe checkout, date pickers, promo codes -->
   <script src="fl-regulations.js"></script>
-  <script src="booking.js?v=3"></script>
+  <script src="/leasewild-property-rules.js"></script><script src="booking.js?v=4"></script>
 
   <script>
     /* Privacy-conscious growth event bridge: no user identifiers, query text or coordinates. */
@@ -2737,5 +2737,6 @@ document.addEventListener('keydown',function(event){
 },{capture:true});
 </script>
 <script src="/leasewild-navigation.js" defer></script>
-<script src="/leasewild-booking-client.js" defer></script></body>
+<script src="/leasewild-booking-client.js" defer></script><script>if(location.hostname.includes('leasewild-sandbox')){const note=document.createElement('p');note.textContent='Sandbox preview: inventory and counts may include test properties. Not live availability.';note.style.cssText='padding:12px 16px;margin:12px auto;max-width:1200px;background:#f4f0e6;color:#193d32;border:1px solid #c8cec1;border-radius:8px;font-size:14px';const target=document.querySelector('main')||document.querySelector('header');if(target)target.prepend(note);else document.body.prepend(note);}</script>
+</body>
 </html>

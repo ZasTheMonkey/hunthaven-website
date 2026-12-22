@@ -1,0 +1,5 @@
+const test=require('node:test'),assert=require('node:assert/strict'),rules=require('../leasewild-property-rules.js');
+test('roundtrip all host fields',()=>{const values={unit:'24A',campfires:'Not allowed',pets:'Allowed',atv:'By arrangement',drive:'Allowed',walk:'Allowed',vehicles:'Not allowed',camping:'Not allowed',parking:'North lot',rules:'Leave gates closed'};assert.deepEqual(rules.parse(rules.serialize('Original description',values)),{description:'Original description',values})});
+test('unconfigured rules omitted and original preserved',()=>assert.deepEqual(rules.parse(rules.serialize('Existing property',{pets:'Not specified',atv:'invalid'})),{description:'Existing property',values:{}}));
+test('empty description and newline normalization',()=>assert.deepEqual(rules.parse(rules.serialize('',{rules:'No\ntrash'})),{description:'',values:{rules:'No trash'}}));
+test('malformed existing text preserved',()=>{const text='Land\n\nProperty rules (host provided):\nNot a known rule';assert.deepEqual(rules.parse(text),{description:text,values:{}})});

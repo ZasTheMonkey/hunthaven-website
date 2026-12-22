@@ -17,7 +17,9 @@ for f in root.iterdir():
   if a.environment=='sandbox':
    text=text.replace(production,sandbox).replace('https://leasewild.com','https://leasewild-sandbox.pages.dev')
    text=re.sub(r'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+',key,text)
-   if f.suffix=='.html':text=text.replace('<head>','<head><meta name="robots" content="noindex,nofollow">',1)
+   if f.suffix=='.html':
+    text=re.sub(r'<meta\b[^>]*\bname\s*=\s*["\']robots["\'][^>]*>','',text,flags=re.I)
+    text=re.sub(r'<head\b[^>]*>',lambda m:m.group(0)+'<meta name="robots" content="noindex,nofollow">',text,count=1,flags=re.I)
   else:
    assert sandbox not in text and 'leasewild-sandbox.pages.dev' not in text,f'Unexpected sandbox reference: {f.name}'
   (out/f.name).write_text(text,encoding='utf-8')

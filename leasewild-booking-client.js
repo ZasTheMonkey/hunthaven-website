@@ -30,7 +30,7 @@
    if(!consent){
     const label=node('label');label.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:14px;line-height:1.5';
     consent=document.createElement('input');consent.type='checkbox';consent.id='lw-booking-consent';consent.style.cssText='width:20px;height:20px;flex:0 0 20px';
-    const text=node('span','I agree to the booking terms and property rules. My card is authorized now and charged only after host approval within 24 hours. Guest cancellation is fully refundable at least 72 hours before the start; later guest cancellation is not refundable. ');
+    const text=node('span','I agree to the booking terms and property rules. My card is authorized now and charged only after host approval within 24 hours. Guest cancellation is fully refundable at least 72 hours before the start; later guest cancellation has no automatic refund; the host may issue a refund. ');
     const link=node('a','Read terms and waiver');link.href='/terms.html';link.target='_blank';link.rel='noopener';text.append(link);label.append(consent,text);button.before(label);
    }
    if(!consent.checked){tell('Review the terms and select the agreement checkbox before continuing.');consent.focus();return;}
