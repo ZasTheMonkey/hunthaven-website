@@ -20,7 +20,9 @@ function openListingDetail(l) {
   var type = getType(l);
   var isHunt = type === 'hunting';
   var color = isHunt ? 'var(--color-primary)' : 'var(--color-water)';
-  var acreage = l.acreage ? l.acreage + ' acres' : '';
+  var acreage = l.acreage ? (/acres?|\bac\b/i.test(String(l.acreage)) ? String(l.acreage) : String(l.acreage) + ' acres') : '';
+  var hostRules=window.LeaseWildRules?LeaseWildRules.parse(l.description):{description:l.description,values:{}};
+  var hostRulesHtml='<section style="margin:1rem 0"><h3>Property rules &amp; hunting information</h3>'+ (window.LeaseWildRules?LeaseWildRules.fields.map(function(f){return '<p>'+escHtml(f[1])+': '+escHtml(hostRules.values[f[0]]||'Confirm with host')+'</p>';}).join(''):'<p>Confirm rules with your host.</p>')+'<p>Unspecified rules do not grant permission. <a href="https://myfwc.com/hunting/" target="_blank" rel="noopener">State hunting regulations</a> · <a href="https://gooutdoorsflorida.com/" target="_blank" rel="noopener">Licenses</a></p></section>';
   var location = l.street_address || [l.county, l.state].filter(Boolean).join(', ') || 'Florida';
   var priceNum = parseInt(l.price_per_day) || 0;
   var priceLabel = priceNum ? '$' + priceNum + ' / day' : 'Contact for pricing';
@@ -207,10 +209,10 @@ function openListingDetail(l) {
           '<h2 style="font-family:var(--font-display);font-weight:800;font-size:1.4rem">' + escHtml(l.county ? l.county + ' Private Land' : 'Private Land') + '</h2>' +
           '<span style="font-family:var(--font-display);font-weight:800;font-size:1.3rem;color:'+color+'">' + priceLabel + '</span>' +
         '</div>' +
-        '<p style="font-size:.95rem;color:var(--color-text-muted);margin-bottom:.6rem">&#128205; ' + escHtml(location) + (acreage ? '  &middot;  ' + acreage : '') + '</p>' +
+        '<p style="font-size:.95rem;color:var(--color-text-muted);margin-bottom:.6rem">&#128205; ' + escHtml(location) + (acreage ? '  &middot;  ' + escHtml(acreage) : '') + '</p>' +
         (activities ? '<p style="font-size:.95rem;color:var(--color-text-muted);margin-bottom:.6rem">' + escHtml(activities) + '</p>' : '') +
         (details.length ? '<div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.75rem">' + details.join('') + '</div>' : '') +
-        (l.description ? '<p style="font-size:.95rem;color:var(--color-text-muted);line-height:1.65;margin-bottom:.75rem">' + escHtml(l.description) + '</p>' : '') +
+        (hostRules.description ? '<p style="font-size:.95rem;color:var(--color-text-muted);line-height:1.65;margin-bottom:.75rem">' + escHtml(hostRules.description) + '</p>' : '') + hostRulesHtml +
         (typeof getFLRegulationsHtml === 'function' ? getFLRegulationsHtml(l) : '') +
         harvestHtml +
         bookingHtml +
