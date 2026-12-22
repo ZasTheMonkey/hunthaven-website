@@ -50,14 +50,7 @@
       --shadow-sm:0 1px 3px rgba(26,26,18,.07);--shadow-md:0 4px 16px rgba(26,26,18,.10);
       --shadow-lg:0 16px 48px rgba(26,26,18,.14);--transition:180ms cubic-bezier(.16,1,.3,1);
     }
-    [data-theme="light"]{
-      --color-bg:#0f1a13;--color-surface:#162012;--color-surface-2:#1d2b1a;
-      --color-surface-offset:#1a2617;--color-border:#2a3d28;--color-divider:#243322;
-      --color-text:#e8e4d8;--color-text-muted:#8a9e85;--color-text-faint:#5a7055;
-      --color-text-inverse:#0f1a13;--color-primary:#4a8c44;--color-primary-hover:#5aa454;
-      --color-primary-light:#1a3018;--color-accent:#d4922a;--color-accent-light:#2a1c08;
-      --color-water:#2a8ca0;--color-water-light:#0f2233;
-    }
+    html { color-scheme: light; }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth}
     body{font-family:'Barlow',system-ui,sans-serif;background:var(--color-bg);color:var(--color-text);line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -134,7 +127,7 @@
     .nav-links.nav-open{display:flex!important;flex-direction:column;align-items:flex-start;position:absolute;top:100%;left:0;right:0;background:var(--color-bg);border-bottom:1px solid var(--color-border);padding:var(--space-4) clamp(var(--space-4),4vw,var(--space-12));gap:var(--space-4);z-index:99;}
     .nav-links.nav-open a{font-size:var(--text-base);padding:var(--space-2) 0;}
     </style>
-</head>
+<style>html{color-scheme:light} [data-theme-toggle],.theme-btn[aria-label="Toggle theme"]{display:none!important}</style></head>
 <body>
 
   <!-- NAV -->
@@ -161,7 +154,7 @@
         <a href="javascript:void(0)" class="nav-mob-cta" onclick="openWaitlist && openWaitlist('guest')" style="color:var(--color-primary);font-weight:700">Get early access</a>
       </div>
       <div class="nav-actions">
-        <button class="theme-btn" data-theme-toggle aria-label="Toggle theme">
+        <button class="theme-btn" data-theme-toggle aria-label="Toggle theme" hidden tabindex="-1" aria-hidden="true" style="display:none!important">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
         <a href="guest-portal.html" class="btn btn-ghost">Hunter Login</a>
@@ -378,14 +371,14 @@
   const r = document.documentElement;
   const btn = document.querySelector('[data-theme-toggle]');
   let theme = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
-  r.setAttribute('data-theme', theme);
+  r.setAttribute('data-theme','light');
   function updateIcon(){
     btn.innerHTML = theme === 'dark'
       ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
       : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
   }
   updateIcon();
-  btn.addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; r.setAttribute('data-theme', theme); updateIcon(); });
+  btn.addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; r.setAttribute('data-theme','light'); updateIcon(); });
 
   // Scroll animations
   const io = new IntersectionObserver(entries => {

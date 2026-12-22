@@ -23,7 +23,7 @@ function openListingDetail(l) {
   var acreage = l.acreage ? (/acres?|\bac\b/i.test(String(l.acreage)) ? String(l.acreage) : String(l.acreage) + ' acres') : '';
   var hostRules=window.LeaseWildRules?LeaseWildRules.parse(l.description):{description:l.description,values:{}};
   var hostRulesHtml='<section style="margin:1rem 0"><h3>Property rules &amp; hunting information</h3>'+ (window.LeaseWildRules?LeaseWildRules.fields.map(function(f){return '<p>'+escHtml(f[1])+': '+escHtml(hostRules.values[f[0]]||'Confirm with host')+'</p>';}).join(''):'<p>Confirm rules with your host.</p>')+'<p>Unspecified rules do not grant permission. <a href="https://myfwc.com/hunting/" target="_blank" rel="noopener">State hunting regulations</a> · <a href="https://gooutdoorsflorida.com/" target="_blank" rel="noopener">Licenses</a></p></section>';
-  var location = l.street_address || [l.county, l.state].filter(Boolean).join(', ') || 'Florida';
+  var location = [l.county, l.state].map(function(v){return String(v||'').trim()}).filter(Boolean).join(', ') || 'Florida';
   var priceNum = parseInt(l.price_per_day) || 0;
   var priceLabel = priceNum ? '$' + priceNum + ' / day' : 'Contact for pricing';
   var activities = (l.activities || []).join(' \xb7 ');
@@ -42,7 +42,7 @@ function openListingDetail(l) {
   var details = [];
   if (l.max_guests) details.push('<span style="padding:.3rem .7rem;background:var(--color-surface-offset);border-radius:999px;font-size:.85rem">Up to '+l.max_guests+' guests</span>');
   if (l.num_beds) details.push('<span style="padding:.3rem .7rem;background:var(--color-surface-offset);border-radius:999px;font-size:.85rem">'+l.num_beds+' bed'+(l.num_beds>1?'s':'')+'</span>');
-  if (l.min_stay) details.push('<span style="padding:.3rem .7rem;background:var(--color-surface-offset);border-radius:999px;font-size:.85rem">Min '+l.min_stay+' night'+(l.min_stay>1?'s':'')+'</span>');
+  if (l.min_stay) details.push('<span style="padding:.3rem .7rem;background:var(--color-surface-offset);border-radius:999px;font-size:.85rem">Min '+escHtml(String(l.min_stay).match(/^\d+$/)?String(l.min_stay)+' night'+(Number(l.min_stay)>1?'s':''):String(l.min_stay))+'</span>');
   if (l.cleaning_fee) details.push('<span style="padding:.3rem .7rem;background:var(--color-surface-offset);border-radius:999px;font-size:.85rem">+$'+l.cleaning_fee+' cleaning</span>');
   if (l.allow_out_of_state) details.push('<span style="padding:.3rem .7rem;background:var(--color-surface-offset);border-radius:999px;font-size:.85rem">Out-of-state welcome</span>');
 
