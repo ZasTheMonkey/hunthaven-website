@@ -2,50 +2,46 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://leasewild.com/</loc>
-    <lastmod>2026-04-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://leasewild.com/listings.html</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://leasewild.com/list-your-land.html</loc>
-    <lastmod>2026-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://leasewild.com/fishing.html</loc>
-    <lastmod>2026-04-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://leasewild.com/howitworks.html</loc>
-    <lastmod>2026-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://leasewild.com/pricing.html</loc>
-    <lastmod>2026-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://leasewild.com/outfitters.html</loc>
-    <lastmod>2026-04-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://leasewild.com/about.html</loc>
-    <lastmod>2026-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://leasewild.com/landowner-protection.html</loc>
-    <lastmod>2026-04-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://leasewild.com/contact.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://leasewild.com/privacy.html</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>

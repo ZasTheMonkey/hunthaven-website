@@ -7,10 +7,10 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
   <link rel="apple-touch-icon" href="/favicon-192.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>List Your Hunting Land & Earn Money | LeaseWild Florida Landowners</title>
-  <meta name="description" content="Florida landowners: list your hunting or fishing property on LeaseWild for free. Submit for review. Keep 80% of nightly booking charges before applicable adjustments. January 2027 is the target public launch." />
+  <title>List Your Land for Hunting &amp; Fishing in Florida | LeaseWild</title>
+  <meta name="description" content="Florida landowners can list their property for free, set prices, availability and rules, and submit for review. Learn how LeaseWild works and start your listing." />
   <meta name="keywords" content="list hunting land Florida, earn from hunting lease Florida, rent land to hunters Florida, hunting land for lease by owner Florida, landowner hunting platform Florida, how to lease hunting land Florida, monetize hunting land Florida, private land hunting host Florida" />
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  
   <meta name="author" content="LeaseWild" />
   <link rel="canonical" href="https://leasewild.com/list-your-land.html" />
 
@@ -19,8 +19,8 @@
   <meta name="geo.placename" content="Florida" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="List Your Hunting Land & Earn | LeaseWild Florida" />
-  <meta property="og:description" content="Landowners in Florida — list your hunting or fishing property on LeaseWild and earn from hunters and anglers. New listings start unpublished. Keep 80% of nightly booking charges before applicable adjustments." />
+  <meta property="og:title" content="List Your Land for Hunting &amp; Fishing in Florida | LeaseWild" />
+  <meta property="og:description" content="Florida landowners can list their property for free, set prices, availability and rules, and submit for review. Learn how LeaseWild works and start your listing." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://leasewild.com/list-your-land.html" />
   <meta property="og:image" content="https://leasewild.com/wildbook-logo.png" />
@@ -29,8 +29,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="List Your Hunting Land & Earn | LeaseWild Florida" />
-  <meta name="twitter:description" content="Landowners in Florida — list your hunting or fishing property on LeaseWild and earn from hunters and anglers. New listings start unpublished. Keep 80% of nightly booking charges before applicable adjustments." />
+  <meta name="twitter:title" content="List Your Land for Hunting &amp; Fishing in Florida | LeaseWild" />
+  <meta name="twitter:description" content="Florida landowners can list their property for free, set prices, availability and rules, and submit for review. Learn how LeaseWild works and start your listing." />
   <meta name="twitter:image" content="https://leasewild.com/wildbook-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -197,36 +197,40 @@
     .nav-links.nav-open{display:flex!important;flex-direction:column;align-items:flex-start;position:absolute;top:100%;left:0;right:0;background:var(--color-bg);border-bottom:1px solid var(--color-border);padding:var(--space-4) clamp(var(--space-4),4vw,var(--space-12));gap:var(--space-4);z-index:99}
     .nav-links.nav-open a{font-size:var(--text-base);padding:var(--space-2) 0}
   </style>
-  <!-- Schema: ListLandService -->
-  <script type="application/ld+json">{
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "name": "List Your Hunting Land on LeaseWild",
-    "provider": {"@type": "Organization", "name": "LeaseWild", "url": "https://leasewild.com"},
-    "serviceType": "Hunting Land Listing Marketplace",
-    "areaServed": {"@type": "State", "name": "Florida"},
-    "description": "Florida landowners can list hunting and fishing properties on LeaseWild for free. New listings start unpublished. Keep 80% of nightly booking charges before applicable adjustments. Earn from deer, hog, turkey, and fishing guests.",
-    "url": "https://leasewild.com/list-your-land.html",
-    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free to list. No monthly fees. Landowner keeps 80% of every booking."}
-  }</script>
-<style>html{color-scheme:light} [data-theme-toggle],.theme-btn[aria-label="Toggle theme"]{display:none!important}</style></head>
+  
+  
+<style>html{color-scheme:light} [data-theme-toggle],.theme-btn[aria-label="Toggle theme"]{display:none!important}</style><meta name="robots" content="index, follow, max-image-preview:large" />
+
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://leasewild.com/list-your-land.html#webpage",
+  "url": "https://leasewild.com/list-your-land.html",
+  "name": "List Your Land for Hunting & Fishing in Florida | LeaseWild",
+  "description": "Florida landowners can list their property for free, set prices, availability and rules, and submit for review. Learn how LeaseWild works and start your listing.",
+  "isPartOf": {
+    "@id": "https://leasewild.com/#website"
+  },
+  "publisher": {
+    "@id": "https://leasewild.com/#organization"
+  }
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Private land listing marketplace",
+  "url": "https://leasewild.com/list-your-land.html",
+  "description": "Florida landowners can list their property for free, set prices, availability and rules, and submit for review. Learn how LeaseWild works and start your listing.",
+  "provider": {
+    "@id": "https://leasewild.com/#organization"
+  },
+  "areaServed": {
+    "@type": "State",
+    "name": "Florida"
+  }
+}</script>
+</head>
 <body>
-  <!-- Auth gate: redirect to portal if not logged in -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-  <script src="supabase-config.js"></script>
-  <script>
-    (async function() {
-      try {
-        var _sb = (window.LeaseWildGetClient||supabase.createClient)(SUPABASE_URL, SUPABASE_ANON_KEY);
-        var { data } = await _sb.auth.getSession();
-        if (!data?.session?.user) {
-          window.location.href = 'landowner-portal.html?next=list-your-land.html';
-        }
-      } catch(e) {
-        window.location.href = 'landowner-portal.html?next=list-your-land.html';
-      }
-    })();
-  </script>
 
   <!-- NAV -->
   <nav class="nav" style="position:sticky;top:0;">
@@ -323,8 +327,20 @@
   <!-- MAIN BODY -->
   <div class="page-body">
 
-    <!-- FORM -->
+    <!-- FORM: Public introduction; account required to enter property details. -->
     <div>
+      <div class="form-card" id="lw-owner-intro">
+        <h2>List your Florida property</h2>
+        <p>LeaseWild connects landowners with hunters and anglers looking for private outdoor access. Listing is free; the standard commission is 20% of nightly booking charges, with 80% going to landowners before applicable adjustments.</p>
+        <ol style="padding-left:1.4rem;margin:1rem 0;line-height:1.7">
+          <li>Create or sign in to your landowner account.</li>
+          <li>Add property details, photos, rates, availability and rules.</li>
+          <li>Submit your listing for review before it can be published.</li>
+        </ol>
+        <a class="btn btn-primary" href="landowner-portal.html?next=list-your-land.html">Create account or sign in</a>
+        <p style="margin-top:1rem;font-size:var(--text-sm)">Read <a href="pricing.html">pricing and fees</a>, <a href="howitworks.html">how it works</a>, and <a href="landowner-protection.html">hosting safeguards</a>, or <a href="contact.html">contact our team</a>.</p>
+      </div>
+      <div id="lw-owner-form-panel" hidden inert style="display:none">
       <div style="margin-bottom:var(--space-8)">
         <p style="font-size:var(--text-xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--color-accent);margin-bottom:var(--space-2)"><span id="lw-progress" aria-live="polite">Step 1 of 3: Contact &amp; property</span></p>
         <h2 style="font-size:var(--text-xl);font-weight:800;letter-spacing:.02em;margin-bottom:var(--space-2)">Tell us about your land</h2>
@@ -332,7 +348,7 @@
       </div>
 
       <div class="form-card">
-        <form id="landowner-form" onsubmit="submitForm(event)"><p><a href="landowner-portal.html">Sign in or create a landowner account</a> before submitting.</p>
+        <form id="landowner-form" onsubmit="submitForm(event)">
 
           <!-- CONTACT -->
           <div class="form-section">
@@ -610,6 +626,7 @@
 
         </form>
       </div>
+      </div>
     </div>
 
     <!-- SIDEBAR -->
@@ -689,12 +706,6 @@
           <li>First access to new features and payout tools</li>
           <li>We handle the waivers and payment processing</li>
         </ul>
-      </div>
-
-      <!-- TESTIMONIAL PLACEHOLDER -->
-      <div class="testimonial-card">
-        <blockquote>"I've had this 400-acre deer lease sitting half-empty for two years. The idea of booking it out for weekends instead of one long lease — that's exactly what I was looking for."</blockquote>
-        <cite>— Early landowner, Ocala FL</cite>
       </div>
 
     </aside>
@@ -947,6 +958,7 @@
 
   async function submitForm(e) {
     e.preventDefault();
+    if (document.getElementById('lw-owner-form-panel').hidden) return;
     var btn = document.getElementById('submit-btn');
     btn.disabled = true;
     btn.textContent = 'Uploading photos…';
@@ -1243,4 +1255,32 @@
 </script>
 <script src="/leasewild-property-rules.js"></script><script>
 (function(){var form=document.getElementById('landowner-form'),sections=Array.from(form.querySelectorAll(':scope > .form-section')),submit=document.getElementById('submit-btn'),terms=document.getElementById('terms-agree').parentElement,note=form.querySelector('.form-note');if(sections.length!==6)return;LeaseWildRules.mount(document.getElementById('lw-new-rules'));var n=0,groups=[sections.slice(0,2),sections.slice(2,5),sections.slice(5).concat([terms,submit,note])],names=['Contact & property','Activities & media','Rules & review'];var nav=document.createElement('div');nav.style.cssText='display:flex;gap:12px;margin-top:20px;flex-wrap:wrap';var back=document.createElement('button'),next=document.createElement('button');for(const b of [back,next]){b.type='button';b.className='btn btn-primary';nav.append(b)}back.textContent='Back';next.textContent='Continue';form.append(nav);var style=document.createElement('style');style.textContent='#landowner-form [hidden]{display:none!important}';document.head.append(style);function show(i){n=i;groups.forEach((group,j)=>group.forEach(el=>el.hidden=j!==n));back.hidden=n===0;next.hidden=n===2;document.getElementById('lw-progress').textContent='Step '+(n+1)+' of 3: '+names[n];}function forward(){for(const group of groups[n])for(const field of group.querySelectorAll('input,select,textarea'))if(field.willValidate&&!field.checkValidity()){field.reportValidity();return;}show(Math.min(n+1,2));document.getElementById('lw-progress').scrollIntoView({block:'center'});}back.onclick=()=>{show(n-1);document.getElementById('lw-progress').scrollIntoView({block:'center'})};next.onclick=forward;form.addEventListener('invalid',e=>{const i=groups.findIndex(g=>g.some(el=>el.contains(e.target)));if(i>=0&&i!==n)show(i)},true);form.addEventListener('submit',e=>{if(n<2){e.preventDefault();e.stopImmediatePropagation();forward()}},true);show(0)})();
-</script></body>
+</script><script id="lw-owner-access">
+(function(){
+  var panel=document.getElementById('lw-owner-form-panel');
+  var intro=document.getElementById('lw-owner-intro');
+  function show(verified){
+    panel.hidden=!verified;
+    panel.inert=!verified;
+    panel.style.display=verified?'':'none';
+    intro.hidden=verified;
+    intro.style.display=verified?'none':'';
+  }
+  try {
+    var client=(window.LeaseWildGetClient||supabase.createClient)(SUPABASE_URL,SUPABASE_ANON_KEY);
+    var revision=0;
+    function verify(){
+      var current=++revision;
+      Promise.resolve(client.auth.getUser()).then(function(result){
+        if(current===revision)show(Boolean(!result.error&&result.data&&result.data.user));
+      }).catch(function(){if(current===revision)show(false);});
+    }
+    verify();
+    client.auth.onAuthStateChange(function(event){
+      if(event==='SIGNED_OUT'){revision++;show(false);}
+      else if(event==='SIGNED_IN'||event==='TOKEN_REFRESHED')setTimeout(verify,0);
+    });
+  }catch(error){show(false);}
+})();
+</script>
+</body>
