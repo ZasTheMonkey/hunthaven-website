@@ -15,6 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <style>
+    html { color-scheme: light; }
     :root,[data-theme="light"]{
       --text-xs:.82rem;--text-sm:.95rem;--text-base:1.05rem;--text-lg:1.25rem;--text-xl:1.6rem;--text-2xl:2rem;
       --color-bg:#f5f1e8;--color-surface:#faf6ed;--color-surface-2:#fff;
@@ -29,12 +30,8 @@
       --font-display:'Oswald',system-ui,sans-serif;--font-body:'Barlow',system-ui,sans-serif;
       --transition:180ms cubic-bezier(.16,1,.3,1);
     }
-    [data-theme="dark"]{
-      --color-bg:#111410;--color-surface:#171b14;--color-surface-2:#1d221a;
-      --color-border:#2e342b;--color-divider:#222;--color-text:#e8e2d4;--color-text-muted:#9a9485;--color-text-faint:#605e52;
-      --color-primary:#5a9470;--color-accent:#d4922a;
-      --shadow-md:0 4px 16px rgba(0,0,0,.35);--shadow-lg:0 16px 48px rgba(0,0,0,.5);
-    }
+
+
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
     body{min-height:100dvh;font-family:var(--font-body);font-size:var(--text-base);color:var(--color-text);background:var(--color-bg);display:flex;flex-direction:column;align-items:center;padding:2rem 1rem}
